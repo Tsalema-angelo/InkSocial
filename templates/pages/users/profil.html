@@ -1,0 +1,344 @@
+{% extends "layouts/base.html" %}
+{% from "components/location.html" import carte %}
+
+{% block content %}
+<main class="profile-page">
+
+    {% set nom_profil = profile.name if profile and profile.name else user.email %}
+    {% set avatar_url = url_for('static', filename='uploads/' ~ profile.avatar) if profile and profile.avatar else
+    url_for('static', filename='images/default.png') %}
+
+    <!-- EN-TÊTE DU PROFIL -->
+    <section class="profile-hero">
+
+        <div class="cover">
+            {% if profile and profile.couverture %}
+            <img src="{{ url_for('static', filename='uploads/' ~ profile.couverture) }}"
+                alt="Couverture de {{ nom_profil }}">
+            {% else %}
+            <div class="cover-placeholder">
+                <span class="cover-logo">INKSOCIAL</span>
+                <p>Exprimez votre art. Affirmez votre identité.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="profile-hero-content">
+
+            <div class="profile-avatar presence-avatar">
+                <img src="{{ avatar_url }}" alt="Avatar de {{ nom_profil }}">
+                <span class="presence-indicator{% if user.is_online %} is-online{% endif %}"
+                    data-presence-user-id="{{ user.id }}"
+                    {% if not user.is_online %}hidden{% endif %}
+                    aria-label="En ligne"></span>
+            </div>
+
+            <div class="profile-main-info">
+
+                <div class="profile-title">
+                    <div class="profile-identity">
+
+                        <div class="profile-name-line">
+                            <h1>{{ nom_profil }}</h1>
+
+                            {% if profile and profile.est_verifie %}
+                            <span class="verified-badge" title="Profil vérifié" aria-label="Profil vérifié"><i
+                                    class="fa-solid fa-circle-check"></i></span>
+                            {% endif %}
+                        </div>
+
+                        {% if profile and profile.pseudo %}
+                        <p class="profile-pseudo"> <i class="fa-solid fa-at"></i>{{ profile.pseudo }}</p>
+                        {% endif %}
+                    </div>
+
+                    {% if is_owner %}
+
+                    <a href="{{ url_for('profil.edit_profil') }}" class="edit-profile-button">
+                        <span aria-hidden="true"><i class="fa-solid fa-pen-fancy"></i></span>
+              
+                        {% if user.profile %}
+                            Modifier mon profil
+                        {% else %}
+                            Créer mon profil
+                        {% endif %}
+                        
+                    </a>
+
+                    {% endif %}
+
+                    {% if not is_owner and session.get('user_id') %}
+                    <form method="POST" class="profile-report-form" action="{{ url_for('signal.creer_signalement', type_contenu='profil', contenu_id=user.id) }}" onsubmit="return confirm('Signaler ce profil à l’administration ?');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="profile-report-button">
+                            <i class="fa-regular fa-flag" aria-hidden="true"></i> Signaler
+                        </button>
+                    </form>
+                    {% endif %}
+
+
+                    {% if profile and profile.est_tatoueur %}
+
+                        <p class="edit-profile-button">Deja tatoueur</p>
+
+                    {% else %}
+
+                        {% if is_owner %}
+
+                            <a href="{{ url_for('verification.demande') }}" class="edit-profile-button">
+
+                                Dévenir tatoueur
+                                <span aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+
+                            </a>
+                        {% endif %}
+
+                        {% if is_owner %}
+
+                            <a href="{{ url_for('verification.statut') }}" class="edit-profile-button">
+
+                                Statut
+                                <span aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+
+                            </a>
+                        {% endif %}
+                        
+                    {% endif %}
+
+                </div>
+
+                {% if profile and profile.profession %}
+                <p class="profile-profession">
+                    <span aria-hidden="true"><i class="fa-solid fa-palette"></i></span>
+                    {% if profile.est_tatoueur %}
+                        Tatoueur
+                    {% else %}
+                        {{ profile.profession }}
+                    {% endif %}
+                </p>
+                {% endif %}
+
+                {% if profile and profile.biographie %}
+                <p class="profile-biography">{{ profile.biographie }}</p>
+                {% elif is_owner|default(false) %}
+                <p class="profile-empty">
+                    Présentez-vous à la communauté et racontez votre univers.
+                </p>
+                {% endif %}
+
+                {% if profile and (profile.localisation or profile.address) %}
+                <p class="profile-location">
+                    {{ carte(
+                        adresse=profile.address,
+                        localisation=profile.localisation,
+                        libelle=(
+                            profile.localisation ~ (' · ' ~ profile.address if profile.address else '')
+                            if profile.localisation else profile.address
+                        )
+                    ) }}
+                </p>
+                {% endif %}
+
+
+                <div class="profile-stats">
+
+                    {% if profile and profile.est_tatoueur %}
+
+                        <div class="profile-stat">
+                            <strong>{{ publications_count|default(0) }}</strong>
+                            <span>Publications</span>
+                        </div>
+                    
+
+                        <div class="profile-stat">
+                            <strong>{{ annee_count|default(0) }}</strong>
+                            <span>Années d'expérience</span>
+                        </div>
+
+                        <div class="profile-stat">
+                            <strong>{{ abonnement_actif.offre.nom if abonnement_actif else 'Aucun' }}</strong>
+                            <span>Abonnement actif</span>
+                        </div>
+
+                        {% if is_owner %}
+                        <div class="profile-stat-botton">
+
+                            <a href="{{ url_for('abonement.list_abonement_view') if user.role == 'admin' else url_for('abonement.offres_disponibles') }}">
+                                Voir les abonnements
+                                <span aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                            </a>
+                            
+                        </div>
+                        {% endif %}
+
+                    {% endif %}
+                    
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NAVIGATION DU PROFIL -->
+    <nav class="profile-navigation" aria-label="Navigation du profil">
+
+        <h1 class="profile-tab ">Publications et À propos</h1>
+
+    </nav>
+
+    <!-- CONTENU -->
+    <div class="profile-layout">
+
+        <aside class="profile-sidebar" id="about">
+
+            <section class="profile-about-card">
+                <header class="profile-content-header">
+                    <div>
+                        <span class="profile-eyebrow">DÉCOUVRIR</span>
+                        <h2>À propos</h2>
+                    </div>
+                </header>
+
+                {% if profile and (
+                profile.profession or profile.specialites
+                or profile.localisation or profile.address
+                or profile.biographie
+                ) %}
+                <div class="profile-about-list">
+
+                    {% if profile.profession %}
+                    <div class="profile-detail">
+                        <span class="profile-detail-label">Profession</span>
+                        <p>{{ profile.profession }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if profile.specialites %}
+                    <div class="profile-detail">
+                        <span class="profile-detail-label">Spécialités</span>
+                        <p>{{ profile.specialites }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if profile.localisation or profile.address %}
+                    {% set libelle_localisation = profile.localisation ~ (' · ' ~ profile.address if profile.address else '') if profile.localisation else profile.address %}
+                    <div class="profile-detail">
+                        <span class="profile-detail-label">Localisation / Adresse</span>
+                        <p class="profile-location-value">{{ carte(adresse=profile.address, localisation=profile.localisation, libelle=libelle_localisation) }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if profile.annees_experience and not profile.est_tatoueur %}
+                    <div class="profile-detail">
+                        <span class="profile-detail-label">Années d'expérience</span>
+                        <p>{{ profile.annees_experience }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if profile.biographie %}
+                    <div class="profile-detail">
+                        <span class="profile-detail-label">Biographie</span>
+                        <p>{{ profile.biographie }}</p>
+                    </div>
+                    {% endif %}
+
+                </div>
+                {% else %}
+                <p class="profile-empty">
+                    Aucune information complémentaire disponible.
+                </p>
+                {% endif %}
+
+
+                {% if is_owner %}
+                <a href="{{ url_for('profil.edit_profil') }}" class="profile-about-link">
+                    Compléter mon profil
+                    <span aria-hidden="true">
+                        <i class="fa-solid fa-arrow-right-long"></i>
+                    </span>
+                </a>
+                {% endif %}
+
+
+            </section>
+
+
+        </aside>
+
+
+        <section class="profile-content" id="publications">
+
+            {% if profile and profile.est_tatoueur %}
+
+            <header class="profile-content-header">
+                <div>
+                    <span class="profile-eyebrow">VOTRE UNIVERS</span>
+                    <h2>Publications</h2>
+                </div>
+                {% if is_owner|default(false) %}
+                <p>Partagez vos créations avec la communauté.</p>
+                {% endif %}
+            </header>
+
+            {% if publications %}
+            <div class="profile-publications">
+
+                {% for publication in publications %}
+                <article class="profile-publication">
+                    {% if publication.image %}
+                    <a class="publication-media"
+                        href="{{ url_for('feed.feed_view', _anchor='publication-' ~ publication.id) }}"
+                        aria-label="Voir cette publication dans le fil d'actualité">
+                        <img src="{{ url_for('static', filename='uploads/' ~ publication.image) }}"
+                            alt="Publication de {{ nom_profil }}" loading="lazy">
+                        <span class="publication-media-open" aria-hidden="true">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </a>
+                    {% endif %}
+
+
+                    {% if publication.date_creation %}
+                    <time class="publication-date">{{ publication.date_creation.strftime('%d/%m/%Y') }}</time>
+                    {% endif %}
+
+                </article>
+                {% endfor %}
+
+            </div>
+            {% else %}
+            <div class="profile-empty-state">
+                <div class="empty-state-icon" aria-hidden="true"><i class="fa-regular fa-rectangle-list"></i></div>
+                <h3>
+                    {% if is_owner|default(false) %}
+                    Votre histoire commence ici
+                    {% else %}
+                    Aucune publication pour le moment
+                    {% endif %}
+                </h3>
+                <p>
+                    {% if is_owner|default(false) %}
+                    Partagez vos créations, vos inspirations et vos projets avec InkSocial.
+                    {% else %}
+                    Cet utilisateur n'a pas encore partagé de publication.
+                    {% endif %}
+                </p>
+            </div>
+            {% endif %}
+
+            {% else %}
+
+            <div class="pas_tatoueur">
+
+                <p> Devenez tatoueur et partagez vos créations avec la communauté InkSocial.</p>
+            </div>
+
+            {% endif %}
+
+
+        </section>
+
+
+    </div>
+</main>
+{% endblock %}

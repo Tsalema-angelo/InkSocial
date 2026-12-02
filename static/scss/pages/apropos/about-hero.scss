@@ -1,0 +1,694 @@
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+
+
+.about-hero {
+    position: relative;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid v.$color-border;
+
+    .hero-background {
+        position: absolute;
+        inset: 0;
+        
+        background:
+        radial-gradient(
+            circle at 15% 50%,
+            rgba(v.$color-gold, 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(v.$color-gold, 0.06),
+            transparent 30%
+        );
+    }
+
+
+    .container{
+        @include m.container();
+    }
+
+    
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1fr 0.85fr;
+        gap: 80px;
+
+        .hero-text{
+            max-width: 650px;
+
+            .section-label {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                color: v.$color-gold;
+                font-size: 18px;
+                font-weight: bold;
+                letter-spacing: 2px;
+            }
+            
+            h1{
+                
+                color: v.$color-white;
+                font-size: clamp(44px, 5vw, 72px);
+                font-weight: bold;
+                letter-spacing: -2px;
+                
+                span {
+                    display: block;
+                    color: v.$color-gold;
+                }
+            }
+
+            p{
+                max-width: 580px;
+                margin-top: 25px;
+                color: v.$color-muted;
+                font-size: 20px;
+                line-height: 1.8;
+
+            }
+
+            .hero-buttons {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-top: 35px;
+
+                .button {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 10px;
+                    padding: 5px 20px;
+                    border-radius: 10px;
+                    font-size: 20px;
+                    font-weight: bold;
+                    cursor: pointer;
+
+                    &:hover {
+                        transform: translateY(-2px);
+                    }
+                }
+
+                .button-primary {
+                    color: v.$color-black;
+                    background: v.$color-gold;
+                    &:hover {
+                        box-shadow:
+                            0 10px 30px
+                            rgba(v.$color-gold, 0.20);
+                    }
+                }
+
+                .button-outline {
+
+                    background: transparent;
+
+                    border: 1px solid v.$color-gold;
+
+                    color: v.$color-white;
+
+                    &:hover {
+                        background: rgba(255, 217, 0, 0.192);
+                    }
+                }
+
+            }
+        }
+
+
+        .hero-visual {
+            position: relative;
+            min-height: 470px;
+        }
+
+
+        .visual-card-main {
+            
+            width: 35rem;
+            height: 30rem;
+            margin-top: 4rem;
+            margin-left: 2rem;
+            overflow: hidden;
+            border-radius: 20px;
+
+            border: 1px solid v.$color-border;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+
+            }
+
+
+            .visual-content {
+                position: absolute;
+                left: 60px;
+                bottom: 20px;
+
+                span {
+                    color: v.$color-gold-light;
+                    font-size: 16px;
+                    font-weight: bold;
+                    letter-spacing: 2px;
+                }
+
+                h3 {
+                    max-width: 350px;
+                    margin-top: 8px;
+                    color: v.$color-white;
+                    font-size: 25px;
+                    line-height: 1.2;
+
+                }
+            }
+        }
+
+        
+
+        .floating-card {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 16px;
+            background:rgba(0, 0, 0, 0.692);
+            border: 1px solid v.$color-border;
+            border-radius: 12px;
+            box-shadow:0 15px 40px v.$color-black;
+
+            i {
+                color: v.$color-gold;
+                font-size: 20px;
+            }
+
+            strong {
+                display: block;
+
+                color: v.$color-white;
+
+                font-size: 20px;
+            }
+
+            span {
+                display: block;
+
+                color: v.$color-gold;
+
+                font-size: 15px;
+            }
+        }
+
+        .floating-card-top {
+            top: 30px;
+            left: -20px;
+        }
+
+        .floating-card-bottom {
+            right: -50px;
+            bottom: -30px;
+
+            .online-dot {
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                background: v.$color-online;
+
+                box-shadow:
+                    0 0 0 4px
+                    rgba(v.$color-online, 0.10);
+            }
+
+        }
+        
+    }
+    
+
+}
+
+
+
+
+
+/* =========================================
+   RESPONSIVE — ABOUT HERO
+   Minimum : 320px
+========================================= */
+
+/* Laptop et écrans moyens */
+@media (max-width: 1620px) {
+    .about-hero {
+        .hero-content {
+            gap: 45px;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+
+            .hero-text {
+                h1 {
+                    font-size: clamp(40px, 4.5vw, 65px);
+                }
+
+                p {
+                    font-size: 17px;
+                }
+
+                .hero-buttons {
+                    .button {
+                        font-size: 16px;
+                        padding: 12px 16px;
+                    }
+                }
+            }
+
+            .hero-visual {
+                min-width: 0;
+                min-height: 400px;
+            }
+
+            .visual-card-main {
+                width: calc(100% - 25px);
+                max-width: 560px;
+                height: 400px;
+                margin: 35px 0 0 20px;
+
+                .visual-content {
+                    left: 25px;
+                    right: 20px;
+
+                    h3 {
+                        font-size: 22px;
+                    }
+                }
+            }
+
+            .floating-card-bottom {
+                right: -10px;
+            }
+        }
+    }
+}
+
+/* Tablettes et petits laptops */
+@media (max-width: 1200px) {
+    .about-hero {
+        min-height: auto;
+        padding: 80px 0;
+
+        .hero-content {
+            gap: 30px;
+
+            .hero-text {
+                .section-label {
+                    font-size: 14px;
+                    letter-spacing: 1.5px;
+                }
+
+                h1 {
+                    font-size: clamp(36px, 4.5vw, 52px);
+                    letter-spacing: -1px;
+                }
+
+                p {
+                    margin-top: 18px;
+                    font-size: 15px;
+                    line-height: 1.7;
+                }
+
+                .hero-buttons {
+                    margin-top: 25px;
+
+                    .button {
+                        font-size: 14px;
+                        padding: 11px 13px;
+                    }
+                }
+            }
+
+            .hero-visual {
+                min-height: 340px;
+            }
+
+            .visual-card-main {
+                height: 330px;
+                margin: 25px 0 0 10px;
+                border-radius: 14px;
+
+                .visual-content {
+                    left: 18px;
+                    bottom: 15px;
+
+                    span {
+                        font-size: 12px;
+                    }
+
+                    h3 {
+                        font-size: 19px;
+                    }
+                }
+            }
+
+            .floating-card {
+                padding: 10px 12px;
+                gap: 8px;
+
+                i {
+                    font-size: 16px;
+                }
+
+                strong {
+                    font-size: 16px;
+                }
+
+                span {
+                    font-size: 12px;
+                }
+            }
+
+            .floating-card-top {
+                left: -5px;
+                top: 10px;
+            }
+
+            .floating-card-bottom {
+                right: -5px;
+                bottom: -15px;
+            }
+        }
+    }
+}
+
+/* Tablette verticale */
+@media (max-width: 900px) {
+    .about-hero {
+        padding: 65px 0;
+
+        .hero-content {
+            grid-template-columns: 1fr;
+            gap: 35px;
+
+            .hero-text {
+                max-width: 680px;
+
+                h1 {
+                    font-size: clamp(42px, 7vw, 60px);
+                }
+
+                p {
+                    max-width: 600px;
+                    font-size: 16px;
+                }
+
+                .hero-buttons {
+                    .button {
+                        font-size: 15px;
+                    }
+                }
+            }
+
+            .hero-visual {
+                width: 100%;
+                max-width: 600px;
+                min-height: 0;
+                margin: 0 auto;
+                padding: 15px 12px 25px;
+            }
+
+            .visual-card-main {
+                width: 100%;
+                max-width: none;
+                height: 380px;
+                margin: 0;
+
+                .visual-content {
+                    left: 22px;
+                    bottom: 18px;
+                }
+            }
+
+            .floating-card-top {
+                left: -5px;
+                top: 0;
+            }
+
+            .floating-card-bottom {
+                right: -5px;
+                bottom: 0;
+            }
+        }
+    }
+}
+
+/* Téléphones */
+@media (max-width: 600px) {
+    .about-hero {
+        padding: 45px 0;
+
+        .hero-content {
+            gap: 25px;
+
+            .hero-text {
+                .section-label {
+                    font-size: 11px;
+                    letter-spacing: 1px;
+                    gap: 6px;
+                }
+
+                h1 {
+                    margin: 18px 0;
+                    font-size: clamp(34px, 9vw, 46px);
+                    line-height: 1.08;
+                }
+
+                p {
+                    margin-top: 15px;
+                    font-size: 14px;
+                    line-height: 1.75;
+                }
+
+                .hero-buttons {
+                    flex-direction: column;
+                    align-items: stretch;
+                    gap: 10px;
+                    margin-top: 22px;
+
+                    .button {
+                        width: 100%;
+                        min-height: 44px;
+                        padding: 11px 12px;
+                        font-size: 13px;
+                        text-align: center;
+                    }
+                }
+            }
+
+            .hero-visual {
+                padding: 20px 5px 25px;
+            }
+
+            .visual-card-main {
+                height: clamp(230px, 65vw, 330px);
+                border-radius: 12px;
+
+                .visual-content {
+                    left: 13px;
+                    right: 12px;
+                    bottom: 12px;
+
+                    span {
+                        font-size: 10px;
+                        letter-spacing: 1px;
+                    }
+
+                    h3 {
+                        max-width: 280px;
+                        font-size: 18px;
+                    }
+                }
+            }
+
+            .floating-card {
+                padding: 8px 10px;
+                gap: 7px;
+                border-radius: 9px;
+
+                i {
+                    font-size: 14px;
+                }
+
+                strong {
+                    font-size: 14px;
+                }
+
+                span {
+                    font-size: 11px;
+                }
+            }
+
+            .floating-card-top {
+                left: -5px;
+                top: 5px;
+            }
+
+            .floating-card-bottom {
+                right: -5px;
+                bottom: 0;
+            }
+        }
+    }
+}
+
+/* Petits téléphones */
+@media (max-width: 380px) {
+    .about-hero {
+        padding: 35px 0;
+
+        .hero-content {
+            gap: 20px;
+
+            .hero-text {
+                .section-label {
+                    font-size: 10px;
+                    letter-spacing: 0.6px;
+                }
+
+                h1 {
+                    font-size: 32px;
+                }
+
+                p {
+                    font-size: 13px;
+                }
+
+                .hero-buttons {
+                    .button {
+                        font-size: 12px;
+                    }
+                }
+            }
+
+            .hero-visual {
+                padding-left: 3px;
+                padding-right: 3px;
+            }
+
+            .visual-card-main {
+                height: 230px;
+
+                .visual-content {
+                    h3 {
+                        font-size: 16px;
+                    }
+                }
+            }
+
+            .floating-card {
+                padding: 7px 8px;
+                gap: 5px;
+
+                strong {
+                    font-size: 12px;
+                }
+
+                span {
+                    font-size: 10px;
+                }
+
+                i {
+                    font-size: 12px;
+                }
+            }
+        }
+    }
+}
+
+/* Largeur minimale : 320px */
+@media (max-width: 340px) {
+    .about-hero {
+        padding: 28px 0;
+
+        .hero-content {
+            gap: 18px;
+
+            .hero-text {
+                .section-label {
+                    font-size: 9px;
+                }
+
+                h1 {
+                    font-size: 29px;
+                    letter-spacing: -0.5px;
+                }
+
+                p {
+                    font-size: 12px;
+                }
+
+                .hero-buttons {
+                    .button {
+                        gap: 6px;
+                        padding: 10px 7px;
+                        font-size: 11px;
+                    }
+                }
+            }
+
+            .visual-card-main {
+                height: 205px;
+
+                .visual-content {
+                    left: 10px;
+                    right: 8px;
+                    bottom: 10px;
+
+                    span {
+                        font-size: 9px;
+                    }
+
+                    h3 {
+                        font-size: 14px;
+                    }
+                }
+            }
+
+            .floating-card {
+                padding: 6px;
+                gap: 5px;
+
+                strong {
+                    font-size: 11px;
+                }
+
+                span {
+                    font-size: 9px;
+                }
+            }
+        }
+    }
+}
+
+/* Protection contre les débordements */
+.about-hero,
+.about-hero * {
+    box-sizing: border-box;
+}
+
+.about-hero .container,
+.about-hero .hero-content,
+.about-hero .hero-text,
+.about-hero .hero-visual {
+    min-width: 0;
+}
+
+.about-hero img {
+    display: block;
+    max-width: 100%;
+}

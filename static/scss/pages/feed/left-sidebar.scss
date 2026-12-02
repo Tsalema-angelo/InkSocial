@@ -1,0 +1,116 @@
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+
+
+    .left-sidebar {
+
+        position: sticky;
+        top: 130px;
+        height: calc(100vh - 64px);
+        overflow: hidden;
+        width: 18rem;
+        padding-top: 60px;
+        
+
+        .quote-card {
+
+            position: relative;
+            overflow: hidden;
+            min-height: 350px;
+            margin-bottom: 5px;
+            border: 1px solid v.$color-border;
+            border-radius: 11px;
+            background: linear-gradient(
+                135deg,
+                #16120c,
+                #0d0d0d
+            );
+
+            &:hover {
+                border-color: rgba(238, 166, 41, 0.726);
+            }
+
+
+            .quote-overlay {
+                position: absolute;
+                inset: 0;
+                overflow: hidden;
+                background: radial-gradient(
+                    circle at 80% 20%,
+                    rgba(190, 144, 64, .322),
+                    transparent 50%
+                );
+
+                img{
+
+                    height: 100%;
+                    width: 100%;
+                    object-fit: cover;
+                    object-position: center;
+
+                }
+            }
+
+
+            .quote-content {
+
+                position: relative;
+
+                padding: 20px;
+
+
+                p {
+
+                    color: v.$color-white;
+
+                    font-family: Georgia, serif;
+
+                    font-size: 40px;
+
+                }
+
+
+                .quote-line {
+
+                    width: 45px;
+                    height: 2px;
+
+                    margin-bottom: 10px;
+
+                    background: v.$color-gold;
+                }
+            }
+        }
+
+        .sidebar-footer {
+
+            color: #555;
+            font-size: v.$font-size-xl;
+            line-height: 1.8;
+
+            a {
+
+                &:hover {
+
+                    color: v.$color-gold;
+                }
+            }
+
+
+            span {
+
+                margin: 0 5px;
+                i{
+                    font-size: 8px;
+                }
+            }
+
+        }
+
+    }
+
+
+
+
+

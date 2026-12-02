@@ -1,0 +1,476 @@
+
+{% extends "layouts/base.html" %}
+
+{% block title %}Vérification tatoueur | InkSocial{% endblock %}
+
+{% block content %}
+
+<main class="verification-page">
+
+    <div class="verification-container">
+
+        <!-- EN-TÊTE -->
+        <header class="verification-header">
+
+            <a href="{{ url_for('profil.profil_view') }}"
+               class="verification-back">
+                <i class="fas fa-arrow-left"></i>
+                Retour au profil
+            </a>
+
+            <div class="verification-heading">
+
+                <div class="verification-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+
+                <span class="verification-eyebrow">
+                    ESPACE PROFESSIONNEL
+                </span>
+
+                <h1>Devenir tatoueur vérifié</h1>
+
+                <p>
+                    Présentez votre expérience et vos réalisations
+                    pour obtenir la certification professionnelle
+                    InkSocial.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- MESSAGES FLASH -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="verification-flashes">
+
+                    {% for category, message in messages %}
+                        <div class="verification-alert {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- FORMULAIRE -->
+        <form
+            method="POST"
+            action="{{ url_for('verification.demande') }}"
+            enctype="multipart/form-data"
+            class="verification-form"
+        >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <!-- SECTION 1 -->
+            <section class="verification-section">
+
+                <div class="section-heading">
+
+                    <span class="section-number">01</span>
+
+                    <div>
+                        <h2>Informations professionnelles</h2>
+                        <p>Présentez votre activité de tatoueur.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="nom_studio">
+                            Nom du studio
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nom_studio"
+                            name="nom_studio"
+                            placeholder="Ex : Black Ink Studio"
+                            maxlength="150"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="type_activite">
+                            Type d'activité
+                            <span class="required">*</span>
+                        </label>
+
+                        <select
+                            id="type_activite"
+                            name="type_activite"
+                            required
+                        >
+                            <option value="">Choisir une activité</option>
+                            <option value="Tatoueur indépendant">
+                                Tatoueur indépendant
+                            </option>
+                            <option value="Tatoueur en studio">
+                                Tatoueur en studio
+                            </option>
+                            <option value="Propriétaire de studio">
+                                Propriétaire de studio
+                            </option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="formation">
+                            Formation professionnelle
+                        </label>
+
+                        <input
+                            type="text"
+                            id="formation"
+                            name="formation"
+                            placeholder="Ex : Formation en tatouage..."
+                            maxlength="255"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="description">
+                            Présentation de votre activité
+                            <span class="required">*</span>
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="5"
+                            maxlength="3000"
+                            placeholder="Présentez votre expérience, votre parcours et votre approche du tatouage..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 2 -->
+            <section class="verification-section">
+
+                <div class="section-heading">
+
+                    <span class="section-number">02</span>
+
+                    <div>
+                        <h2>Documents justificatifs</h2>
+                        <p>
+                            Ajoutez les preuves nécessaires
+                            à votre identification.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="upload-group">
+
+                    <label for="piece_identite">
+                        <i class="fas fa-id-card"></i>
+                        Pièce d'identité
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="piece_identite"
+                        name="piece_identite"
+                        accept=".jpg,.jpeg,.png,.webp"
+                        multiple
+                        required
+                    >
+
+                    <small>
+                        Document confidentiel. Ajoutez exactement 2 photos (recto et verso) au format JPG, PNG ou WEBP.
+                    </small>
+
+                </div>
+
+
+                <div class="upload-group">
+
+                    <label for="photo_studio">
+                        <i class="fas fa-store"></i>
+                        Photo de votre studio
+                    </label>
+
+                    <input
+                        type="file"
+                        id="photo_studio"
+                        name="photo_studio"
+                        accept=".jpg,.jpeg,.png,.webp"
+                    >
+
+                    <small>
+                        Présentez votre espace de travail.
+                    </small>
+
+                </div>
+
+
+                <div class="upload-group">
+
+                    <label for="certificat">
+                        <i class="fas fa-certificate"></i>
+                        Certificat de formation
+                    </label>
+
+                    <input
+                        type="file"
+                        id="certificat"
+                        name="certificat"
+                        accept=".jpg,.jpeg,.png,.webp,.pdf"
+                    >
+
+                    <small>
+                        Facultatif, si vous possédez un certificat.
+                    </small>
+
+                </div>
+
+
+                <div class="upload-group portfolio-upload">
+
+                    <label for="portfolio">
+                        <i class="fas fa-images"></i>
+                        Portfolio de vos tatouages
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="portfolio"
+                        name="portfolio"
+                        accept=".jpg,.jpeg,.png,.webp"
+                        multiple
+                        required
+                    >
+
+                    <small>
+                        Ajoutez au minimum 5 photos de vos propres
+                        réalisations.
+                    </small>
+
+                    <div id="portfolio-preview"
+                         class="portfolio-preview">
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 3 -->
+            <section class="verification-section">
+
+                <div class="section-heading">
+
+                    <span class="section-number">03</span>
+
+                    <div>
+                        <h2>Hygiène et sécurité</h2>
+                        <p>
+                            Confirmez vos pratiques professionnelles.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="security-options">
+
+                    <label class="security-option">
+
+                        <input
+                            type="checkbox"
+                            name="materiel_sterile"
+                        >
+
+                        <span class="custom-checkbox"></span>
+
+                        <span>
+                            <strong>Matériel stérile</strong>
+                            <small>
+                                Je respecte les procédures de stérilisation
+                                du matériel réutilisable.
+                            </small>
+                        </span>
+
+                    </label>
+
+
+                    <label class="security-option">
+
+                        <input
+                            type="checkbox"
+                            name="aiguilles_usage_unique"
+                        >
+
+                        <span class="custom-checkbox"></span>
+
+                        <span>
+                            <strong>Aiguilles à usage unique</strong>
+                            <small>
+                                J'utilise des aiguilles stériles
+                                à usage unique.
+                            </small>
+                        </span>
+
+                    </label>
+
+
+                    <label class="security-option">
+
+                        <input
+                            type="checkbox"
+                            name="respect_hygiene"
+                        >
+
+                        <span class="custom-checkbox"></span>
+
+                        <span>
+                            <strong>Respect des règles d'hygiène</strong>
+                            <small>
+                                Je respecte les règles d'hygiène,
+                                de désinfection et de sécurité.
+                            </small>
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION 4 -->
+            <section class="verification-section declaration-section">
+
+                <div class="section-heading">
+
+                    <span class="section-number">04</span>
+
+                    <div>
+                        <h2>Déclaration</h2>
+                        <p>Dernière étape avant l'envoi.</p>
+                    </div>
+
+                </div>
+
+
+                <label class="declaration-option">
+
+                    <input
+                        type="checkbox"
+                        name="declaration"
+                        value="oui"
+                        required
+                    >
+
+                    <span>
+                        Je certifie que les informations fournies
+                        sont exactes, que les photos présentées
+                        correspondent à mes propres réalisations
+                        et que je respecte les règles professionnelles
+                        applicables.
+                    </span>
+
+                </label>
+
+            </section>
+
+
+            <!-- ACTIONS -->
+            <div class="verification-actions">
+
+                <a
+                    href="{{ url_for('profil.profil_view') }}"
+                    class="btn-cancel"
+                >
+                    Annuler
+                </a>
+
+                <button
+                    type="submit"
+                    class="btn-submit"
+                >
+                    <i class="fas fa-paper-plane"></i>
+                    Envoyer ma demande
+                </button>
+
+            </div>
+
+
+            <p class="verification-footer-note">
+                <i class="fas fa-lock"></i>
+                Vos documents personnels sont confidentiels
+                et réservés à la vérification administrative.
+            </p>
+
+        </form>
+
+    </div>
+
+</main>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const portfolioInput = document.getElementById("portfolio");
+    const preview = document.getElementById("portfolio-preview");
+
+    portfolioInput.addEventListener("change", function () {
+
+        preview.innerHTML = "";
+
+        const fichiers = Array.from(this.files);
+
+        if (fichiers.length < 5) {
+            preview.innerHTML =
+                '<p class="portfolio-error">Ajoutez au minimum 5 photos.</p>';
+        }
+
+        fichiers.forEach(function (fichier) {
+
+            if (!fichier.type.startsWith("image/")) {
+                return;
+            }
+
+            const image = document.createElement("img");
+            const url = URL.createObjectURL(fichier);
+
+            image.src = url;
+            image.alt = "Aperçu du tatouage";
+
+            preview.appendChild(image);
+        });
+
+    });
+
+});
+</script>
+
+{% endblock %}

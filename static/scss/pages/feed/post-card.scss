@@ -1,0 +1,305 @@
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+
+
+    .main-content{
+        @include m.main-content();
+
+        .post-card {
+
+            margin-bottom: 20px;
+            
+            padding: 17px;
+            
+            border: 1px solid rgba(255,255,255,.09);
+            
+            border-radius: 12px;
+            
+            background: #101010;
+            
+            transition: .25s;
+            
+            &:hover {
+                
+                border-color: rgba(238, 166, 41, 0.397);
+            }
+
+            .post-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 15px;  
+
+                .post-user {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+
+                    .post-avatar{
+                        height: 50px;
+                        width: 50px;
+                        position: relative;
+                        flex-shrink: 0;
+
+                        img {
+                            height: 50px;
+                            width: 50px;
+                            
+                            display: block;
+                            
+                            object-fit: cover;
+                            
+                            border: 1px solid v.$color-gold-dark;
+                            border-radius: 50%;
+                        }
+
+                        .online {
+                            height: 12px;
+                            width: 12px;
+                            position: absolute;
+                            right: 5px;
+                            bottom: 1px;                  
+                            border: 2px solid v.$color-black;                 
+                            border-radius: 50%;
+                            background: v.$color-online;
+                        }
+                    }
+
+                    .name-line{
+                        display: flex;
+                        align-items: center;
+                        flex-wrap: wrap;
+                        gap: 5px;
+
+                        h3{
+                            font-size: v.$font-size-2xl;
+                            margin: 0;
+                        }
+
+                        
+                        .verified {
+                            height: 15px;
+                            width: 15px;
+                            margin: 0;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            border-radius: 50%;
+                            background: v.$color-gold;
+                            color: v.$color-black;
+                            font-size: 12px;
+                        }
+
+                    }
+
+                    p{
+                        margin-top: 5px;
+                        color: #777;
+                        font-size: v.$font-size-lg;
+                    }
+   
+                        
+                    small {
+                            
+                        display: block;
+                        margin-top: 3px;
+                        color: #555;                       
+                        font-size: v.$font-size-md;
+
+                        .fa-earth-africa{
+                            font-size: v.$font-size-xl;
+                        }
+
+                    }
+                }
+
+                .post-menu {
+                    background: transparent;
+                    color: #666;
+                    font-size: 30px;
+                    border: none;
+                        &:hover {
+                            color: v.$color-gold;
+                        }
+                }
+                
+            }
+
+            .post-text{
+                color: #ccc;
+                margin-bottom: 13px;
+                font-size: v.$font-size-xl;
+                line-height: 1.65;
+
+                .hashtags{
+                    margin-top: 8px;
+                    color: v.$color-gold-light;
+                    word-spacing: 6px;
+                    font-size: v.$font-size-xl;
+                }
+            }
+
+            .post-image{
+                position: relative;
+                overflow: hidden;
+                border-radius: 10px;
+                background: v.$color-black;
+
+                img{
+                    width: 100%;
+                    max-height: 620px;
+                    display: block;
+                    object-fit: cover;
+                }
+
+                .fullscreen{
+                    height: 40px;
+                    width: 40px;
+                    position: absolute;
+                    right: 10px;
+                    bottom: 10px;
+                    border: 1px solid rgba(255, 255, 255, .2);
+                    border-radius: 14px;
+                    background: rgba(0, 0, 0, .65);
+                    color: white;
+                    backdrop-filter: blur(6px);
+
+                    i{
+                        font-size: v.$font-size-xl;
+                    }
+
+                    &:hover{
+                        border-color: v.$color-gold;
+                        color: v.$color-gold-light;
+                    }
+
+                }
+            }
+
+            .post-stats{
+                display: flex;
+                align-items: center;
+                justify-content: space-around;
+                padding: 10px 2px;
+                border-bottom: 1px solid v.$color-gold-border;
+                color: #777;
+                font-weight: v.$font-size-lg;
+
+                .heart-red{
+                    color: v.$color-red;
+                }
+            }
+
+            .post-actions{
+                display: grid;
+                grid-template-columns: repeat(3,1fr);
+                gap: 25px;
+                padding-top: 20px;
+
+                button{
+                    border-radius: 10px;
+                    padding: 15px 10px;
+                    border: 1px solid transparent;
+                    color: #888;
+                    font-size: v.$font-size-lg;
+                    background: rgba(99, 97, 95, 0.274);
+                    transition:  .25s;
+
+                    &:hover{
+                        border-color: v.$color-gold-border;
+                        background: rgba(211, 184, 30, 0.253);
+                        color: v.$color-gold;
+                        font-size: v.$font-size-xl;
+                    }
+                }
+            }
+
+            .comment{
+                display: flex;
+                gap: 10px;
+                margin-top: 15px;
+                padding-top: 20px;
+                border-top: 1px solid v.$color-gold-border;
+
+                img{
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 50%;
+                    border: 1.5px solid v.$color-gold;
+                }
+
+                div{
+                    min-width: 0;
+                    padding: 8px 10px;
+                    border-radius: 8px;
+                    background: #b8a5392f;
+
+                    strong{
+                        color: v.$color-white;
+                        font-size: v.$font-size-2xl;
+                    }
+
+                    p{
+                        color: #e6dcdcb0;
+                    }
+
+                    small{
+                        color: v.$color-muted;
+                    }
+
+                    
+                }
+            }
+
+            .comment-input{
+                display: flex;
+                gap: 10px;
+                margin-top: 10px;
+
+                input{
+                    flex: 1;
+                    min-width: 0;
+                    height: 45px;
+                    margin-top: 10px;
+                    padding: 0 15px;
+                    border-radius: 18px;
+                    border: 1px solid rgba(255, 255, 255, 0.103);
+                    outline: none;
+                    background: #0b0b0b;
+                    color: #eee;
+                    font-size: v.$font-size-xl;
+
+                    &:focus{
+                        border-color: v.$color-gold-dark;
+                    }
+                    &::placeholder{
+                        color: #555;
+                    }
+
+                }
+
+                button {
+
+                    height: 50px;
+                    width: 50px;
+                    margin-top: 6px;
+                    flex-shrink: 0;
+                    border: 1px solid v.$color-gold-dark;
+                    border-radius: 50%;
+                    background: transparent;
+                    color: v.$color-gold;
+                    &:hover {
+                        
+                        background: v.$color-gold;
+                        color: v.$color-black;
+                    }
+                }
+           
+            }
+            
+        }
+        
+    }
+
+

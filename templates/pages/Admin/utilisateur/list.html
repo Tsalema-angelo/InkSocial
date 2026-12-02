@@ -1,0 +1,317 @@
+
+{% extends "layouts/base_admin.html" %}
+{% from "components/pagination.html" import render_pagination %}
+
+{% block title %}Utilisateurs | InkSocial{% endblock %}
+
+{% block content %}
+
+<main class="admin-main">
+    <header class="admin-topbar">
+        <div class="admin-breadcrumb">
+            <span>Administration</span>
+            <b>/</b>
+            <strong>Utilisateurs</strong>
+        </div>
+
+        <div class="admin-topbar__actions">
+
+            <div class="admin-profile" data-admin-profile-menu>
+                
+                <div class="admin-avatar admin-avatar--top presence-avatar">
+                    {{ utilisateur.profile.name[0]|upper if utilisateur.profile and utilisateur.profile.name else "A" }}
+                    <span class="presence-indicator{% if utilisateur.is_online %} is-online{% endif %}"
+                        data-presence-user-id="{{ utilisateur.id }}" {% if not utilisateur.is_online %}hidden{% endif %}
+                        aria-label="En ligne"></span>
+                </div>
+
+                <div class="admin-profile__info">
+                    <strong>Administrateur</strong>
+                    <span>Super Admin</span>
+                </div>
+
+                <button type="button" class="admin-profile__more" aria-label="Ouvrir les options administrateur"
+                    aria-expanded="false" data-admin-profile-menu-button>•••</button>
+
+                <div class="admin-profile-menu" hidden data-admin-profile-menu-panel>
+                    <a href="{{ url_for('profil.profil_view') }}">
+                        <i class="fa-regular fa-user"></i> Mon profil
+                    </a>
+                    <a href="{{ url_for('profil.edit_profil') }}">
+                        <i class="fa-regular fa-pen-to-square"></i> Modifier mon profil
+                    </a>
+                    <a href="{{ url_for('admin.transfer_admin') }}" class="admin-profile-menu__transfer">
+                        <i class="fa-solid fa-shield-halved"></i> Changer d'administrateur
+                    </a>
+                    <a href="{{ url_for('setting.setting_list_view') }}">
+                        <i class="fa-solid fa-lock"></i> Sécurité du compte
+                    </a>
+                    <form class="logout-form" method="POST" action="{{ url_for('auth.logout_view') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="admin-profile-menu__logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Déconnexion</button></form>
+                </div>
+            </div>
+
+
+        </div>
+
+    </header>
+
+    <div class="admin-content admin-users-page">
+
+        <!-- EN-TÊTE -->
+        <section class="users-header">
+            <div>
+                <p class="admin-eyebrow">GESTION DE LA COMMUNAUTÉ</p>
+                <h1>Utilisateurs</h1>
+                <p class="users-header__description">
+                    Gérez les comptes et suivez les membres de InkSocial.
+                </p>
+            </div>
+
+            <div class="users-header__count">
+                <span class="users-header__count-icon">
+                    <i class="fa-solid fa-users"></i>
+                </span>
+                <div>
+                    <strong>{{ nombres_utilisateurs }}</strong>
+                    <span>Utilisateurs inscrits</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECHERCHE ET FILTRES -->
+        <section class="users-toolbar">
+            <form method="GET"
+                  action="{{ url_for('utilisateur.list_utilisateur_view') }}"
+                  class="users-filters">
+
+                <label class="users-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        type="search"
+                        name="q"
+                        placeholder="Rechercher un utilisateur..."
+                        value="{{ request.args.get('q', '') }}"
+                        aria-label="Rechercher un utilisateur">
+                </label>
+
+                <select name="role" aria-label="Filtrer par rôle">
+                    <option value="">Tous les rôles</option>
+                    <option value="client"
+                        {% if request.args.get('role') == 'client' %}selected{% endif %}>
+                        Client
+                    </option>
+                    <option value="tatoueur"
+                        {% if request.args.get('role') == 'tatoueur' %}selected{% endif %}>
+                        Tatoueur
+                    </option>
+                    <option value="admin"
+                        {% if request.args.get('role') == 'admin' %}selected{% endif %}>
+                        Administrateur
+                    </option>
+                </select>
+
+                <select name="statut" aria-label="Filtrer par statut">
+                    <option value="">Tous les statuts</option>
+                    <option value="actif"
+                        {% if request.args.get('statut') == 'actif' %}selected{% endif %}>
+                        Actifs
+                    </option>
+                    <option value="inactif"
+                        {% if request.args.get('statut') == 'inactif' %}selected{% endif %}>
+                        Inactifs
+                    </option>
+                </select>
+
+                <button type="submit" class="users-filter-button">
+                    <i class="fa-solid fa-filter"></i>
+                    Filtrer
+                </button>
+
+                <a href="{{ url_for('utilisateur.list_utilisateur_view') }}"
+                   class="users-reset-button"
+                   aria-label="Réinitialiser les filtres">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </a>
+            </form>
+        </section>
+
+        <!-- MESSAGES -->
+        {% if errors %}
+            <div class="users-alert users-alert--error">
+                {% for error in errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if success %}
+            <div class="users-alert users-alert--success">
+                {% for message in success %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- TABLEAU -->
+        <section class="admin-panel users-panel">
+
+            <div class="users-panel__header">
+                <div>
+                    <h2>Liste des membres</h2>
+                    <p>Consultez les informations des comptes inscrits.</p>
+                </div>
+
+                <span class="users-panel__total">
+                    {{ pagination.total }} résultat(s)
+                </span>
+            </div>
+
+            <div class="users-table-wrapper">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>UTILISATEUR</th>
+                            <th>RÔLE</th>
+                            <th>STATUT</th>
+                            <th>INSCRIPTION</th>
+                            <th class="users-table__actions-heading">ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for utilisateur in utilisateurs %}
+                            <tr>
+                                <td>
+                                    <div class="users-identity">
+                                        <div class="users-identity__avatar presence-avatar">
+                                            {% if utilisateur.profile and utilisateur.profile.avatar and utilisateur.profile.avatar != 'default.png' %}
+                                                <img class="users-identity__photo"
+                                                     src="{{ url_for('static', filename='uploads/' ~ utilisateur.profile.avatar) }}"
+                                                     alt="Photo de {{ utilisateur.profile.name }}">
+                                            {% else %}
+                                                <span>
+                                                    {{ (utilisateur.profile.name if utilisateur.profile else utilisateur.email)[:2]|upper }}
+                                                </span>
+                                            {% endif %}
+                                            <span class="presence-indicator{% if utilisateur.is_online %} is-online{% endif %}"
+                                                data-presence-user-id="{{ utilisateur.id }}"
+                                                {% if not utilisateur.is_online %}hidden{% endif %}
+                                                aria-label="En ligne"></span>
+                                        </div>
+
+                                        <div class="users-identity__info">
+                                            <strong>
+                                                {{ utilisateur.profile.name if utilisateur.profile else utilisateur.email.split('@')[0] }}
+                                            </strong>
+                                            <span>{{ utilisateur.email }}</span>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    {% set role = utilisateur.effective_role %}
+                                    <span class="users-role
+                                        {% if role == 'tatoueur' %}
+                                            users-role--tattooer
+                                        {% elif role == 'admin' or role == 'administrateur' %}
+                                            users-role--admin
+                                        {% else %}
+                                            users-role--client
+                                        {% endif %}">
+                                        {{ 'Tatoueur' if role == 'tatoueur' else 'Administrateur' if role == 'admin' else 'Client' }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="users-status {% if utilisateur.is_online %}users-status--active{% else %}users-status--inactive{% endif %}"
+                                        data-presence-status-user-id="{{ utilisateur.id }}">
+                                        <i></i>
+                                        <span data-presence-status-label>
+                                            {{ 'En ligne' if utilisateur.is_online else 'Hors ligne' }}
+                                        </span>
+                                    </span>
+                                </td>
+
+                                <td class="users-date">
+                                    {% if utilisateur.profile and utilisateur.profile.date_creation %}
+                                        {{ utilisateur.profile.date_creation.strftime('%d/%m/%Y') }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <div class="users-actions">
+                                        {% if utilisateur.profile %}
+                                            <a href="{{ url_for('profil.profil_public', user_id=utilisateur.id) }}"
+                                               class="users-action users-action--view"
+                                               title="Consulter"
+                                               aria-label="Consulter le profil de {{ utilisateur.profile.name }}">
+                                                <i class="fa-regular fa-eye"></i>
+                                            </a>
+                                        {% else %}
+                                            <span class="users-action users-action--disabled"
+                                                  title="Ce compte n'a pas encore de profil"
+                                                  aria-disabled="true">
+                                                <i class="fa-regular fa-eye"></i>
+                                            </span>
+                                        {% endif %}
+
+                                        <a href="{{ url_for('utilisateur.modifier_utilisateur', user_id=utilisateur.id) }}"
+                                           class="users-action users-action--edit"
+                                           title="Modifier"
+                                           aria-label="Modifier l'utilisateur {{ utilisateur.email }}">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </a>
+
+                                        {% if utilisateur.role == 'admin' %}
+                                            <span class="users-action users-action--disabled"
+                                                  title="Transférez d'abord les droits administrateur avant toute suppression"
+                                                  aria-disabled="true">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </span>
+                                        {% else %}
+                                            <form method="POST"
+                                                  action="{{ url_for('utilisateur.supprimer_utilisateur', user_id=utilisateur.id) }}"
+                                                  onsubmit="return confirm('Supprimer définitivement le compte de cet utilisateur ? Cette action est irréversible.');">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                <button type="submit"
+                                                        class="users-action"
+                                                        title="Supprimer définitivement"
+                                                        aria-label="Supprimer définitivement le compte de {{ utilisateur.email }}">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="5">
+                                    <div class="users-empty">
+                                        <i class="fa-solid fa-users"></i>
+                                        <strong>Aucun utilisateur trouvé</strong>
+                                        <span>
+                                            Modifiez votre recherche ou réinitialisez les filtres.
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <footer class="users-panel__footer">
+                <span>
+                    Affichage de {{ utilisateurs|length }} utilisateur(s)
+                </span>
+            </footer>
+            {{ render_pagination(pagination, 'utilisateur.list_utilisateur_view', pagination_args) }}
+        </section>
+
+    </div>
+</main>
+
+{% endblock content %}

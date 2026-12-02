@@ -1,0 +1,57 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<section class="info-page">
+
+    <div class="container">
+
+        <header class="info-hero">
+            <p class="info-kicker">Ressources</p>
+            <h1>Conseils tatouage</h1>
+            <p>
+                Quatre repères avant de choisir un artiste, puis les styles
+                réellement déclarés par les profils vérifiés.
+            </p>
+        </header>
+
+        <div class="info-cards">
+            {% for conseil in conseils %}
+            <article class="info-card">
+                <div>
+                    <p class="info-kicker"><i class="{{ conseil.icone }}"></i></p>
+                    <h3>{{ conseil.titre }}</h3>
+                    <p>{{ conseil.texte }}</p>
+                    <a href="{{ conseil.lien }}">
+                        {{ conseil.lien_texte }}
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <section class="info-block">
+            <h3>Styles à explorer</h3>
+            {% if styles %}
+            <div class="info-chips">
+                {% for style in styles %}
+                <a href="{{ style.lien }}">
+                    {{ style.nom }}
+                    <span>{{ style.nombre }}</span>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="info-empty">
+                Aucun style n'est encore renseigné.
+                <a href="{{ url_for('search.search_list_view') }}">Ouvrir la recherche</a>
+            </p>
+            {% endif %}
+        </section>
+
+    </div>
+
+</section>
+
+{% endblock %}

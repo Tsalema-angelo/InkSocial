@@ -1,0 +1,602 @@
+
+{% extends "layouts/base.html" %}
+{% from "components/location.html" import carte %}
+
+{% block title %}Recherche | InkSocial{% endblock %}
+
+{% block content %}
+
+<main class="search-page">
+
+    <!-- ==========================================
+         EN-TÊTE ET BARRE DE RECHERCHE
+    =========================================== -->
+
+    <section class="search-hero">
+
+        <span class="eyebrow">EXPLORER INKSOCIAL</span>
+
+        <h1>
+            Trouvez votre <span>inspiration.</span>
+        </h1>
+
+        <p>
+            Découvrez des tatoueurs, des clients et de nouveaux univers.
+        </p>
+
+        <form
+            class="big-search"
+            action="{{ url_for('search.search_list_view') }}"
+            method="GET"
+            role="search"
+        >
+
+            <span class="search-icon" aria-hidden="true">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+
+            <input
+                type="search"
+                id="searchInput"
+                name="q"
+                value="{{ terme }}"
+                placeholder="Nom, pseudo, spécialité ou localisation..."
+                autocomplete="off"
+                aria-label="Rechercher un membre"
+            >
+
+            <button type="submit" class="search-button">
+                Rechercher
+            </button>
+
+        </form>
+
+        <!-- SUGGESTIONS -->
+
+        <div class="search-suggestions" id="suggestions">
+
+            <span>Suggestions :</span>
+
+            {% for suggestion in [
+                "Blackwork",
+                "Fine Line",
+                "Réalisme",
+                "Japonais",
+            ] %}
+
+                <button
+                    type="button"
+                    data-search="{{ suggestion }}"
+                >
+                    {{ suggestion }}
+                </button>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- FILTRE TATOUERS / CLIENTS -->
+
+        <form
+            class="search-suggestions search-type-filter"
+            method="GET"
+            action="{{ url_for('search.search_list_view') }}"
+        >
+            <span>Type de profil :</span>
+
+            <input type="hidden" name="q" value="{{ terme }}">
+
+            <button type="submit" name="type" value="all"
+                class="{% if type_profil == 'all' %}is-active{% endif %}">
+                Tous
+            </button>
+
+            <button type="submit" name="type" value="tatoueur"
+                class="{% if type_profil == 'tatoueur' %}is-active{% endif %}">
+                Tatoueurs
+            </button>
+
+            <button type="submit" name="type" value="client"
+                class="{% if type_profil == 'client' %}is-active{% endif %}">
+                Clients
+            </button>
+        </form>
+
+    </section>
+
+
+    <!-- ==========================================
+         RECHERCHES POPULAIRES
+    =========================================== -->
+
+    <section class="popular-section">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-label">TENDANCES</span>
+                <h2>Recherches populaires</h2>
+            </div>
+
+            <span class="trend-text">Styles à découvrir</span>
+
+        </div>
+
+        <div class="trend-grid">
+
+            {% for tendance in [
+                {"nom": "Blackwork", "nombre": "Style graphique", "numero": "01"},
+                {"nom": "Fine Line", "nombre": "Lignes délicates", "numero": "02"},
+                {"nom": "Réalisme", "nombre": "Détails précis", "numero": "03"},
+                {"nom": "Japonais", "nombre": "Art traditionnel", "numero": "04"}
+            ] %}
+
+                <button
+                    type="button"
+                    class="trend-card"
+                    data-search="{{ tendance.nom }}"
+                >
+
+                    <span class="trend-number">
+                        {{ tendance.numero }}
+                    </span>
+
+                    <div>
+                        <strong>{{ tendance.nom }}</strong>
+                        <small>{{ tendance.nombre }}</small>
+                    </div>
+
+                    <span class="trend-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </button>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         RÉSULTATS DE RECHERCHE
+    =========================================== -->
+
+    <section class="results-section" id="resultsSection">
+
+        <div class="results-header">
+
+            <div>
+
+                <span class="section-label">RÉSULTATS</span>
+
+                <h2>
+                    {% if terme %}
+                        Résultats pour « {{ terme }} »
+                    {% elif type_profil == 'client' %}
+                        Découvrir les clients
+                    {% elif type_profil == 'tatoueur' %}
+                        Découvrir les tatoueurs
+                    {% else %}
+                        Découvrir la communauté
+                    {% endif %}
+                </h2>
+
+            </div>
+
+            <div class="result-count">
+
+                <span>{{ artistes|length }}</span>
+
+                profil(s)
+
+            </div>
+
+        </div>
+        
+
+        <!-- ======================================
+             CARTES DES TATOUEURS
+        ======================================= -->
+
+        <div class="results-group" data-group="artist">
+
+            <div class="group-title">
+
+                <h3>
+                    {% if type_profil == 'client' %}
+                        Clients
+                    {% elif type_profil == 'tatoueur' %}
+                        Tatoueurs
+                    {% else %}
+                        Membres InkSocial
+                    {% endif %}
+                </h3>
+
+                <span>
+                    {{ artistes|length }} profil(s)
+                </span>
+
+            </div>
+
+
+            <div class="artist-grid">
+
+                {% for artiste in artistes %}
+
+                    <article class="artist-card">
+
+                        <!-- COUVERTURE -->
+
+                        <div class="artist-cover">
+
+                            {% if artiste.couverture %}
+
+                                <img
+                                    src="{{ url_for(
+                                        'static',
+                                        filename='uploads/' ~ artiste.couverture
+                                    ) }}"
+                                    alt="Couverture de {{ artiste.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <div class="artist-cover-placeholder">
+
+                                    <i
+                                        class="fa-solid fa-palette"
+                                        aria-hidden="true"
+                                    ></i>
+
+                                </div>
+
+                            {% endif %}
+
+                            <div
+                                class="cover-shade"
+                                aria-hidden="true"
+                            ></div>
+
+                            {% if artiste.est_verifie %}
+
+                                <span
+                                    class="verified"
+                                    title="Profil vérifié"
+                                    aria-label="Profil vérifié"
+                                >
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+
+                            {% endif %}
+
+                            {% if artiste.disponible %}
+
+                                <span class="availability">
+
+                                    <span class="availability-dot"></span>
+
+                                    Disponible
+
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- INFORMATIONS DU TATOUEUR -->
+
+                        <div class="artist-body">
+
+                            <!-- AVATAR -->
+
+                            <div class="artist-avatar presence-avatar">
+
+                                {% if artiste.avatar %}
+
+                                    <img
+                                        src="{{ url_for(
+                                            'static',
+                                            filename='uploads/' ~ artiste.avatar
+                                        ) }}"
+                                        alt="Photo de {{ artiste.name }}"
+                                        loading="lazy"
+                                    >
+
+                                {% else %}
+
+                                    <div class="avatar-placeholder">
+
+                                        <i
+                                            class="fa-solid fa-user"
+                                            aria-hidden="true"
+                                        ></i>
+
+                                    </div>
+
+                                {% endif %}
+
+                                <span class="presence-indicator{% if artiste.user.is_online %} is-online{% endif %}"
+                                    data-presence-user-id="{{ artiste.user.id }}"
+                                    {% if not artiste.user.is_online %}hidden{% endif %}
+                                    aria-label="En ligne"></span>
+
+                            </div>
+
+
+                            <!-- IDENTITÉ -->
+
+                            <div class="artist-info">
+
+                                <div class="artist-name">
+
+                                    <h3>{{ artiste.name }}</h3>
+
+                                    {% if artiste.est_verifie %}
+
+                                        <span
+                                            class="check"
+                                            title="Profil vérifié"
+                                        >
+                                            <i class="fa-solid fa-circle-check"></i>
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <p class="artist-pseudo">
+                                    <i class="fa-solid fa-at"></i>{{ artiste.pseudo }}
+                                </p>
+
+
+                                <span class="profession">
+                                    {% if artiste.est_tatoueur %}
+                                        Tatoueur
+                                    {% else %}
+                                        {{ artiste.profession or "Passionné de tatouage" }}
+                                    {% endif %}
+                                </span>
+
+
+                                {% if artiste.specialites %}
+
+                                    <p class="artist-specialties">
+
+                                        <i
+                                            class="fa-solid fa-wand-magic-sparkles"
+                                            aria-hidden="true"
+                                        ></i>
+
+                                        {{ artiste.specialites }}
+
+                                    </p>
+
+                                {% endif %}
+
+
+                                {% if artiste.localisation or artiste.address %}
+
+                                    {{ carte(
+                                        adresse=artiste.address,
+                                        localisation=artiste.localisation,
+                                        libelle=artiste.localisation or artiste.address,
+                                        css_class='location'
+                                    ) }}
+
+                                {% endif %}
+
+
+                                {% if artiste.annees_experience is not none %}
+                                
+                                    {% if artiste.est_tatoueur %}
+                                    <p class="artist-experience">
+
+                                        <i
+                                            class="fa-solid fa-award"
+                                            aria-hidden="true"
+                                        ></i>
+
+                                        {{ artiste.annees_experience }}
+                                        an(s) d'expérience
+
+                                    </p>
+                                    {% endif %}
+
+                                {% endif %}
+
+
+                                {% if artiste.biographie %}
+
+                                    <p class="artist-bio">
+                                        {{ artiste.biographie }}
+                                    </p>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- ==================================
+                                 BOUTONS PROFIL ET MESSAGE
+                            =================================== -->
+
+                            <div class="artist-actions">
+
+                                {% if session.get("user_id") %}
+
+                                    {% if session.get("user_id")|int != artiste.user_id %}
+
+                                        <!-- ENVOYER UN MESSAGE -->
+
+                                        <a
+                                            href="{{ url_for(
+                                                'message.nouvelle_conversation',
+                                                user_id=artiste.user_id
+                                            ) }}"
+                                            class="artist-message-btn"
+                                            aria-label="Envoyer un message à {{ artiste.name }}"
+                                        >
+
+                                            <i
+                                                class="fa-solid fa-paper-plane"
+                                                aria-hidden="true"
+                                            ></i>
+
+                                            <span>Message</span>
+
+                                        </a>
+
+                                    {% else %}
+
+                                        <!-- SON PROPRE PROFIL -->
+
+                                        <a
+                                            href="{{ url_for('profil.profil_view') }}"
+                                            class="artist-message-btn"
+                                        >
+
+                                            <i
+                                                class="fa-solid fa-user-check"
+                                                aria-hidden="true"
+                                            ></i>
+
+                                            <span>Mon profil</span>
+
+                                        </a>
+
+                                    {% endif %}
+
+                                {% else %}
+
+                                    <!-- UTILISATEUR NON CONNECTÉ -->
+
+                                    <a
+                                        href="{{ url_for('auth.login_view') }}"
+                                        class="artist-message-btn"
+                                        aria-label="Connectez-vous pour envoyer un message"
+                                    >
+
+                                        <i
+                                            class="fa-solid fa-paper-plane"
+                                            aria-hidden="true"
+                                        ></i>
+
+                                        <span>Se connecter</span>
+
+                                    </a>
+
+                                {% endif %}
+
+
+                                <!-- PROFIL PUBLIC -->
+
+                                <a
+                                    href="{{ url_for(
+                                        'profil.profil_public',
+                                        user_id=artiste.user_id
+                                    ) }}"
+                                    class="artist-profile-btn"
+                                    aria-label="Voir le profil de {{ artiste.name }}"
+                                >
+
+                                    <span>Profil</span>
+
+                                    <i
+                                        class="fa-solid fa-arrow-right"
+                                        aria-hidden="true"
+                                    ></i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                {% else %}
+
+                    <!-- AUCUN RÉSULTAT -->
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+
+                            <i
+                                class="fa-solid fa-magnifying-glass"
+                                aria-hidden="true"
+                            ></i>
+
+                        </div>
+
+                        {% if terme %}
+
+                            <h3>Aucun membre trouvé</h3>
+
+                            <p>
+                                Aucun profil ne correspond à
+                                « {{ terme }} ».
+                                Essaie un nom, un pseudo, une spécialité
+                                ou une localisation différente.
+                            </p>
+
+                        {% else %}
+
+                            <h3>Aucun membre disponible</h3>
+
+                            <p>
+                                Les profils des membres apparaîtront
+                                ici dès qu'ils seront enregistrés.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ==========================================
+     JAVASCRIPT : SUGGESTIONS DE RECHERCHE
+=========================================== -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const input = document.getElementById("searchInput");
+    const form = document.querySelector(".big-search");
+
+    if (!input || !form) {
+        return;
+    }
+
+    document.querySelectorAll("[data-search]").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            input.value = button.dataset.search || "";
+
+            form.requestSubmit();
+
+        });
+
+    });
+
+});
+</script>
+
+{% endblock content %}

@@ -1,0 +1,96 @@
+# ==============================
+# DJANGO / PYTHON
+# ==============================
+
+# Environnement virtuel
+venv/
+.venv/
+env/
+ENV/
+
+font
+# Fichiers Python compilés
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ==============================
+# DJANGO
+# ==============================
+
+# Base de données locale
+db.sqlite3
+db.sqlite3-journal
+
+# Fichiers statiques générés
+staticfiles/
+static_root/
+
+# Médias uploadés
+media/
+
+# ==============================
+# VARIABLES D'ENVIRONNEMENT
+# ==============================
+
+.env
+.env.*
+!.env.example
+
+# ==============================
+# IDE / ÉDITEURS
+# ==============================
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==============================
+# WINDOWS
+# ==============================
+
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==============================
+# LOGS
+# ==============================
+
+*.log
+logs/
+
+# ==============================
+# TESTS / COVERAGE
+# ==============================
+
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ==============================
+# JUPYTER
+# ==============================
+
+.ipynb_checkpoints/
+
+# ==============================
+# TEMPORAIRES
+# ==============================
+
+*.tmp
+*.temp
+*.bak
+# Protection des fichiers de production
+/instance/
+/static/uploads/
+/backups/
+/tmp/

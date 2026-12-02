@@ -1,0 +1,22 @@
+.presence-avatar {
+    position: relative;
+}
+
+.presence-indicator {
+    position: absolute;
+    right: 0px;
+    bottom: 0;
+    z-index: 2;
+    display: none;
+    width: clamp(12px, 25%, 16px);
+    aspect-ratio: 1;
+    border: 2px solid #111317;
+    border-radius: 50%;
+    background: #34c77b;
+    box-shadow: 0 0 0 1px rgba(52, 199, 123, 0.22);
+    pointer-events: none;
+}
+
+.presence-indicator.is-online:not([hidden]) {
+    display: block;
+}

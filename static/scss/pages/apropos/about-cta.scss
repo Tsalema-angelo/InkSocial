@@ -1,0 +1,323 @@
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+
+
+.section{
+    padding: 110px 0;
+
+    .cta-card {
+        
+        position: relative;
+        min-height: 320px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        padding: 60px;
+        background:rgba(248, 232, 139, 0.11);
+        border: 1px solid v.$color-gold-border;
+        border-radius: 20px;
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+
+            .section-label{
+                
+                gap: 8px;
+                color: v.$color-gold;
+                font-size: 18px;
+                font-weight: bold;
+                letter-spacing: 2px;
+
+            }
+
+            h2 {
+                color: v.$color-white;
+                font-size:clamp(32px, 4vw, 48px);
+                line-height: 1.1;
+
+                span {
+                    color: v.$color-gold-light;
+                }
+            }
+
+
+            p {
+                margin: 20px 0px;
+                color: v.$color-muted;
+                font-size: 14px;
+            }
+
+            .button {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                padding: 5px 20px;
+                border-radius: 10px;
+                font-size: 20px;
+                font-weight: bold;
+                cursor: pointer;
+                
+                &:hover {
+                    transform: translateY(-2px);
+                }
+            }
+
+            .button-primary {
+                background: v.$color-gold;
+                color: v.$color-black;
+                &:hover {
+                    box-shadow:
+                    0 10px 30px
+                    rgba(v.$color-gold, 0.20);
+                }
+            }
+        }
+
+        .cta-decoration {
+            
+            position: absolute;
+            right: 60px;
+            top: 10px;
+            color:rgba(255, 221, 25, 0.397);
+            font-size: 220px;
+            transform: rotate(-20deg);
+        }
+
+
+    }
+
+}
+
+
+
+
+
+/* =========================================
+   RESPONSIVE — ABOUT CTA
+   Minimum : 320px
+========================================= */
+
+@media (max-width: 1620px) {
+    .section {
+        .cta-card {
+            padding: 50px;
+
+            .cta-content {
+                max-width: 600px;
+
+                h2 {
+                    font-size: clamp(32px, 3.5vw, 46px);
+                }
+
+                .section-label {
+                    font-size: 15px;
+                }
+
+                .button {
+                    font-size: 16px;
+                    padding: 12px 17px;
+                }
+            }
+
+            .cta-decoration {
+                right: 35px;
+                font-size: 180px;
+            }
+        }
+    }
+}
+
+@media (max-width: 1200px) {
+    .section {
+        padding: 80px 0;
+
+        .cta-card {
+            min-height: 280px;
+            padding: 40px;
+
+            .cta-content {
+                max-width: 75%;
+
+                h2 {
+                    font-size: 36px;
+                }
+
+                p {
+                    font-size: 14px;
+                    line-height: 1.7;
+                }
+
+                .button {
+                    font-size: 14px;
+                }
+            }
+
+            .cta-decoration {
+                right: 15px;
+                top: 35px;
+                font-size: 140px;
+            }
+        }
+    }
+}
+
+@media (max-width: 900px) {
+    .section {
+        padding: 65px 0;
+
+        .cta-card {
+            min-height: 260px;
+            padding: 35px;
+
+            .cta-content {
+                max-width: 85%;
+
+                h2 {
+                    font-size: 34px;
+                }
+            }
+
+            .cta-decoration {
+                right: 5px;
+                top: 65px;
+                font-size: 110px;
+                opacity: 0.6;
+            }
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .section {
+        padding: 45px 0;
+
+        .cta-card {
+            min-height: auto;
+            padding: 28px 22px;
+            border-radius: 14px;
+
+            .cta-content {
+                max-width: 100%;
+
+                .section-label {
+                    font-size: 11px;
+                    letter-spacing: 1px;
+                }
+
+                h2 {
+                    font-size: clamp(27px, 7.5vw, 34px);
+                    line-height: 1.2;
+                }
+
+                p {
+                    margin: 15px 0;
+                    font-size: 13px;
+                    line-height: 1.7;
+                }
+
+                .button {
+                    max-width: 100%;
+                    min-height: 44px;
+                    padding: 11px 14px;
+                    gap: 8px;
+                    font-size: 13px;
+                }
+            }
+
+            .cta-decoration {
+                right: -10px;
+                top: 10px;
+                font-size: 90px;
+                opacity: 0.25;
+            }
+        }
+    }
+}
+
+@media (max-width: 380px) {
+    .section {
+        padding: 35px 0;
+
+        .cta-card {
+            padding: 23px 16px;
+
+            .cta-content {
+                .section-label {
+                    font-size: 10px;
+                }
+
+                h2 {
+                    font-size: 26px;
+                }
+
+                p {
+                    font-size: 12px;
+                }
+
+                .button {
+                    width: 100%;
+                    padding: 10px 8px;
+                    font-size: 12px;
+                }
+            }
+
+            .cta-decoration {
+                right: -15px;
+                font-size: 75px;
+            }
+        }
+    }
+}
+
+@media (max-width: 340px) {
+    .section {
+        padding: 28px 0;
+
+        .cta-card {
+            padding: 20px 12px;
+            border-radius: 10px;
+
+            .cta-content {
+                .section-label {
+                    font-size: 9px;
+                    letter-spacing: 0.5px;
+                }
+
+                h2 {
+                    font-size: 23px;
+                }
+
+                p {
+                    font-size: 11px;
+                }
+
+                .button {
+                    font-size: 11px;
+                    gap: 6px;
+                }
+            }
+
+            .cta-decoration {
+                right: -18px;
+                top: 20px;
+                font-size: 60px;
+            }
+        }
+    }
+}
+
+/* Prévention des débordements */
+.section,
+.section * {
+    box-sizing: border-box;
+}
+
+.section .container,
+.section .cta-card,
+.section .cta-content {
+    min-width: 0;
+}

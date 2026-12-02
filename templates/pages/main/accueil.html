@@ -1,0 +1,866 @@
+
+{% extends "layouts/base.html" %}
+{% from "components/location.html" import carte %}
+
+{% block content %}
+
+
+<section class="hero" id="accueil">
+
+    <div class="container hero-container">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                INKSOCIAL
+            </span>
+
+            <span class="hero-small-title">
+                LE RÉSEAU SOCIAL DU TATOUAGE
+            </span>
+
+            <h1>
+                
+                <span>Votre univers du tatouage,</span>
+                réuni au même endroit.
+            </h1>
+
+            <p class="hero-description">
+                Découvrez des tatoueurs talentueux, présentez vos créations,
+            </p>
+
+
+            <div class="hero-features">
+
+                <div class="hero-feature">
+                    <div class="feature-icon"><i class="fa-solid fa-expand"></i></div>
+                    <div>
+                        <strong>Découvrez</strong>
+                        <small>Trouvez votre style</small>
+                    </div>
+                </div>
+
+                <div class="hero-feature">
+                    <div class="feature-icon"><i class="fa-solid fa-comment-dots"></i></div>
+                    <div>
+                        <strong>Discutez</strong>
+                        <small>Échangez librement</small>
+                    </div>
+                </div>
+
+                <div class="hero-feature">
+                    <div class="feature-icon"><i class="fa-solid fa-circle-right"></i></div>
+                    <div>
+                        <strong>Réservez</strong>
+                        <small>Réalisez vos projets</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="hero-buttons">
+
+                <a href="{{ lien_rejoindre }}" class="btn btn-gold btn-large">
+                    {% if utilisateur %}Accéder à la communauté{% else %}Rejoindre la communauté{% endif %}
+                    <span><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+
+                <a href="#tatoueurs" class="btn btn-outline btn-large">
+                    Découvrir les tatoueurs
+                </a>
+
+            </div>
+
+
+            <div class="social-proof">
+
+                <div class="avatars">
+
+                    {% if avatars_communaute %}
+                        {% for membre in avatars_communaute %}
+                            <span>
+                                <img src="{{ url_for('static', filename=membre.photo_avatar) }}" alt="{{ membre.name }}">
+                            </span>
+                        {% endfor %}
+                    {% else %}
+                        <span><img src="{{ url_for('static', filename='images/1.jfif') }}" alt=""></span>
+                        <span><img src="{{ url_for('static', filename='images/2.jfif') }}" alt=""></span>
+                        <span><img src="{{ url_for('static', filename='images/3.jfif') }}" alt=""></span>
+                        <span><img src="{{ url_for('static', filename='images/4.jfif') }}" alt=""></span>
+                    {% endif %}
+
+                </div>
+
+                <div>
+                    <strong>{{ phrase_membres }}</strong>
+                    <small>et faites partie de la communauté !</small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO IMAGE -->
+
+        <div class="hero-visual">
+
+            <div class="hero-video">
+                
+                <video autoplay muted loop playsinline preload="metadata" aria-label="Vidéo d’ambiance de l’Atelier Nord">
+
+                    <source src="{{ url_for('static', filename='video/video-accueil.mp4') }}" type="video/mp4">
+                    
+                    Votre navigateur ne peut pas lire cette vidéo.
+
+                </video>
+
+            </div>
+
+
+            <!-- ONLINE CARD -->
+
+            <div class="floating-card online-card">
+
+                <div class="avatar">
+                    <img src="{{ url_for('static', filename=artiste_vedette.photo_avatar if artiste_vedette else 'images/5.jfif') }}" alt="{{ artiste_vedette.name if artiste_vedette else 'Tatoueur' }}">
+                    {% if artiste_vedette and artiste_vedette.en_ligne %}
+                        <i class="online-dot"></i>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <strong>{{ artiste_vedette.name if artiste_vedette else 'InkSocial' }}</strong>
+                    <span>{% if artiste_vedette and artiste_vedette.en_ligne %}● En ligne maintenant{% elif artiste_vedette %}● Tatoueur vérifié{% else %}● Communauté tatouage{% endif %}</span>
+                </div>
+
+            </div>
+
+
+            <!-- LIKE CARD -->
+
+            <div class="floating-card like-card">
+
+                <span><i class="fa-regular fa-heart"></i></span>
+                <strong>{{ publication_vedette.nombre_likes if publication_vedette else stats.interactions.brut }}</strong>
+
+                <span><i class="fa-regular fa-comment-dots"></i></span>
+                <strong>{{ publication_vedette.nombre_commentaires if publication_vedette else 0 }}</strong>
+
+            </div>
+
+
+            <!-- APPOINTMENT -->
+
+            <div class="floating-card appointment-card">
+
+                <div class="floating-icon">
+                    <i class="fa-solid fa-expand"></i>
+                </div>
+
+                <div>
+                    <strong>Rendez-vous confirmé</strong>
+                    <span>14:30</span>
+                </div>
+
+            </div>
+
+
+            <!-- MESSAGE -->
+
+            <div class="floating-card message-card">
+
+                <div class="avatar">
+                    <img src="{{ url_for('static', filename=artiste_vedette.photo_avatar if artiste_vedette else 'images/5.jfif') }}" alt="">
+                    {% if artiste_vedette and artiste_vedette.en_ligne %}
+                        <i class="online-dot"></i>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <strong>Nouveau message</strong>
+                    <span>de {{ artiste_vedette.name if artiste_vedette else 'la communauté' }}</span>
+                </div>
+
+                <b class="notification">1</b>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<section class="statistics">
+
+    <div class="container stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-icon"><i class="fa-solid fa-chess-knight"></i></div>
+
+            <div>
+                <strong>{{ stats.tatoueurs.texte }}{% if stats.tatoueurs.plus %}<span><i class="fa-solid fa-plus"></i></span>{% endif %}</strong>
+                <small>Tatoueurs</small>
+                <em>Passionnés</em>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon"><i class="fa-solid fa-pen"></i></div>
+
+            <div>
+                <strong>{{ stats.creations.texte }}{% if stats.creations.plus %}<span><i class="fa-solid fa-plus"></i></span>{% endif %}</strong>
+                <small>Créations</small>
+                <em>Partagées</em>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon"><i class="fa-solid fa-users-gear"></i></div>
+
+            <div>
+                <strong>{{ stats.membres.texte }}{% if stats.membres.plus %}<span><i class="fa-solid fa-plus"></i></span>{% endif %}</strong>
+                <small>Membres</small>
+                <em>Actifs</em>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon"><i class="fa-solid fa-bolt"></i></div>
+
+            <div>
+                <strong>{{ stats.interactions.texte }}{% if stats.interactions.plus %}<span><i class="fa-solid fa-plus"></i></span>{% endif %}</strong>
+                <small>Interactions</small>
+                <em>Chaque mois</em>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<section class="artists" id="tatoueurs">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-label">COMMUNAUTÉ</span>
+
+                <h2>Tatoueurs à découvrir</h2>
+
+                <p>
+                    Trouvez l'artiste qui correspond à votre style.
+                </p>
+            </div>
+
+            <a href="{{ lien_tatoueurs }}" class="see-all">
+                Voir tous les tatoueurs <i class="fa-solid fa-arrow-right-long"></i>
+            </a>
+
+        </div>
+
+
+        <div class="artists-grid">
+
+            {% for artiste in tatoueurs %}
+
+            <article class="artist-card">
+
+                <div class="artist-image">
+
+                    <img
+                        src="{{ url_for('static', filename=artiste.photo_couverture) }}"
+                        alt="{{ artiste.name }}"
+                    >
+
+                    <span class="status {{ 'online' if artiste.en_ligne else 'offline' }}"></span>
+
+                </div>
+
+                <div class="artist-avatar">
+
+                    <img
+                        src="{{ url_for('static', filename=artiste.photo_avatar) }}"
+                        alt="{{ artiste.name }}"
+                    >
+
+                    <span class="avatar-status {{ 'online' if artiste.en_ligne else 'offline' }}"></span>
+
+                </div>
+
+                <div class="artist-content">
+
+                    <h3>{{ artiste.name }}</h3>
+
+                    <span class="username"><i class="fa-solid fa-envelope"></i> @{{ artiste.pseudo }}</span>
+
+                    <p>{{ artiste.specialites or artiste.profession }}</p>
+
+                    <div class="localisation">
+
+                        {{ carte(
+                            adresse=artiste.address,
+                            localisation=artiste.localisation,
+                            libelle=artiste.localisation or 'Localisation non renseignée',
+                            css_class='location'
+                        ) }}
+
+                        <span class="creations">
+                            <i class="fa-solid fa-folder-plus"></i>
+                            {{ artiste.nombre_creations }} création{{ 's' if artiste.nombre_creations > 1 else '' }}
+                        </span>
+
+                    </div>
+
+                    <a href="{{ url_for('profil.profil_public', user_id=artiste.user_id) }}" class="artist-btn">
+                        Voir le profil
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% else %}
+
+            <p>Aucun tatoueur vérifié pour le moment. Les profils validés apparaîtront ici.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<section class="community">
+
+    <div class="container community-grid">
+
+
+
+        <article class="community-card">
+
+            <span class="section-label">COMMUNAUTÉ</span>
+
+            <h2>
+                Plus qu'un portfolio.<br>
+                Une véritable communauté.
+            </h2>
+
+            <div class="community-list">
+
+                <a href="{{ lien_notifications }}"><i class="fa-solid fa-bell"></i> <span> Notifications</span> </a>
+                <a href="{{ lien_actualite }}"><i class="fa-solid fa-heart"></i> <span>Likes</span> </a>
+
+                <a href="{{ lien_actualite }}"><i class="fa-solid fa-circle"></i> <span>On/Off</span> </a>
+                <a href="{{ lien_actualite }}"><i class="fa-regular fa-comment-dots"></i> <span>Commentaires</span> </a>
+
+                <a href="{{ lien_messages }}"><i class="fa-solid fa-message"></i> <span>Messages</span> </a>
+                <a href="{{ lien_profil }}"><i class="fa-solid fa-users"></i> <span>Profil</span> </a>
+
+            </div>
+
+            <div class="community-users">
+
+                <strong>
+                    <i class="fa-solid fa-plus"></i>
+                    {{ stats.membres.texte }}{% if stats.membres.plus %}+{% endif %} membre{{ 's' if stats.membres.brut != 1 else '' }} actif{{ 's' if stats.membres.brut != 1 else '' }}
+                </strong>
+
+            </div>
+
+            <a href="{{ lien_exemple }}" class="btn btn-outline">
+                Voir un exemple <i class="fa-solid fa-arrow-right-long"></i>
+            </a>
+
+
+        </article>
+
+
+   
+
+        <article class="message-demo">
+
+            <span class="section-label">MESSAGERIE</span>
+
+            <h2>
+                Discutez directement<br>
+                avec votre tatoueur.
+            </h2>
+
+            <div class="chat-window">
+
+                <div class="chat-header">
+
+                    <div class="avatar">
+                        <img src="{{ url_for('static', filename=artiste_vedette.photo_avatar if artiste_vedette else 'images/4.jfif') }}" alt="{{ artiste_vedette.name if artiste_vedette else 'Tatoueur' }}">
+                        {% if not artiste_vedette or artiste_vedette.en_ligne %}
+                            <i class="online-dot"></i>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <strong>{{ artiste_vedette.name if artiste_vedette else 'Alex Tattoo' }}</strong>
+                        <span>{% if artiste_vedette and artiste_vedette.en_ligne %}● En ligne{% elif artiste_vedette %}● Tatoueur vérifié{% else %}● En ligne{% endif %}</span>
+                    </div>
+
+                </div>
+
+
+                <div class="messages">
+
+                    <div class="message-date">
+                        <p>Aujourd'huit</p>
+                    </div>
+
+                    <div class="message received">
+                        Bonjour ! 👋<br>
+                        J'aimerais un projet dans ce style.
+                    </div>
+
+                    <span class="time-received">10:35</span>
+
+
+                    <div class="message sent">
+                        Oui, je serais ravi de travailler
+                        sur votre projet 🔥
+                    </div>
+                    <span class="time-send">10:39</span>
+
+                    <div class="message received">
+                        Parfait !<br>
+                        À très bientôt alors ✨
+                    </div>
+                    <span class="time-received">10:45</span>
+
+                </div>
+
+
+                <div class="message-input">
+
+                    <span>Écrire un message...</span>
+
+                    <button><i class="fa-solid fa-paper-plane"></i></button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <article class="how-card">
+
+            <span class="section-label">GUIDE</span>
+
+            <h2>
+                Comment ça marche ?
+            </h2>
+
+
+            <div class="steps">
+
+                <div class="step">
+
+                    <span>01</span>
+
+                    <div>
+                        <strong>Créez votre compte</strong>
+                        <p>Inscription rapide en quelques clics.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="step">
+
+                    <span>02</span>
+
+                    <div>
+                        <strong>Découvrez les tatoueurs</strong>
+                        <p>Explorez les profils et créations.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="step">
+
+                    <span>03</span>
+
+                    <div>
+                        <strong>Discutez de votre projet</strong>
+                        <p>Échangez directement avec l'artiste.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="step">
+
+                    <span>04</span>
+
+                    <div>
+                        <strong>Prenez rendez-vous</strong>
+                        <p>Planifiez votre séance facilement.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <a href="{{ lien_rejoindre }}" class="btn btn-gold">
+                Commencer 
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+
+
+<section class="portfolio" id="portfolio">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-label">PORTFOLIO</span>
+
+                <h2>Des créations qui racontent une histoire.</h2>
+
+                <p>
+                    Découvrez les dernières réalisations de notre communauté.
+                </p>
+            </div>
+
+            <a href="{{ lien_portfolio }}" class="see-all">
+                Voir tout le portfolio 
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+
+        <div class="portfolio-grid">
+
+            {% for publication in portfolio %}
+
+            <a
+                class="portfolio-item{% if loop.first %} large{% endif %}"
+                href="{{ url_for('profil.profil_public', user_id=publication.user_id) }}"
+            >
+
+                <img
+                    src="{{ url_for('static', filename=publication.photo) }}"
+                    alt="Création de {{ publication.user.profile.name if publication.user and publication.user.profile else 'la communauté' }}"
+                >
+
+                <div class="portfolio-overlay">
+                    <span><i class="fa-regular fa-heart"></i> {{ publication.nombre_likes }}</span>
+                    <span><i class="fa-regular fa-comment-dots"></i> {{ publication.nombre_commentaires }}</span>
+                </div>
+
+            </a>
+
+            {% else %}
+
+            <p>Les créations publiées par la communauté apparaîtront ici.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+   
+<section class="info-section">
+
+    <div class="info-container">
+
+
+        
+
+        <div class="info-header">
+
+            <span class="info-label">
+                INKSOCIAL
+            </span>
+
+            <h2>
+                Bien plus qu'une plateforme,
+                <span>une communauté.</span>
+            </h2>
+
+            <p>
+                InkSocial rassemble tatoueurs, passionnés et clients
+                dans un espace pensé pour découvrir, échanger,
+                partager et donner vie à de nouveaux projets.
+            </p>
+
+        </div>
+
+
+
+        <div class="info-grid">
+
+
+
+            <article class="info-card">
+
+                <div class="info-card-top">
+
+                    <div class="info-icon">
+                        <span><i class="fa-solid fa-circle-info"></i></span>
+                    </div>
+
+                    <span class="info-number">
+                        01
+                    </span>
+
+                </div>
+
+
+                <div class="info-card-content">
+
+                    <span class="info-card-label">
+                        DÉCOUVREZ
+                    </span>
+
+                    <h3>
+                        À propos de InkSocial
+                    </h3>
+
+                    <p>
+                        InkSocial est un espace dédié à l'univers
+                        du tatouage. Découvrez des artistes,
+                        explorez leurs créations et rejoignez
+                        une communauté passionnée.
+                    </p>
+
+                    <a href="{{ url_for('main.apropos_view' ) }}"
+                       class="info-link"
+                    >
+
+                    En savoir plus
+
+                        <span><i class="fa-solid fa-arrow-right"></i></span>
+                    
+                    </a>
+
+                    
+
+                </div>
+
+            </article>
+
+
+
+
+
+            <article class="info-card">
+
+                <div class="info-card-top">
+
+                    <div class="info-icon">
+                        <span> <i class="fa-solid fa-user-gear"></i></span>
+                    </div>
+
+                    <span class="info-number">
+                        02
+                    </span>
+
+                </div>
+
+
+                <div class="info-card-content">
+
+                    <span class="info-card-label">
+                        NOS SERVICES
+                    </span>
+
+                    <h3>
+                        Tout votre univers
+                        du tatouage
+                    </h3>
+
+                    <p>
+                        Trouvez un tatoueur, explorez des portfolios,
+                        échangez avec la communauté, gérez vos projets
+                        et préparez vos rendez-vous depuis un même espace.
+                    </p>
+
+
+                    <div class="services-mini">
+
+                        <span>
+                            <i class="fa-solid fa-user-tie"></i>
+                             Tatoueurs
+                        </span>
+
+                        <span>
+                            <i class="fa-regular fa-envelope"></i>
+                             Messagerie
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-business-time"></i>
+                             Rendez-vous
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-briefcase"></i>
+                             Projets
+                        </span>
+
+                    </div>
+
+                    
+                    <a href="{{ url_for('main.services_view' ) }}"
+                       class="info-link"
+                    >
+
+                    Découvrir nos services
+
+                        <span><i class="fa-solid fa-arrow-right"></i></span>
+                    
+                    </a>
+
+                </div>
+
+            </article>
+
+
+
+            <article class="info-card">
+
+                <div class="info-card-top">
+
+                    <div class="info-icon">
+                        <span><i class="fa-regular fa-envelope"></i></span>
+                    </div>
+
+                    <span class="info-number">
+                        03
+                    </span>
+
+                </div>
+
+
+                <div class="info-card-content">
+
+                    <span class="info-card-label">
+                        RESTONS EN CONTACT
+                    </span>
+
+                    <h3>
+                        Une question ?
+                        Parlons-en.
+                    </h3>
+
+                    <p>
+                        Une question concernant InkSocial,
+                        un problème ou simplement envie de nous
+                        contacter ? Notre équipe est là pour vous.
+                    </p>
+
+
+                    <div class="contact-details">
+
+                        <div class="contact-item">
+
+                            <span class="contact-symbol">
+                                <i class="fa-solid fa-at"></i>
+                            </span>
+
+                            <span>
+                                {{ email_contact }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="contact-item">
+
+                            <span class="contact-symbol">
+                                <i class="fa-solid fa-j"></i>
+                            </span>
+
+                            <span>
+                                Disponible 7j/7
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <a href="{{ url_for('main.contact_view' ) }}"
+                       class="info-link"
+                    >
+
+                    Nous contacter
+
+                        <span><i class="fa-solid fa-arrow-right"></i></span>
+                    
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <div class="info-bottom">
+
+            <div class="info-line"></div>
+
+            <p>
+                Découvrez. Discutez. Réservez.
+                <strong>Vivez votre passion du tatouage.</strong>
+            </p>
+
+            <div class="info-line"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock content %}

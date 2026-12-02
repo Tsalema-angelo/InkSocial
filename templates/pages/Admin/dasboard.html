@@ -1,0 +1,507 @@
+{% extends "layouts/base_admin.html" %}
+
+{% block content %}
+
+<main class="admin-main">
+
+    <!-- TOPBAR -->
+    <header class="admin-topbar">
+
+        <div class="admin-breadcrumb">
+            <span>Administration</span>
+            <b>/</b>
+            <strong>Dashboard</strong>
+        </div>
+
+        <div class="admin-topbar__actions">
+
+            <div class="admin-profile" data-admin-profile-menu>
+                
+                <div class="admin-avatar admin-avatar--top presence-avatar">
+                    {{ utilisateur.profile.name[0]|upper if utilisateur.profile and utilisateur.profile.name else "A" }}
+                    <span class="presence-indicator{% if utilisateur.is_online %} is-online{% endif %}"
+                        data-presence-user-id="{{ utilisateur.id }}" {% if not utilisateur.is_online %}hidden{% endif %}
+                        aria-label="En ligne"></span>
+                </div>
+
+                <div class="admin-profile__info">
+                    <strong>Administrateur</strong>
+                    <span>Super Admin</span>
+                </div>
+
+                <button type="button" class="admin-profile__more" aria-label="Ouvrir les options administrateur"
+                    aria-expanded="false" data-admin-profile-menu-button>•••</button>
+
+                <div class="admin-profile-menu" hidden data-admin-profile-menu-panel>
+                    <a href="{{ url_for('profil.profil_view') }}">
+                        <i class="fa-regular fa-user"></i> Mon profil
+                    </a>
+                    <a href="{{ url_for('profil.edit_profil') }}">
+                        <i class="fa-regular fa-pen-to-square"></i> Modifier mon profil
+                    </a>
+                    <a href="{{ url_for('admin.transfer_admin') }}" class="admin-profile-menu__transfer">
+                        <i class="fa-solid fa-shield-halved"></i> Changer d'administrateur
+                    </a>
+                    <a href="{{ url_for('setting.setting_list_view') }}">
+                        <i class="fa-solid fa-lock"></i> Sécurité du compte
+                    </a>
+                    <form class="logout-form" method="POST" action="{{ url_for('auth.logout_view') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="admin-profile-menu__logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Déconnexion</button></form>
+                </div>
+            </div>
+
+
+        </div>
+
+    </header>
+
+    <div class="admin-content">
+
+        <!-- EN-TÊTE -->
+        <div class="admin-page-header">
+
+            <div>
+                <p class="admin-eyebrow">TABLEAU DE BORD</p>
+
+                <h1>
+                    Bonjour,
+                    {{ utilisateur.profile.name if utilisateur.profile and utilisateur.profile.name else
+                    "Administrateur" }}
+
+                </h1>
+
+                <p class="admin-page-header__description">
+                    Voici ce qui se passe actuellement sur InkSocial.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- STATISTIQUES -->
+        <section class="admin-stats">
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-card__top">
+                    <div class="admin-stat-icon admin-stat-icon--users">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+
+                <p>Utilisateurs</p>
+                <h2>{{ stats.utilisateurs }}</h2>
+                <small><strong>+{{ stats.nouveaux_utilisateurs }}</strong> ce mois</small>
+            </article>
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-card__top">
+                    <div class="admin-stat-icon admin-stat-icon--tattooers">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                </div>
+
+                <p>Tatoueurs</p>
+                <h2>{{ stats.tatoueurs }}</h2>
+                <small><strong>+{{ stats.nouveaux_tatoueurs }}</strong> ce mois</small>
+            </article>
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-card__top">
+                    <div class="admin-stat-icon admin-stat-icon--clients">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                </div>
+
+                <p>Clients</p>
+                <h2>{{ stats.clients }}</h2>
+                <small><strong>+{{ stats.nouveaux_clients }}</strong> ce mois</small>
+            </article>
+
+            <article class="admin-stat-card">
+                <div class="admin-stat-card__top">
+                    <div class="admin-stat-icon admin-stat-icon--posts">
+                        <i class="fa-solid fa-images"></i>
+                    </div>
+                </div>
+
+                <p>Publications</p>
+                <h2>{{ stats.publications }}</h2>
+                <small><strong>+{{ stats.nouvelles_publications }}</strong> ce mois</small>
+            </article>
+
+        </section>
+
+        <!-- GRAPHIQUE ET SIGNALEMENTS -->
+        <section class="admin-grid admin-grid--main">
+
+            <!-- GRAPHIQUE -->
+            <article class="admin-panel admin-activity">
+
+                <div class="admin-panel__header">
+                    <div>
+                        <h2>Activité de la plateforme</h2>
+                        <p>Évolution des utilisateurs et publications</p>
+                    </div>
+
+                    <select name="periode" onchange="window.location.href='?periode='+this.value">
+                        <option value="7" {% if periode==7 %}selected{% endif %}>7 derniers jours</option>
+                        <option value="30" {% if periode==30 %}selected{% endif %}>30 derniers jours</option>
+                        <option value="365" {% if periode==365 %}selected{% endif %}>Cette année</option>
+                    </select>
+                </div>
+
+                <div class="admin-chart">
+
+                    <div class="admin-chart__y">
+                        {% for valeur in echelle_graphique %}
+                        <span>{{ valeur }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="admin-chart__area">
+
+                        {% for ligne in range(5) %}
+                        <div class="admin-chart__line"></div>
+                        {% endfor %}
+
+                        <div class="admin-bars">
+
+                            {% for jour in activites_graphique %}
+
+                            <div class="admin-bar-column">
+
+                                <div class="admin-bar admin-bar--posts"
+                                    style="height: {{ jour.publications_pourcentage }}%"
+                                    title="{{ jour.publications }} publications">
+                                </div>
+
+                                <div class="admin-bar admin-bar--users"
+                                    style="height: {{ jour.utilisateurs_pourcentage }}%"
+                                    title="{{ jour.utilisateurs }} utilisateurs">
+                                </div>
+
+                                <span>{{ jour.label }}</span>
+
+                            </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                        {% if aucune_activite %}
+                        <p class="admin-chart__empty">Aucune activité enregistrée sur cette période.</p>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <div class="admin-chart__legend">
+                    <span>
+                        <i class="admin-legend admin-legend--posts"></i>
+                        Publications
+                    </span>
+
+                    <span>
+                        <i class="admin-legend admin-legend--users"></i>
+                        Nouveaux utilisateurs
+                    </span>
+                </div>
+
+            </article>
+
+            <!-- SIGNALEMENTS -->
+            <article class="admin-panel admin-reports">
+
+                <div class="admin-panel__header">
+                    <div>
+                        <h2>Signalements</h2>
+                        <p>À traiter</p>
+                    </div>
+
+                    <a href="{{ url_for('signal.list_signal_view') }}">Voir tout</a>
+                </div>
+
+                <div class="admin-report-summary">
+
+                    <div>
+                        <strong>{{ stats.signalements }}</strong>
+                        <span>signalements</span>
+                    </div>
+
+                    <div class="admin-report-status">
+                        <span>
+                            <i class="admin-status-dot admin-status-dot--red"></i>
+                            Urgents <b>{{ stats.signalements_urgents }}</b>
+                        </span>
+
+                        <span>
+                            <i class="admin-status-dot admin-status-dot--orange"></i>
+                            En attente <b>{{ stats.signalements_attente }}</b>
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="admin-report-list">
+
+                    {% for signalement in signalements %}
+
+                    <div class="admin-report">
+
+                        <div class="admin-report__icon
+                                {% if signalement.urgent %}
+                                    admin-report__icon--red
+                                {% else %}
+                                    admin-report__icon--orange
+                                {% endif %}">
+                            !
+                        </div>
+
+                        <div>
+                            <strong>{{ signalement.titre }}</strong>
+                            <span>{{ signalement.motif }}</span>
+                        </div>
+
+                        <time>{{ signalement.date_relative }}</time>
+
+                    </div>
+
+                    {% else %}
+
+                    <p class="admin-empty">
+                        Aucun signalement pour le moment.
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+
+                <a href="{{ url_for('signal.list_signal_view') }}" class="admin-panel__footer-link">
+                    Gérer les signalements →
+                </a>
+
+            </article>
+
+        </section>
+
+        <!-- UTILISATEURS ET ACTIVITÉS -->
+        <section class="admin-grid admin-grid--bottom">
+
+            <!-- UTILISATEURS RÉCENTS -->
+            <article class="admin-panel admin-users">
+
+                <div class="admin-panel__header">
+                    <div>
+                        <h2>Utilisateurs récents</h2>
+                        <p>Dernières inscriptions</p>
+                    </div>
+
+                    <a href="{{ url_for('utilisateur.list_utilisateur_view') }}">
+                        Voir tous
+                    </a>
+                </div>
+
+                <div class="admin-table-wrapper">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>UTILISATEUR</th>
+                                <th>RÔLE</th>
+                                <th>STATUT</th>
+                                <th>INSCRIPTION</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for user in utilisateurs_recents %}
+
+                            <tr>
+
+                                <td>
+                                    <div class="admin-user">
+
+                                        <div class="admin-avatar presence-avatar">
+                                            {% if user.profile and user.profile.avatar %}
+                                            <img src="{{ url_for('static', filename='uploads/' + user.profile.avatar) }}"
+                                                alt="Avatar">
+                                            {% else %}
+                                            <span>
+                                                {{ user.profile.name[0]|upper if user.profile and user.profile.name else
+                                                "U" }}
+                                            </span>
+                                            {% endif %}
+                                            <span class="presence-indicator{% if user.is_online %} is-online{% endif %}"
+                                                data-presence-user-id="{{ user.id }}" {% if not user.is_online
+                                                %}hidden{% endif %} aria-label="En ligne"></span>
+                                        </div>
+
+                                        <div>
+                                            <strong>
+                                                {{ user.profile.name if user.profile and user.profile.name else
+                                                "Utilisateur" }}
+                                            </strong>
+                                            <span>{{ user.email }}</span>
+                                        </div>
+
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="admin-role
+                                            {% if user.role == 'tatoueur' %}
+                                                admin-role--tattooer
+                                            {% else %}
+                                                admin-role--client
+                                            {% endif %}">
+                                        {{ user.role|capitalize }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {% if user.is_online %}
+                                    <span class="admin-online" data-presence-status-user-id="{{ user.id }}"
+                                        data-presence-online-class="admin-online"
+                                        data-presence-offline-class="admin-offline">
+                                        <i></i><span data-presence-status-label>En ligne</span>
+                                    </span>
+                                    {% else %}
+                                    <span class="admin-offline" data-presence-status-user-id="{{ user.id }}"
+                                        data-presence-online-class="admin-online"
+                                        data-presence-offline-class="admin-offline">
+                                        <i></i><span data-presence-status-label>Hors ligne</span>
+                                    </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>{{ user.date_inscription.strftime('%d/%m/%Y') }}</td>
+
+                                <td>
+                                    <a href="{{ url_for('utilisateur.list_utilisateur_view') }}"
+                                        class="admin-table-action">
+                                        <i class="fa-solid fa-ellipsis"></i>
+                                    </a>
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="5">
+                                    Aucun utilisateur inscrit.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+            <!-- ACTIVITÉS RÉCENTES -->
+            <article class="admin-panel admin-timeline-panel">
+
+                <div class="admin-panel__header">
+                    <div>
+                        <h2>Activité récente</h2>
+                        <p>Dernières actions</p>
+                    </div>
+
+                </div>
+
+                <div class="admin-timeline">
+
+                    {% for activite in activites_recentes %}
+
+                    <div class="admin-timeline__item">
+
+                        <div class="admin-timeline__icon {{ activite.classe_icon }}">
+                            {{ activite.icone }}
+                        </div>
+
+                        <div>
+                            <p>{{ activite.description }}</p>
+                            <span>{{ activite.date_relative }}</span>
+                        </div>
+
+                    </div>
+
+                    {% else %}
+
+                    <p class="admin-empty">
+                        Aucune activité récente.
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- ACTIONS RAPIDES -->
+        <section class="admin-quick-actions">
+
+            <h2>Actions rapides</h2>
+
+            <div class="admin-quick-grid">
+
+                <a href="{{ url_for('utilisateur.list_utilisateur_view') }}" class="admin-quick-card">
+
+                    <div class="admin-quick-card__icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div>
+                        <strong>Gérer les utilisateurs</strong>
+                        <span>Voir, modifier ou bloquer</span>
+                    </div>
+
+                    <b>→</b>
+                </a>
+
+                <a href="{{ url_for('signal.list_signal_view') }}" class="admin-quick-card">
+
+                    <div class="admin-quick-card__icon admin-quick-card__icon--warning">
+                        <i class="fa-solid fa-flag"></i>
+                    </div>
+
+                    <div>
+                        <strong>Traiter les signalements</strong>
+                        <span>Contrôler les contenus signalés</span>
+                    </div>
+
+                    <b>→</b>
+                </a>
+
+                <a href="{{ url_for('settings_admin.list_settings_admin_view') }}" class="admin-quick-card">
+
+                    <div class="admin-quick-card__icon">
+                        <i class="fa-solid fa-gear"></i>
+                    </div>
+
+                    <div>
+                        <strong>Paramètres</strong>
+                        <span>Configurer InkSocial</span>
+                    </div>
+
+                    <b>→</b>
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock content %}

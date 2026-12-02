@@ -1,0 +1,737 @@
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+
+.services-hero {
+    
+    position: relative;
+    min-height: 600px;
+    
+    display: flex;
+    
+    align-items: center;
+    
+    overflow: hidden;
+
+    border-bottom: 1px solid v.$color-border;
+    
+
+    .hero-glow {
+        
+        width: 400px;
+        height: 400px;
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        opacity: 0.15;
+    }
+
+    
+    .hero-glow-left {
+        left: -50px;
+        top: 100px;
+        background: v.$color-gold;
+
+    }
+
+    .hero-glow-right {
+        right: -100px;
+        bottom: -100px;
+        background: v.$color-gold;
+
+    }
+
+    .container{
+        @include m.container();
+
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns:1fr 0.8fr;
+        gap: 80px;
+        align-items: center;
+
+        .hero-text {
+
+            max-width: 650px;
+
+            .section-label{
+
+                gap: 8px;
+                color: v.$color-gold;
+                font-size: 18px;
+                font-weight: bold;
+                letter-spacing: 2px;
+            }
+
+            h1 {
+                color: v.$color-white;
+
+                font-size: clamp(44px, 5vw, 70px);
+
+                line-height: 1.05;
+
+                letter-spacing: -2px;
+
+                span {
+                    display: block;
+                    color: v.$color-gold;
+                }
+            }
+
+            p {
+                max-width: 580px;
+
+                margin-top: 25px;
+                margin-bottom: 25px;
+
+                color: v.$color-muted;
+
+                font-size: 20px;
+
+                line-height: 1.9;
+            }
+
+            .hero-buttons {
+                display: flex;
+
+                flex-wrap: wrap;
+
+                gap: 12px;
+
+                margin-top: 35px;
+
+                .button{
+
+                    align-items: center;
+                    display: inline-flex;
+                    justify-content: center;
+                    gap: 10px;
+                    padding: 5px 20px;
+                    border-radius: 10px;
+                    font-size: 20px;
+                    font-weight: bold;
+                    cursor: pointer;
+                    
+                    &:hover {
+                        transform: translateY(-2px);
+                    }
+
+                }
+
+                .button-primary {
+                    background: v.$color-gold;
+                    color: v.$color-black;
+                    &:hover {
+                        box-shadow:
+                        0 10px 30px
+                        rgba(v.$color-gold, 0.20);
+                    }
+                }
+
+                .button-outline {
+
+                    background: transparent;
+
+                    border: 1px solid v.$color-gold;
+
+                    color: v.$color-white;
+
+                    &:hover {
+                        background: rgba(255, 217, 0, 0.192);
+                    }
+                }
+            }
+        }
+
+        .hero-panel {
+            padding: 20px;
+
+            background: v.$color-border;
+
+            border: 1px solid v.$color-border;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.4);
+
+            transform: rotate(1.5deg);
+
+            .hero-panel-top {
+                @include m.flex-between;
+
+                margin-bottom: 20px;
+                color: v.$color-muted;
+                font-size: 15px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+
+                span{
+                    color: v.$color-gold;
+                }
+
+                .status {
+                    display: flex;
+
+                    align-items: center;
+
+                    gap: 6px;
+
+                    color: v.$color-online;
+
+                    i {
+                        font-size: 10px;
+                    }
+                }
+            }
+
+            .hero-profile {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px;
+                background: rgba(0, 0, 0, 0.507);
+                border-radius: 10px;
+
+                .profile-avatar {
+
+                    position: relative;
+                    width: 50px;
+                    height: 50px;
+
+                    img {
+
+                        height: 100%;
+                        width: 100%;
+                        object-fit: cover;
+                        border-radius: 50%;
+                    }
+
+                    span {
+
+                        position: absolute;
+                        right: 1px;
+                        bottom: 2px;
+
+                        width: 12px;
+                        height: 12px;
+
+                        border: 2px solid v.$color-black;
+
+                        border-radius: 50%;
+
+                        background: v.$color-online;
+                    }
+                }
+
+                .user {
+                    flex: 1;
+
+                    strong {
+                        display: block;
+                        color: v.$color-white;
+                        font-size: 16px;
+                    }
+
+                    small {
+                        display: block;
+                        margin-top: 2px;
+                        color: v.$color-muted;
+                        font-size: 13px;
+                    }
+
+                }
+
+                
+                .mes {
+                    width: 40px;
+                    height: 40px;
+                    text-decoration: none;
+                    @include m.flex-center;
+                    background: rgba(v.$color-gold, 0.1);
+                    border-radius: 10px;
+                    color: v.$color-gold-light;
+                    font-size: 16px;
+
+                }
+
+            }
+
+            
+            .hero-work {
+                position: relative;
+                display: block;
+                color: inherit;
+                text-decoration: none;
+
+                height: 300px;
+                width: 600px;
+
+                overflow: hidden;
+
+                margin-top: 15px;
+
+                border-radius: 10px;
+
+                img {
+                    height: 100%;
+                    width: 100%;
+
+                    object-fit: cover;
+                }
+
+                
+                .work-overlay {
+                    position: absolute;
+
+                    left: 15px;
+                    right: 15px;
+                    bottom: 15px;
+
+                    display: flex;
+
+                    gap: 15px;
+
+                    span {
+                        padding: 6px 10px;
+
+                        background: rgba(v.$color-black, 0.75);
+
+                        border-radius: 10px;
+
+                        color: v.$color-white;
+
+                        font-size: 16px;
+
+                        backdrop-filter: blur(5px);
+
+                        i {
+                            color: v.$color-gold;
+                        }
+                    }
+                }
+            }
+
+        }
+
+    }
+        
+}
+
+
+
+
+
+/* =========================================
+   RESPONSIVE — SERVICES HERO
+   Compatible jusqu'à 320px
+========================================= */
+
+.services-hero {
+    box-sizing: border-box;
+
+    .container {
+        min-width: 0;
+    }
+
+    .hero-content {
+        min-width: 0;
+
+        .hero-text,
+        .hero-panel {
+            min-width: 0;
+        }
+
+        .hero-panel {
+            .hero-work {
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+
+                img {
+                    display: block;
+                    width: 100%;
+                    max-width: 100%;
+                }
+
+                .work-overlay {
+                    flex-wrap: wrap;
+                    max-width: calc(100% - 30px);
+
+                    span {
+                        max-width: 100%;
+                    }
+                }
+            }
+        }
+    }
+
+    /* Grands écrans et petits ordinateurs */
+    @media (max-width: 1200px) {
+        min-height: auto;
+        padding: 70px 0;
+
+        .hero-content {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+            gap: 40px;
+
+            .hero-text {
+                .section-label {
+                    font-size: 16px;
+                }
+
+                h1 {
+                    font-size: clamp(40px, 4.5vw, 58px);
+                    letter-spacing: -1.5px;
+                }
+
+                p {
+                    font-size: 18px;
+                    line-height: 1.8;
+                }
+
+                .hero-buttons {
+                    .button {
+                        font-size: 16px;
+                        padding: 10px 16px;
+                    }
+                }
+            }
+
+            .hero-panel {
+                padding: 16px;
+                transform: rotate(1deg);
+
+                .hero-panel-top {
+                    font-size: 12px;
+                    gap: 10px;
+                }
+
+                .hero-work {
+                    height: 260px;
+                }
+            }
+        }
+    }
+
+    /* Tablettes et écrans intermédiaires */
+    @media (max-width: 992px) {
+        padding: 60px 0;
+
+        .hero-content {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 45px;
+
+            .hero-text {
+                max-width: 750px;
+                margin-inline: auto;
+                text-align: center;
+
+                .section-label {
+                    justify-content: center;
+                    font-size: 15px;
+                }
+
+                h1 {
+                    font-size: clamp(42px, 6vw, 62px);
+                }
+
+                p {
+                    max-width: 650px;
+                    margin: 22px auto;
+                    font-size: 18px;
+                }
+
+                .hero-buttons {
+                    justify-content: center;
+                    margin-top: 28px;
+                }
+            }
+
+            .hero-panel {
+                width: 100%;
+                max-width: 600px;
+                margin-inline: auto;
+                transform: none;
+
+                .hero-work {
+                    height: clamp(230px, 40vw, 320px);
+                }
+            }
+        }
+
+        .hero-glow-left {
+            left: -180px;
+        }
+
+        .hero-glow-right {
+            right: -180px;
+        }
+    }
+
+    /* Téléphones et petites tablettes */
+    @media (max-width: 600px) {
+        padding: 45px 0;
+
+        .hero-content {
+            gap: 32px;
+
+            .hero-text {
+                .section-label {
+                    font-size: 13px;
+                    letter-spacing: 1.5px;
+                }
+
+                h1 {
+                    font-size: clamp(34px, 8vw, 46px);
+                    line-height: 1.12;
+                    letter-spacing: -1px;
+                }
+
+                p {
+                    margin: 18px auto;
+                    font-size: 16px;
+                    line-height: 1.75;
+                }
+
+                .hero-buttons {
+                    flex-direction: column;
+                    align-items: stretch;
+                    gap: 12px;
+                    margin-top: 24px;
+
+                    .button {
+                        width: 100%;
+                        min-height: 44px;
+                        box-sizing: border-box;
+                        padding: 12px 14px;
+                        font-size: 15px;
+                        text-align: center;
+                    }
+                }
+            }
+
+            .hero-panel {
+                padding: 12px;
+                border-radius: 14px;
+
+                .hero-panel-top {
+                    flex-wrap: wrap;
+                    margin-bottom: 14px;
+                    font-size: 11px;
+                    letter-spacing: 0.5px;
+                }
+
+                .hero-profile {
+                    gap: 9px;
+                    padding: 9px;
+
+                    .profile-avatar {
+                        flex: 0 0 42px;
+                        width: 42px;
+                        height: 42px;
+                    }
+
+                    .user {
+                        min-width: 0;
+
+                        strong {
+                            font-size: 14px;
+                        }
+
+                        small {
+                            font-size: 11px;
+                            overflow-wrap: anywhere;
+                        }
+                    }
+
+                    .mes {
+                        flex: 0 0 34px;
+                        width: 34px;
+                        height: 34px;
+                        font-size: 14px;
+                    }
+                }
+
+                .hero-work {
+                    height: clamp(190px, 55vw, 280px);
+                    margin-top: 12px;
+
+                    .work-overlay {
+                        left: 10px;
+                        right: 10px;
+                        bottom: 10px;
+                        gap: 8px;
+
+                        span {
+                            padding: 6px 8px;
+                            font-size: 13px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .hero-glow {
+            width: 240px;
+            height: 240px;
+            filter: blur(75px);
+        }
+
+        .hero-glow-left {
+            left: -140px;
+            top: 30px;
+        }
+
+        .hero-glow-right {
+            right: -150px;
+            bottom: -80px;
+        }
+    }
+
+    /* Petits téléphones */
+    @media (max-width: 380px) {
+        padding: 35px 0;
+
+        .hero-content {
+            gap: 26px;
+
+            .hero-text {
+                .section-label {
+                    font-size: 12px;
+                    letter-spacing: 1px;
+                }
+
+                h1 {
+                    font-size: 32px;
+                    letter-spacing: -0.8px;
+                }
+
+                p {
+                    font-size: 14px;
+                    line-height: 1.7;
+                }
+
+                .hero-buttons {
+                    .button {
+                        gap: 7px;
+                        padding: 11px 10px;
+                        font-size: 13px;
+                    }
+                }
+            }
+
+            .hero-panel {
+                padding: 9px;
+
+                .hero-panel-top {
+                    font-size: 10px;
+                }
+
+                .hero-profile {
+                    gap: 7px;
+                    padding: 8px;
+
+                    .profile-avatar {
+                        flex-basis: 36px;
+                        width: 36px;
+                        height: 36px;
+                    }
+
+                    .user {
+                        strong {
+                            font-size: 12px;
+                        }
+
+                        small {
+                            font-size: 10px;
+                        }
+                    }
+
+                    .mes {
+                        flex-basis: 30px;
+                        width: 30px;
+                        height: 30px;
+                    }
+                }
+
+                .hero-work {
+                    height: 180px;
+
+                    .work-overlay {
+                        left: 7px;
+                        right: 7px;
+                        bottom: 7px;
+                        gap: 6px;
+
+                        span {
+                            padding: 5px 7px;
+                            font-size: 11px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* Écrans de 320px */
+    @media (max-width: 320px) {
+        .hero-content {
+            .hero-text {
+                h1 {
+                    font-size: 29px;
+                }
+
+                p {
+                    font-size: 13px;
+                }
+
+                .hero-buttons {
+                    .button {
+                        font-size: 12px;
+                    }
+                }
+            }
+
+            .hero-panel {
+                padding: 7px;
+
+                .hero-panel-top {
+                    gap: 6px;
+                    font-size: 9px;
+                }
+
+                .hero-profile {
+                    .user {
+                        strong {
+                            font-size: 11px;
+                        }
+
+                        small {
+                            font-size: 9px;
+                        }
+                    }
+                }
+
+                .hero-work {
+                    height: 160px;
+                }
+            }
+        }
+    }
+}
+
+/* Sécurité contre les débordements */
+.services-hero,
+.services-hero * {
+    box-sizing: border-box;
+}
+
+.services-hero img {
+    max-width: 100%;
+}
+

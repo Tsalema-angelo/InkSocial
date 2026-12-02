@@ -1,0 +1,243 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+<main class="edit-profile-page">
+
+    <header class="edit-profile-header">
+        <a href="{{ back_url|default(url_for('profil.profil_view')) }}" class="back-profile-link">
+            <span aria-hidden="true"><i class="fa-solid fa-arrow-left-long"></i></span> Retour au profil
+        </a>
+
+        <span class="profile-eyebrow">VOTRE IDENTITÉ</span>
+        <h1>Personnaliser mon profil</h1>
+        <p>Présentez votre univers et partagez votre passion pour le tatouage.</p>
+    </header>
+
+    {% if errors is defined and errors %}
+    <div class="profile-alert profile-alert-error" role="alert">
+        <strong>Vérifiez les informations suivantes :</strong>
+        <ul>
+            {% for error in errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    {% if success is defined and success %}
+    <div class="profile-alert profile-alert-success" role="status">
+        {{ success }}
+    </div>
+    {% endif %}
+
+    <form class="edit-profile-form" method="POST" action="{{ form_action|default(url_for('profil.edit_profil')) }}"
+        enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <!-- IDENTITÉ -->
+        <section class="edit-profile-section">
+            <div class="edit-section-heading">
+                <span class="edit-section-number">01</span>
+                <div>
+                    <h2>Informations personnelles</h2>
+                    <p>Les informations qui permettent à la communauté de vous reconnaître.</p>
+                </div>
+            </div>
+
+            <div class="edit-form-grid">
+                <div class="form-group">
+                    <label for="name">Nom affiché</label>
+                    <input type="text" id="name" name="name"
+                        value="{{ profile.name if profile and profile.name else '' }}" maxlength="120"
+                        placeholder="Ex. Alex Tattoo" autocomplete="name">
+                </div>
+
+                <div class="form-group">
+                    <label for="pseudo">Pseudo</label>
+                    <input type="text" id="pseudo" name="pseudo"
+                        value="{{ profile.pseudo if profile and profile.pseudo else '' }}" maxlength="50"
+                        placeholder="Ex. alex_tattoo" autocomplete="nickname">
+                    <small>Le symbole @ sera ajouté sur votre profil.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="localisation">Ville ou région</label>
+                    <input type="text" id="localisation" name="localisation"
+                        value="{{ profile.localisation if profile and profile.localisation else '' }}" maxlength="120"
+                        placeholder="Ex. Antananarivo">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Adresse</label>
+                    <input type="text" id="address" name="address"
+                        value="{{ profile.address if profile and profile.address else '' }}" maxlength="255"
+                        placeholder="Votre adresse professionnelle ou personnelle">
+                </div>
+            </div>
+        </section>
+
+        <!-- UNIVERS PROFESSIONNEL -->
+        <section class="edit-profile-section">
+            <div class="edit-section-heading">
+                <span class="edit-section-number">02</span>
+                <div>
+                    <h2>Univers professionnel</h2>
+                    <p>Présentez votre métier et vos spécialités artistiques.</p>
+                </div>
+            </div>
+
+            <div class="edit-form-grid">
+
+                <div class="form-group">
+                    <label for="specialites">Spécialités</label>
+
+                    <select id="specialites" name="specialites">
+
+                        <option value="">-- Choisir une spécialité --</option>
+
+                        {% set specialites = ["Passionné de tatouage", "Blackwork", "Fine Line", "Réalisme", "Japonais"] %}
+
+                        {% for specialite in specialites %}
+                        <option value="{{ specialite }}" {% if profile and profile.specialites==specialite %}selected{%
+                            endif %}>
+                            {{ specialite }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="annees_experience">Années d'expérience</label>
+                    <input type="number" id="annees_experience" name="annees_experience"
+                        min="0" max="60" step="1"
+                        value="{{ annees_experience if annees_experience is not none else 0 }}"
+                        placeholder="Ex. 5">
+                    <small>Nombre d'années d'expérience (0 à 60).</small>
+                </div>
+
+                <div class="form-group edit-form-group--full">
+                    <div class="form-label-row">
+                        <label for="biographie">Biographie</label>
+                        <span id="bio-count">0 / 1000</span>
+                    </div>
+
+                    <textarea id="biographie" name="biographie" rows="6" maxlength="1000"
+                        placeholder="Racontez votre parcours, vos inspirations et votre passion...">{{ profile.biographie if profile and profile.biographie else '' }}</textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMAGES -->
+        <section class="edit-profile-section">
+            <div class="edit-section-heading">
+                <span class="edit-section-number">03</span>
+                <div>
+                    <h2>Identité visuelle</h2>
+                    <p>Choisissez les images qui représentent votre univers.</p>
+                </div>
+            </div>
+
+            <div class="edit-image-grid">
+                <div class="form-group">
+                    <label for="avatar">Photo de profil</label>
+
+                    <div class="current-profile-image">
+                        <img id="avatar-preview"
+                            src="{{ url_for('static', filename='uploads/' ~ profile.avatar) if profile and profile.avatar else url_for('static', filename='images/default.png') }}"
+                            alt="Aperçu de l'avatar">
+                    </div>
+
+                    <input type="file" id="avatar" name="avatar" accept="image/png,image/jpeg,image/webp,image/gif"
+                        data-preview="avatar-preview">
+                    <small>Formats image acceptés. Taille maximale conseillée : 5 Mo.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="couverture">Photo de couverture</label>
+
+                    <div class="current-cover-image">
+                        {% if profile and profile.couverture %}
+                        <img id="couverture-preview"
+                            src="{{ url_for('static', filename='uploads/' ~ profile.couverture) }}"
+                            alt="Aperçu de la couverture">
+                        {% else %}
+                        <div class="cover-placeholder" id="couverture-placeholder">
+                            <span>INKSOCIAL</span>
+                            <p>Votre univers, votre signature.</p>
+                        </div>
+                        <img id="couverture-preview" src="" alt="Aperçu de la couverture" hidden>
+                        {% endif %}
+                    </div>
+
+                    <input type="file" id="couverture" name="couverture"
+                        accept="image/png,image/jpeg,image/webp,image/gif" data-preview="couverture-preview">
+                    <small>Choisissez une image large pour un meilleur rendu.</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIONS -->
+        <footer class="edit-profile-actions">
+            <a href="{{ back_url|default(url_for('profil.profil_view')) }}" class="btn-cancel">
+                Annuler
+            </a>
+
+            <button type="submit" class="btn-save">
+                <span aria-hidden="true">✓</span>
+                Enregistrer les modifications
+            </button>
+        </footer>
+    </form>
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const bio = document.getElementById("biographie");
+        const bioCount = document.getElementById("bio-count");
+
+        function updateBioCount() {
+            if (!bio || !bioCount) return;
+            bioCount.textContent = `${bio.value.length} / 1000`;
+        }
+
+        updateBioCount();
+        bio?.addEventListener("input", updateBioCount);
+
+        document.querySelectorAll('input[type="file"][data-preview]').forEach((input) => {
+            input.addEventListener("change", () => {
+                const file = input.files?.[0];
+                const preview = document.getElementById(input.dataset.preview);
+
+                if (!file || !preview) return;
+
+                if (!file.type.startsWith("image/")) {
+                    alert("Veuillez choisir un fichier image.");
+                    input.value = "";
+                    return;
+                }
+
+                if (file.size > 5 * 1024 * 1024) {
+                    alert("L'image ne doit pas dépasser 5 Mo.");
+                    input.value = "";
+                    return;
+                }
+
+                const reader = new FileReader();
+
+                reader.onload = (event) => {
+                    preview.src = event.target.result;
+                    preview.hidden = false;
+
+                    const placeholder = document.getElementById("couverture-placeholder");
+                    if (placeholder && preview.id === "couverture-preview") {
+                        placeholder.hidden = true;
+                    }
+                };
+
+                reader.readAsDataURL(file);
+            });
+        });
+    });
+</script>
+{% endblock %}

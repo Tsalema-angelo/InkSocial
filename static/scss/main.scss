@@ -1,0 +1,130 @@
+// UTILS
+
+@use "utils/variables";
+@use "utils/mixins";
+
+
+// BASE
+
+@use "base/reset";
+@use "base/base";
+@use "animations/animations";
+@use "components/presence";
+
+
+
+// LAYOUTS
+
+@use "layouts/header";
+@use "layouts/footer";
+
+
+
+// auth
+@use "pages/auth/auth.scss";
+
+
+
+// dasboard
+@use "pages/dasboard/dasboard.scss";
+
+
+
+// accueil :
+@use "pages/accueil/hero.scss";
+@use "pages/accueil/statistics.scss";
+@use "pages/accueil/artists.scss";
+@use "pages/accueil/portfolio.scss";
+@use "pages/accueil/community.scss";
+@use "pages/accueil/section-info.scss";
+
+
+// apropos
+@use "pages/apropos/about-hero.scss";
+@use "pages/apropos/about-intro.scss";
+@use "pages/apropos/about-cta.scss";
+
+
+// services
+@use "pages/services/services-hero.scss";
+@use "pages/services/services-cree.scss";
+@use "pages/services/services-step.scss";
+
+
+
+// contact
+@use "pages/contact/contact-hero.scss";
+@use "pages/contact/contact-left.scss";
+@use "pages/contact/faq-section.scss";
+@use "pages/contact/contact-cta.scss";
+
+// pages accessibles depuis le pied de page
+@use "pages/main/information.scss";
+
+
+
+
+// feed :
+@use "pages/feed/left-sidebar.scss";
+@use "pages/feed/page-heading.scss";
+@use "pages/feed/right-sidebar.scss";
+
+
+
+// profil
+@use "pages/profil/profil.scss";
+
+
+
+
+// notification
+@use "pages/notification/notification.scss";
+
+
+
+// search
+@use "pages/search/search.scss";
+
+
+
+// settings
+@use "pages/settings/settings.scss";
+
+
+
+// message
+@use "pages/messages/messages-page.scss";
+
+
+
+// utilisateur
+@use "pages/utilisateur/utilisateur.scss";
+
+
+// tatoueur
+@use "pages/tatoueur/tatoueur.scss";
+
+
+// publication
+@use "pages/publication/publication.scss";
+
+
+// abonement
+@use "pages/abonement/abonnements";
+
+// signal
+@use "pages/signal/signal.scss";
+
+
+// settings_admin
+@use "pages/settings_admin/settings_adm.scss";
+
+
+// verification
+@use "pages/verification/verification.scss";
+
+
+// verification admin
+@use "pages/verification_admin/verification_admin.scss";
+
+

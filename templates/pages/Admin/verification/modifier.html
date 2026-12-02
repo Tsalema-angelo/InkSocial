@@ -1,0 +1,125 @@
+{% extends "layouts/base_admin.html" %}
+
+{% block title %}Modifier une vérification | TattooBook{% endblock %}
+
+{% block content %}
+<main class="admin-main">
+    <header class="admin-topbar">
+        <div class="admin-breadcrumb">
+            <span>Administration</span>
+            <b>/</b>
+            <span>Vérification</span>
+            <b>/</b>
+            <strong>Modifier</strong>
+        </div>
+
+        <div class="admin-topbar__actions">
+
+            <div class="admin-profile" data-admin-profile-menu>
+                
+                <div class="admin-avatar admin-avatar--top presence-avatar">
+                    {{ utilisateur.profile.name[0]|upper if utilisateur.profile and utilisateur.profile.name else "A" }}
+                    <span class="presence-indicator{% if utilisateur.is_online %} is-online{% endif %}"
+                        data-presence-user-id="{{ utilisateur.id }}" {% if not utilisateur.is_online %}hidden{% endif %}
+                        aria-label="En ligne"></span>
+                </div>
+
+                <div class="admin-profile__info">
+                    <strong>Administrateur</strong>
+                    <span>Super Admin</span>
+                </div>
+
+                <button type="button" class="admin-profile__more" aria-label="Ouvrir les options administrateur"
+                    aria-expanded="false" data-admin-profile-menu-button>•••</button>
+
+                <div class="admin-profile-menu" hidden data-admin-profile-menu-panel>
+                    <a href="{{ url_for('profil.profil_view') }}">
+                        <i class="fa-regular fa-user"></i> Mon profil
+                    </a>
+                    <a href="{{ url_for('profil.edit_profil') }}">
+                        <i class="fa-regular fa-pen-to-square"></i> Modifier mon profil
+                    </a>
+                    <a href="{{ url_for('admin.transfer_admin') }}" class="admin-profile-menu__transfer">
+                        <i class="fa-solid fa-shield-halved"></i> Changer d'administrateur
+                    </a>
+                    <a href="{{ url_for('setting.setting_list_view') }}">
+                        <i class="fa-solid fa-lock"></i> Sécurité du compte
+                    </a>
+                    <form class="logout-form" method="POST" action="{{ url_for('auth.logout_view') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="admin-profile-menu__logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Déconnexion</button></form>
+                </div>
+            </div>
+
+
+        </div>
+
+    </header>
+
+    <div class="admin-content admin-verification-page">
+        <section class="admin-panel verification-edit">
+            <div class="verification-edit__header">
+                <div>
+                    <p class="admin-eyebrow">DOSSIER N° {{ demande.id }}</p>
+                    <h1>Modifier la demande</h1>
+                    <p>{{ demande.profile.name }} · @{{ demande.profile.pseudo }}</p>
+                </div>
+                <a href="{{ url_for('verification.administration') }}#demande-{{ demande.id }}"
+                   class="verification-close">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Retour au dossier
+                </a>
+            </div>
+
+            {% if errors %}
+                <div class="verification-edit__errors">
+                    {% for error in errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST" class="verification-edit__form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label>
+                    Nom du studio
+                    <input type="text" name="nom_studio" maxlength="150"
+                           value="{{ demande.nom_studio or '' }}">
+                </label>
+
+                <label>
+                    Type d'activité
+                    <select name="type_activite" required>
+                        <option value="Tatoueur indépendant" {% if demande.type_activite == 'Tatoueur indépendant' %}selected{% endif %}>Tatoueur indépendant</option>
+                        <option value="Tatoueur en studio" {% if demande.type_activite == 'Tatoueur en studio' %}selected{% endif %}>Tatoueur en studio</option>
+                        <option value="Propriétaire de studio" {% if demande.type_activite == 'Propriétaire de studio' %}selected{% endif %}>Propriétaire de studio</option>
+                    </select>
+                </label>
+
+                <label class="verification-edit__full">
+                    Formation professionnelle
+                    <input type="text" name="formation" maxlength="255"
+                           value="{{ demande.formation or '' }}">
+                </label>
+
+                <label class="verification-edit__full">
+                    Présentation de l'activité
+                    <textarea name="description" rows="7" maxlength="3000" required>{{ demande.description or '' }}</textarea>
+                </label>
+
+                <fieldset class="verification-edit__full">
+                    <legend>Hygiène et sécurité</legend>
+                    <label><input type="checkbox" name="materiel_sterile" {% if demande.materiel_sterile %}checked{% endif %}> Matériel stérile</label>
+                    <label><input type="checkbox" name="aiguilles_usage_unique" {% if demande.aiguilles_usage_unique %}checked{% endif %}> Aiguilles à usage unique</label>
+                    <label><input type="checkbox" name="respect_hygiene" {% if demande.respect_hygiene %}checked{% endif %}> Respect des règles d'hygiène</label>
+                </fieldset>
+
+                <p class="verification-edit__note">Les documents justificatifs existants restent inchangés.</p>
+
+                <div class="verification-edit__actions">
+                    <a href="{{ url_for('verification.administration') }}#demande-{{ demande.id }}">Annuler</a>
+                    <button type="submit"><i class="fa-solid fa-check"></i> Enregistrer</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+{% endblock content %}

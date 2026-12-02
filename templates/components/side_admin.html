@@ -1,0 +1,98 @@
+ <aside class="admin-sidebar">
+
+        <div class="admin-sidebar__top">
+
+            <a href="{{ url_for('main.home_view' ) }}" class="admin-brand">
+                <span class="admin-brand__icon">
+                    <img src="{{ url_for('static', filename='images/InkSocial.gif') }}" alt="">
+                </span>
+
+                <span class="admin-brand__text">
+                    <strong>Ink<span>Social</span></strong>
+                    <small>ADMINISTRATION</small>
+                </span>
+            </a>
+
+            <nav class="admin-nav">
+
+                <p class="admin-nav__title">MENU PRINCIPAL</p>
+
+                <a href="{{ url_for('admin.admin_view' ) }}" class="admin-nav__link {% if page == "admin" %}is-active{% endif %}">
+                    <span class="admin-nav__icon"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="{{ url_for('utilisateur.list_utilisateur_view' ) }}" class="admin-nav__link {% if page == "utilisateur" %}is-active{% endif %}">
+                    <span class="admin-nav__icon"><i class="fa-solid fa-user-check"></i></span>
+                    <span>Utilisateurs</span>
+                    <span class="admin-nav__badge">{{ nombre_utilisateurs }}</span>
+                </a>
+
+                <a  href="{{ url_for('tatoueur.list_tatoueur_view' ) }}" class="admin-nav__link {% if page == "tatoueur" %}is-active{% endif %}">
+                    <span class="admin-nav__icon"><i class="fa-solid fa-pen-fancy"></i></span>
+                    <span>Tatoueurs</span>
+                </a>
+
+                <a  href=" {{ url_for('verification.administration') }}" class="admin-nav__link admin-nav__link--verification {% if page == "verification" %}is-active{% endif %}">
+                    <span class="admin-nav__icon"><i class="fa-solid fa-user-check"></i></span>
+                    <span>Verification</span>
+                    <span class="admin-nav__badge admin-nav__badge--danger admin-nav__badge--verification">{{ demandes_verification_en_attente }}</span>
+                </a>
+
+                <a href="{{ url_for('publication.list_publication_view' ) }}" class="admin-nav__link {% if page == "publication" %}is-active{% endif %}">
+                    <span class="admin-nav__icon"><i class="fa-regular fa-square-check"></i></span>
+                    <span>Publications</span>
+                </a>
+
+                <a href="{{ url_for('abonement.list_abonement_view' ) }}" class="admin-nav__link {% if page == "abonement" %}is-active{% endif %}">
+                    <span class="admin-nav__icon"><i class="fa-solid fa-id-card"></i></span>
+                    <span>Abonnements</span>
+                </a>
+
+                <a href="{{ url_for('paiement.paiement_view' ) }}" class="admin-nav__link {% if page == "paiement" %}is-active{% endif %}">
+                    <span class="admin-nav__icon"><i class="fa-solid fa-money-bill-wave"></i></span>
+                    <span>Paiements</span>
+                    <span class="admin-nav__badge admin-nav__badge--danger">{{ paiements_en_attente }}</span>
+                </a>
+
+                <a href="{{ url_for('signal.list_signal_view' ) }}" class="admin-nav__link {% if page == "signal" %}is-active{% endif %}">
+                    <span class="admin-nav__icon"><i class="fa-brands fa-square-font-awesome"></i></span>
+                    <span>Signalements</span>
+                    <span class="admin-nav__badge admin-nav__badge--danger">{{ signalements_a_traiter }}</span>
+                </a>
+
+                <a href="{{ url_for('admin.contact_messages_view') }}" class="admin-nav__link {% if page == "contact_messages" %}is-active{% endif %}">
+                    <span class="admin-nav__icon"><i class="fa-solid fa-envelope"></i></span>
+                    <span>Messages contact</span>
+                    <span class="admin-nav__badge admin-nav__badge--danger">{{ messages_contact_en_attente }}</span>
+                </a>
+
+
+                <p class="admin-nav__title admin-nav__title--secondary">ANALYSE</p>
+
+
+
+                <a href="{{ url_for('settings_admin.list_settings_admin_view' ) }}" class="admin-nav__link {% if page == "settings_admin" %}is-active{% endif %}">
+                    <span class="admin-nav__icon"><i class="fa-solid fa-gear"></i></span>
+                    <span>Paramètres</span>
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="admin-sidebar__bottom">
+
+            <a href="{{ url_for('main.home_view' ) }}" class="admin-bottom-link">
+                <span class="admin-nav__icon"><i class="fa-solid fa-arrow-left-long"></i></span>
+                <span>Retour au site</span> 
+            </a>
+
+            <form class="logout-form" method="POST" action="{{ url_for('auth.logout_view') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="admin-bottom-link admin-bottom-link--logout"><span class="admin-nav__icon"><i class="fa-solid fa-right-from-bracket"></i></span><span>Déconnexion</span></button>
+            </form>
+
+        </div>
+
+    </aside>

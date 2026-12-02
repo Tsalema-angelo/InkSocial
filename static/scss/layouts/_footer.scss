@@ -1,0 +1,453 @@
+@use "../utils/variables" as v;
+@use "../utils/mixins" as m;
+
+.footer {
+
+    padding: 70px 20px 20px 30px ;
+    background: v.$color-black;
+    border-top: 1px solid v.$border-medium;
+
+    .footer-container {
+        height: 100%;        
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: min(1680px, 100%);
+        margin: 0 auto;
+    }
+
+    .footer-grid{
+
+        display: grid;
+
+        grid-template-columns: 1.2fr 1fr 1fr 1fr;
+
+        gap: v.$spacing-md;
+
+        padding-bottom: v.$font-size-2xl;
+            
+        .footer-brand{
+
+            .logo{
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                font-family: "Cormorant Garamond", serif;
+                font-size: 35px;
+                font-weight: bold;
+                white-space: nowrap;
+                color: v.$color-white;
+                
+                span{
+                    color: v.$color-gold;
+                }
+            
+                .logo-shield{
+
+                    width: 85px;
+                    height: 85px;
+                    border-radius: 12px;
+                    overflow: hidden;
+                    border: 1px solid v.$color-gold;
+                    
+
+                    img{
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        
+                    }
+                
+                }
+            }
+
+            p{
+
+                max-width: 250px;
+
+                margin: 20px 0;
+
+                color: v.$color-gray;
+
+                font-size: v.$font-size-xl;
+
+            }
+             
+            .socials {
+
+                display: flex;
+                gap: 10px;
+                
+                a {
+
+                    width: 50px;
+                    height: 50px;
+
+                    display: grid;
+                    place-items: center;
+
+                    border: 1px solid #333;
+
+                    border-radius: 50%;
+
+                    color: #aaa;
+
+                    font-size: v.$font-size-3xl;
+
+                    transition: .3s;
+
+                    &:hover{
+
+                       border-color: v.$color-gold;
+                       color: v.$color-gold;
+
+                    }
+
+                }
+
+            }
+
+            .footer-contact {
+                display: grid;
+                gap: 7px;
+                margin-top: 22px;
+                color: v.$color-gray;
+                font-size: v.$font-size-lg;
+                font-style: normal;
+
+                > span {
+                    color: v.$color-gray-light;
+                    font-size: v.$font-size-md;
+                    font-weight: 700;
+                    letter-spacing: .08em;
+                    text-transform: uppercase;
+                }
+
+                a {
+                    width: fit-content;
+                    color: v.$color-gray;
+                    text-decoration: none;
+
+                    i {
+                        width: 18px;
+                        color: v.$color-gold;
+                    }
+
+                    &:hover {
+                        color: v.$color-gold-light;
+                    }
+                }
+            }
+
+        }
+
+
+
+        .footer-column {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 5px;
+
+            h3{
+
+                color: v.$color-white;
+
+                font-family: "Inter", sans-serif;
+
+                font-size: 25px;
+
+                margin-bottom: 10px;
+
+            }
+
+            a{
+                color: #777;
+
+                font-size: v.$font-size-3xl;
+
+                transition: .3s;
+
+                &:hover{
+                    color:  v.$color-gold;
+                }
+
+                &.active {
+                    color: v.$color-gold;
+                    font-weight: 700;
+                }
+
+            }
+
+        }
+
+
+    }
+        
+    .footer-bottom {
+
+        padding: 20px;
+
+        text-align: center;
+
+        border-top: 1px solid rgba(255, 255, 255, 0.123);
+
+        p {
+
+            color: #555;
+
+            font-size: v.$font-size-xl;
+
+            
+        }
+
+    }
+
+    
+}
+
+
+
+
+//  @media (max-width: 1400px)
+
+
+.footer {
+
+
+    @media (max-width: 1400px) {
+
+        .footer-container {
+            width: calc(100% - 60px);
+        }
+
+        .footer-grid {
+            grid-template-columns: 1.2fr 1fr 1fr 1fr;
+            gap: 25px;
+
+            .footer-brand {
+
+                .logo {
+                    gap: 14px;
+                    font-size: 30px;
+
+                    .logo-shield {
+                        width: 52px;
+                        height: 52px;
+                        flex-shrink: 0;
+                    }
+                }
+
+                p {
+                    font-size: v.$font-size-lg;
+                }
+            }
+
+            .footer-column {
+
+                h3 {
+                    font-size: 21px;
+                }
+
+                a {
+                    font-size: v.$font-size-xl;
+                    line-height: 1.8;
+                }
+            }
+        }
+    }
+
+
+
+    // tablettes 
+
+    @media (max-width: 1024px) {
+
+        padding-top: 55px;
+
+        .footer-container {
+            width: calc(100% - 40px);
+        }
+
+        .footer-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 35px 25px;
+            padding-bottom: 35px;
+
+            .footer-brand {
+
+                .logo {
+                    font-size: 30px;
+                }
+
+                p {
+                    max-width: 300px;
+                    font-size: v.$font-size-xl;
+                    line-height: 1.7;
+                }
+
+                .socials {
+
+                    a {
+                        width: 44px;
+                        height: 44px;
+                        font-size: v.$font-size-2xl;
+                    }
+                }
+            }
+
+            .footer-column {
+
+                h3 {
+                    font-size: 21px;
+                    margin-bottom: 8px;
+                }
+
+                a {
+                    font-size: v.$font-size-xl;
+                    line-height: 1.9;
+                }
+            }
+        }
+
+        .footer-bottom {
+            padding: 18px;
+
+            p {
+                font-size: v.$font-size-lg;
+            }
+        }
+    }
+
+
+
+
+    // Téléphones 
+
+
+    @media (max-width: 670px) {
+
+        padding-top: 40px;
+
+        .footer-container {
+            width: calc(100% - 32px);
+        }
+
+        .footer-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px 18px;
+            padding-bottom: 30px;
+
+            .footer-brand {
+                grid-column: 1 / -1;
+
+                .logo {
+                    gap: 12px;
+                    font-size: 28px;
+
+                    .logo-shield {
+                        width: 48px;
+                        height: 48px;
+                    }
+                }
+
+                p {
+                    max-width: 280px;
+                    margin: 15px 0;
+                    font-size: v.$font-size-md;
+                    line-height: 1.7;
+                }
+
+                .socials {
+                    gap: 10px;
+
+                    a {
+                        width: 40px;
+                        height: 40px;
+                        font-size: v.$font-size-xl;
+                    }
+                }
+            }
+
+            .footer-column {
+                min-width: 0;
+                gap: 8px;
+
+                h3 {
+                    font-size: 18px;
+                    margin-bottom: 5px;
+                }
+
+                a {
+                    font-size: v.$font-size-lg;
+                    line-height: 1.7;
+                    overflow-wrap: anywhere;
+                }
+            }
+        }
+
+        .footer-bottom {
+            padding: 16px 12px;
+
+            p {
+                font-size: v.$font-size-lg;
+                line-height: 1.7;
+            }
+        }
+    }
+
+
+
+    // Très petits téléphones 
+
+
+    @media (max-width: 360px) {
+
+        padding-top: 30px;
+
+        .footer-container {
+            width: calc(100% - 24px);
+        }
+
+        .footer-grid {
+            gap: 25px 12px;
+
+            .footer-brand {
+
+                .logo {
+                    gap: 9px;
+                    font-size: 25px;
+
+                    .logo-shield {
+                        width: 42px;
+                        height: 42px;
+                    }
+                }
+
+                p {
+                    font-size: v.$font-size-lg;
+                }
+            }
+
+            .footer-column {
+
+                h3 {
+                    font-size: 16px;
+                }
+
+                a {
+                    font-size: v.$font-size-lg;
+                }
+            }
+        }
+
+        .footer-bottom {
+
+            p {
+                font-size: 14px;
+            }
+        }
+    }
+}

@@ -1,0 +1,103 @@
+@use "../utils/variables" as v;
+
+
+// ========================================
+// CONTAINER
+// ========================================
+
+@mixin container {
+    width: min(v.$container-width, 92%);
+    margin: 0 auto;
+}
+
+
+// ========================================
+// page-layout
+// ========================================
+@mixin page-layout{
+    width: min(v.$container-width, 100%);
+    height: 120vh;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 30px;
+    margin: auto;
+    padding: 85px 0px 65px 0px;
+    overflow: hidden;
+}
+
+// ========================================
+// main-content  feed
+// ========================================
+@mixin main-content{
+    height: calc(100vh - 200px);
+    border-radius: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding:20px 8px 50px 0;
+    scrollbar-width: 20px;
+    scrollbar-color: v.$color-gold-dark transparent;
+
+}
+
+// ========================================
+// FLEX
+// ========================================
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+// ========================================
+// GRID CENTER
+// ========================================
+
+@mixin grid-center {
+    display: grid;
+    place-items: center;
+}
+
+
+// ========================================
+// CIRCLE
+// ========================================
+
+@mixin circle($size) {
+    width: $size;
+    height: $size;
+    border-radius: v.$radius-circle;
+}
+
+
+
+
+// ========================================
+// CARD
+// ========================================
+
+@mixin card {
+    border: 1px solid v.$border-light;
+    border-radius: v.$radius-md;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 30, 30, .90),
+            rgba(13, 13, 13, .90)
+        );
+
+    transition: v.$transition-normal;
+}
+
+
+
+
+

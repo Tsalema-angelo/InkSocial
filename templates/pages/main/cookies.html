@@ -1,0 +1,62 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<section class="info-page">
+
+    <div class="container info-legal">
+
+        <header class="info-hero">
+            <p class="info-kicker">Légal</p>
+            <h1>Cookies</h1>
+            <p>
+                {{ site.nom_site }} utilise un cookie de session pour vous reconnaître,
+                et un cookie de préférence pour retenir ce choix pendant six mois.
+            </p>
+        </header>
+
+        <nav class="info-legal-nav" aria-label="Pages légales">
+            <a href="{{ url_for('main.mentions_view') }}">Mentions légales</a>
+            <a href="{{ url_for('main.cgu_view') }}">CGU</a>
+            <a href="{{ url_for('main.confidentialite_view') }}">Confidentialité</a>
+            <a class="is-current" href="{{ url_for('main.cookies_view') }}">Cookies</a>
+        </nav>
+
+        <article class="info-block">
+            <h2>Indispensables</h2>
+            <p>
+                Le cookie de session garde la connexion et protège les formulaires.
+                Sans lui, le compte, les messages et les publications ne fonctionnent pas.
+            </p>
+        </article>
+
+        <article class="info-block">
+            <h2>Préférence</h2>
+            <p>
+                Le cookie <code>inksocial_cookies</code> mémorise « essentiels » ou « tous ».
+                Aucun traceur publicitaire n'est déposé : « tous » autorise d'éventuels
+                cookies de confort ajoutés plus tard, sans changer la session.
+            </p>
+            <p>
+                Choix actuel :
+                {% if choix == "essentiels" %}
+                    essentiels seulement.
+                {% elif choix == "tous" %}
+                    tous les cookies.
+                {% else %}
+                    pas encore enregistré.
+                {% endif %}
+            </p>
+        </article>
+
+        <form class="info-choice" method="post" action="{{ url_for('main.cookies_view') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" name="choix" value="essentiels">Essentiels seulement</button>
+            <button type="submit" name="choix" value="tous">Tout accepter</button>
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

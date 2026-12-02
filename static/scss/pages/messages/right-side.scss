@@ -1,0 +1,245 @@
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+
+
+.chat-info-panel {
+
+    overflow-y: auto;
+    background: #0d0d0d;
+    border-left:1px solid v.$color-border;
+
+    &::-webkit-scrollbar {
+
+        width: 4px;
+
+    }
+
+    &::-webkit-scrollbar-thumb {
+
+        background: #292929;
+
+        &:hover{
+
+            background: v.$color-gold-dark;
+        }
+
+    }
+
+
+    .info-profile {
+
+        position: relative;
+        padding: 20px 20px 0px 20px;
+        text-align: center;
+        border-bottom:1px solid v.$color-border;
+
+
+        .info-cover {
+
+            height: 100px;
+            border-radius: 10px;
+            border-bottom:1px solid rgba(200, 154, 76, 0.432);
+            position: relative;
+            overflow: hidden;
+
+            
+            img {
+
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+
+            }
+
+            .info-cover-overlay {
+
+                position: absolute;
+                inset: 0;
+                background:linear-gradient(to bottom,rgba(0, 0, 0, 0.212),rgba(0,0,0,.75));
+
+            }
+
+        }
+
+        .info-avatar {
+
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: -40px 0px 0px 83px;
+            border-radius: 50%;
+            border:3px solid #0d0d0d;
+
+            
+            img {
+
+                width: 100%;
+                height: 100%;
+
+                border-radius: 50%;
+                object-fit: cover;
+
+            }
+
+            .online-dot{
+
+                position: absolute;
+                width: 15px;
+                height: 15px;
+                right: 3px;
+                bottom: 5px;
+                border:
+                2px solid
+                #0d0d0d;
+                border-radius: 50%;
+                background: v.$color-online;
+
+            }
+
+        }
+
+
+        h3 {
+
+            color: v.$color-white;
+            font-size: 20px;
+
+        }
+
+        
+        .info-username {
+
+            margin-top: 2px;
+            color: v.$color-muted;
+            font-size: 15px;
+
+        }
+
+        
+        .info-profession {
+
+            display: inline-block;
+            margin-top: 9px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background:rgba(200, 155, 76, 0.08);
+            color: v.$color-gold;
+            font-size: 12px;
+
+        }
+
+        
+        .view-profile-button {
+
+            width: 100%;
+            height: 34px;
+            margin: 14px 0;
+            border:1px solid rgba(200, 155, 76, 0.3);
+            border-radius: 8px;
+            background: transparent;
+            color: v.$color-gold;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.2s ease;
+
+            
+            &:hover {
+
+                background:rgba(200, 155, 76, 0.1);
+                border-color: v.$color-gold;
+
+            }
+
+        }
+
+
+    }
+
+    .info-section {
+
+        padding: 18px 20px;
+        height: 13rem;
+
+        
+        h4 {
+
+            margin-bottom: 13px;
+
+            color: v.$color-white;
+
+            font-size: 15px;
+
+        }
+
+        .info-item {
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: v.$color-muted;
+            font-size: 15px;
+
+            
+            i {
+
+                width: 17px;
+                color: v.$color-gold;
+                text-align: center;
+
+            }
+
+
+        }
+
+        
+        .info-section-title {
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            span{
+
+                color: v.$color-muted;
+                font-size: 15px;
+
+            }
+
+        }
+
+        .shared-media {
+
+           display: grid;
+           grid-template-columns:repeat(3, 1fr);
+           gap: 4px;
+
+            img {
+
+                width: 100%;
+                height: 100px;
+                
+                object-fit: cover;
+                
+                border-radius: 5px;
+                border: 1px solid v.$color-gold;
+                
+                opacity: 0.8;
+                
+                transition: 0.2s ease;
+
+                &:hover {
+                    opacity: 1;
+                }
+
+            }
+
+        }
+
+    }
+
+}
+
+

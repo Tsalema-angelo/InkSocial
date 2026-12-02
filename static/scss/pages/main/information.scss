@@ -1,0 +1,337 @@
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+.info-page {
+    min-height: 56vh;
+    padding: 90px 0 110px;
+    background:
+        radial-gradient(circle at 88% 0, rgba(v.$color-gold, .12), transparent 28rem),
+        linear-gradient(180deg, #101010 0%, v.$color-black 100%);
+
+    .container {
+        @include m.container;
+        max-width: 1120px;
+    }
+}
+
+.info-hero {
+    max-width: 760px;
+    margin-bottom: 42px;
+
+    h1 {
+        margin: 10px 0 16px;
+        font-size: clamp(2.8rem, 6vw, 5.2rem);
+    }
+
+    > p:not(.info-kicker):not(.info-meta) {
+        color: v.$color-gray-light;
+        font-size: 1.08rem;
+        line-height: 1.75;
+    }
+}
+
+.info-kicker {
+    margin: 0;
+    color: v.$color-gold;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.info-meta {
+    margin-top: 14px;
+    color: v.$color-muted;
+    font-size: .88rem;
+}
+
+.info-steps,
+.info-cards,
+.info-faq {
+    display: grid;
+    gap: 18px;
+}
+
+.info-steps {
+    counter-reset: step;
+}
+
+.info-step,
+.info-card,
+.info-faq article,
+.info-block,
+.info-empty,
+.info-choice {
+    border: 1px solid v.$color-border;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .035);
+}
+
+.info-step {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 20px;
+    padding: 25px;
+
+    &.is-done {
+        border-color: rgba(v.$color-online, .55);
+    }
+
+    h2,
+    .info-card h2,
+    .info-faq h2,
+    .info-block h2 {
+        margin: 0 0 10px;
+        font-size: clamp(1.45rem, 3vw, 2rem);
+    }
+
+    p {
+        margin: 0 0 15px;
+        color: v.$color-gray-light;
+        line-height: 1.65;
+    }
+}
+
+.info-step__index {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(v.$color-gold, .55);
+    border-radius: 50%;
+    color: v.$color-gold;
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+.info-step.is-done .info-step__index {
+    border-color: v.$color-online;
+    color: v.$color-online;
+}
+
+.info-step a,
+.info-card a,
+.info-faq a,
+.info-empty a {
+    color: v.$color-gold-light;
+    font-weight: 700;
+    text-decoration: none;
+
+    i {
+        margin-left: 5px;
+        transition: transform v.$transition-fast;
+    }
+
+    &:hover i {
+        transform: translateX(4px);
+    }
+}
+
+.info-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.info-card {
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+    }
+
+    > div {
+        padding: 25px;
+    }
+
+    p:not(.info-kicker) {
+        color: v.$color-gray-light;
+        line-height: 1.65;
+    }
+}
+
+.info-faq article,
+.info-block {
+    padding: 26px;
+
+    > p:not(.info-kicker) {
+        color: v.$color-gray-light;
+        line-height: 1.7;
+    }
+}
+
+.info-block {
+    margin-top: 28px;
+}
+
+.info-filters,
+.info-choice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding: 20px;
+
+    label {
+        display: grid;
+        flex: 1 1 220px;
+        gap: 7px;
+        color: v.$color-gray-light;
+        font-size: .88rem;
+    }
+
+    input,
+    select {
+        width: 100%;
+        min-height: 43px;
+        border: 1px solid v.$color-border;
+        border-radius: 7px;
+        padding: 0 12px;
+        color: v.$color-white;
+        background: #151515;
+    }
+
+    button,
+    &__link {
+        min-height: 43px;
+        border: 1px solid v.$color-gold;
+        border-radius: 7px;
+        padding: 0 16px;
+        color: #17110a;
+        background: v.$color-gold;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+    }
+}
+
+.info-choice {
+    align-items: center;
+}
+
+.info-chips,
+.info-legal-nav,
+.info-pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.info-chips a,
+.info-legal-nav a,
+.info-pager a {
+    border: 1px solid v.$color-border;
+    border-radius: 999px;
+    padding: 8px 13px;
+    color: v.$color-gray-light;
+    font-size: .9rem;
+    text-decoration: none;
+
+    &:hover,
+    &.is-current {
+        border-color: v.$color-gold;
+        color: v.$color-gold-light;
+    }
+
+    span {
+        margin-left: 7px;
+        color: v.$color-gold;
+    }
+}
+
+.info-legal-nav {
+    margin-bottom: 26px;
+}
+
+.info-empty {
+    padding: 24px;
+    color: v.$color-gray-light;
+    line-height: 1.7;
+}
+
+.info-pager {
+    align-items: center;
+    justify-content: center;
+    margin-top: 28px;
+    color: v.$color-muted;
+}
+
+.cookie-banner {
+    position: fixed;
+    z-index: 30;
+    right: 20px;
+    bottom: 20px;
+    max-width: 470px;
+    border: 1px solid rgba(v.$color-gold, .55);
+    border-radius: 12px;
+    padding: 18px;
+    color: v.$color-gray-light;
+    background: #16130e;
+    box-shadow: v.$shadow-card;
+
+    p {
+        margin: 0 0 12px;
+        line-height: 1.55;
+    }
+
+    a {
+        color: v.$color-gold-light;
+    }
+
+    form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+    }
+
+    button {
+        border: 1px solid v.$color-gold;
+        border-radius: 6px;
+        padding: 8px 11px;
+        color: #17110a;
+        background: v.$color-gold;
+        font-weight: 700;
+        cursor: pointer;
+
+        &:first-of-type {
+            color: v.$color-gold-light;
+            background: transparent;
+        }
+    }
+}
+
+@media (max-width: 680px) {
+    .info-page {
+        padding: 62px 0 76px;
+    }
+
+    .info-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .info-step {
+        grid-template-columns: 42px 1fr;
+        gap: 14px;
+        padding: 20px;
+    }
+
+    .info-filters,
+    .info-choice {
+        align-items: stretch;
+
+        button,
+        &__link {
+            width: 100%;
+            display: grid;
+            place-items: center;
+        }
+    }
+
+    .cookie-banner {
+        right: 12px;
+        bottom: 12px;
+        left: 12px;
+        max-width: none;
+    }
+}

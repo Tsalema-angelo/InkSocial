@@ -1,0 +1,283 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<div class="auth-page">
+
+
+    <section class="auth-visual">
+
+        <div class="visual-overlay"></div>
+
+        <div class="visual-content">
+
+
+            <div class="visual-text">
+
+                <span class="eyebrow">
+                    INKSOCIAL
+                </span>
+
+                <h1>
+                    Heureux de
+                    <span>vous revoir.</span>
+                </h1>
+
+                <p>
+                    Retrouvez votre communauté, vos tatoueurs,
+                    vos conversations et tous vos projets
+                    au même endroit.
+                </p>
+
+
+
+                <div class="visual-stats">
+
+                    <div class="stat">
+
+                        <strong>50K <i class="fa-solid fa-plus"></i></strong>
+
+                        <span>
+                            Membres
+                        </span>
+
+                    </div>
+
+                    <div class="stat">
+
+                        <strong>25K <i class="fa-solid fa-plus"></i></strong>
+
+                        <span>
+                            Créations
+                        </span>
+
+                    </div>
+
+                    <div class="stat">
+
+                        <strong>10K <i class="fa-solid fa-plus"></i></strong>
+
+                        <span>
+                            Tatoueurs
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="visual-bottom">
+
+            <i class="fa-regular fa-copyright"></i> 2026 InkSocial
+
+        </div>
+
+    </section>
+
+
+
+    <section class="auth-form-section">
+
+        <div class="auth-form-container">
+
+            <div class="form-header">
+
+                <span class="form-label">
+                    BON RETOUR
+                </span>
+
+                <h2>
+                    Se connecter
+                </h2>
+
+                <p>
+                    Connectez-vous à votre espace TattooBook.
+                </p>
+
+            </div>
+
+
+
+            <form
+                class="login-form"
+                method="POST"
+            >
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                {% if errors %}
+                    <div class="form-errors" role="alert">
+                        {% for error in errors %}<p>{{ error }}</p>{% endfor %}
+                    </div>
+                {% endif %}
+
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Adresse email
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            <i class="fa-solid fa-at"></i>
+                        </span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="exemple@email.com"
+                            value="{{ email }}"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <div class="label-row">
+
+                        <label for="password">
+                            Mot de passe
+                        </label>
+
+                        <a
+                            href="{{ url_for('auth.forgot_password_view') }}"
+                            class="forgot-password"
+                        >
+                            Mot de passe oublié ?
+                        </a>
+
+                    </div>
+
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Votre mot de passe"
+                            autocomplete="current-password"
+                            required
+                        >
+
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="terms">
+
+                    <label class="checkbox">
+
+                        <input
+                            type="checkbox"
+                            name="remember"
+                            id="remember"
+                        >
+
+                        <span class="checkmark"></span>
+
+                        <span>
+                            Se souvenir de moi
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+
+                    <span>
+                        Se connecter
+                    </span>
+
+                    <span class="arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </button>
+
+
+                <p class="register-link">
+
+                    Vous n'avez pas reçu l'e-mail de confirmation ?
+
+                    <a href="{{ url_for('auth.resend_verification_view') }}">
+                        Renvoyer l'e-mail
+                    </a>
+
+                </p>
+
+
+                <div class="separator">
+
+                    <span></span>
+
+                    <p>
+                        ou
+                    </p>
+
+                    <span></span>
+
+                </div>
+
+
+
+                <p class="register-link">
+
+                    Vous n'avez pas encore de compte ?
+
+                    <a href="{{ url_for('auth.register_view') }}">
+                        Créer un compte
+                    </a>
+
+                </p>
+
+
+
+                <div class="security-message">
+
+                    <span class="security-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </span>
+
+                    <span>
+                        Vos données sont protégées
+                        et sécurisées.
+                    </span>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+{% endblock %}

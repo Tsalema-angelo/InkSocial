@@ -1,0 +1,60 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<section class="info-page">
+
+    <div class="container">
+
+        <header class="info-hero">
+            <p class="info-kicker">Ressources</p>
+            <h1>Guide de la plateforme</h1>
+            <p>
+                Les étapes suivent l'état de votre compte
+                {% if connecte %}connecté{% else %}visiteur{% endif %}
+                sur {{ site.nom_site }}.
+            </p>
+        </header>
+
+        <ol class="info-steps">
+            {% for etape in etapes %}
+            <li class="info-step{% if etape.fait %} is-done{% endif %}">
+                <span class="info-step__index">
+                    {% if etape.fait %}
+                        <i class="fa-solid fa-check"></i>
+                    {% else %}
+                        {{ "%02d"|format(loop.index) }}
+                    {% endif %}
+                </span>
+                <div>
+                    <h3>{{ etape.titre }}</h3>
+                    <p>{{ etape.texte }}</p>
+                    <a href="{{ etape.lien }}">
+                        {{ etape.lien_texte }}
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </li>
+            {% endfor %}
+        </ol>
+
+        {% if styles %}
+        <section class="info-block">
+            <h3>Styles déjà présents</h3>
+            <p>Chaque style ouvre la recherche des tatoueurs qui le déclarent.</p>
+            <div class="info-chips">
+                {% for style in styles %}
+                <a href="{{ style.lien }}">
+                    {{ style.nom }}
+                    <span>{{ style.nombre }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

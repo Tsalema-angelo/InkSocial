@@ -1,0 +1,376 @@
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+
+.steps-section {
+    background: v.$color-black;
+    
+     .container{
+        @include m.container;
+
+        
+        .section-heading {
+            max-width: 700px;
+            margin-bottom: 55px;
+
+            .section-label{
+                color: v.$color-gold;
+                font-size: 18px;
+                font-weight: bold;
+                letter-spacing: 2px;
+            }
+            
+            h2 {
+                
+                color: v.$color-white;
+                font-size: clamp(32px, 4vw, 48px);
+                line-height: 1.15;
+                letter-spacing: -1px;
+                
+                span {
+                    color: v.$color-gold;
+                }
+            }
+        
+            p {
+                max-width: 600px;
+                margin-top: 18px;
+                color: v.$color-muted;
+                font-size: 20px;
+            }
+
+        }
+
+
+        .steps {
+            display: grid;
+            grid-template-columns:1fr 70px 1fr 70px 1fr;
+            align-items: center;
+
+            .step {
+                text-align: center;
+                color: inherit;
+                text-decoration: none;
+
+                .step-number {
+                    color: v.$color-gold;
+
+                    font-size: 20px;
+
+                    font-weight: bold;
+
+                    letter-spacing: 1px;
+                }
+
+                
+                .step-icon {
+
+                    width: 65px;
+                    height: 65px;
+                    
+                    @include m.flex-center;
+                    
+                    margin: 15px auto;
+                    
+                    background: rgba(v.$color-gold, 0.08);
+                    
+                    border: 1px solid rgba(v.$color-gold, 0.18);
+                    
+                    border-radius: 50%;
+                    
+                    color: v.$color-gold-light;
+                    
+                    font-size: 20px;
+                }
+
+                h3 {
+                    color: v.$color-white;
+                    font-size: 25px;
+                }
+
+                
+                p {
+                    max-width: 240px;
+
+                    margin: 8px auto;
+
+                    color: v.$color-muted;
+
+                    font-size: 15px;
+
+                    line-height: 1.7;
+                }
+
+            }
+
+            
+            .step-line {
+
+                height: 10px;
+                width: 5rem;
+                background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(v.$color-gold, 0.6),
+                    transparent
+                );
+            }
+
+        }
+
+    }
+
+}
+
+
+
+
+
+/* =========================================
+   RESPONSIVE — STEPS SECTION
+   Compatible jusqu'à 320px
+========================================= */
+
+.steps-section {
+    box-sizing: border-box;
+
+    .container,
+    .steps,
+    .step {
+        min-width: 0;
+    }
+
+    /* Ordinateurs portables */
+    @media (max-width: 1200px) {
+        .container {
+            .section-heading {
+                margin-bottom: 45px;
+
+                .section-label {
+                    font-size: 16px;
+                }
+
+                h2 {
+                    font-size: clamp(30px, 3.5vw, 42px);
+                }
+
+                p {
+                    font-size: 18px;
+                    line-height: 1.7;
+                }
+            }
+
+            .steps {
+                grid-template-columns:
+                    minmax(0, 1fr) 40px
+                    minmax(0, 1fr) 40px
+                    minmax(0, 1fr);
+                gap: 10px;
+
+                .step {
+                    h3 {
+                        font-size: 21px;
+                    }
+
+                    p {
+                        font-size: 14px;
+                    }
+
+                    .step-icon {
+                        width: 58px;
+                        height: 58px;
+                    }
+                }
+
+                .step-line {
+                    width: 100%;
+                    max-width: 40px;
+                    height: 6px;
+                    justify-self: center;
+                }
+            }
+        }
+    }
+
+    /* Tablettes */
+    @media (max-width: 900px) {
+        .container {
+            .section-heading {
+                margin-bottom: 38px;
+
+                h2 {
+                    font-size: clamp(30px, 5vw, 40px);
+                }
+
+                p {
+                    font-size: 17px;
+                }
+            }
+
+            .steps {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 28px;
+
+                .step {
+                    max-width: 480px;
+                    width: 100%;
+                    margin-inline: auto;
+
+                    .step-number {
+                        font-size: 18px;
+                    }
+
+                    .step-icon {
+                        width: 60px;
+                        height: 60px;
+                        margin: 12px auto;
+                        font-size: 19px;
+                    }
+
+                    h3 {
+                        font-size: 22px;
+                    }
+
+                    p {
+                        max-width: 340px;
+                        font-size: 15px;
+                    }
+                }
+
+                .step-line {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    /* Téléphones */
+    @media (max-width: 600px) {
+        .container {
+            .section-heading {
+                margin-bottom: 30px;
+
+                .section-label {
+                    font-size: 13px;
+                    letter-spacing: 1.5px;
+                }
+
+                h2 {
+                    font-size: clamp(28px, 7vw, 36px);
+                    line-height: 1.2;
+                    letter-spacing: -0.7px;
+                }
+
+                p {
+                    margin-top: 14px;
+                    font-size: 15px;
+                    line-height: 1.7;
+                }
+            }
+
+            .steps {
+                gap: 25px;
+
+                .step {
+                    .step-number {
+                        font-size: 16px;
+                    }
+
+                    .step-icon {
+                        width: 54px;
+                        height: 54px;
+                        margin: 10px auto;
+                        font-size: 18px;
+                    }
+
+                    h3 {
+                        font-size: 20px;
+                        line-height: 1.4;
+                    }
+
+                    p {
+                        margin-top: 7px;
+                        font-size: 14px;
+                        line-height: 1.7;
+                    }
+                }
+            }
+        }
+    }
+
+    /* Petits téléphones */
+    @media (max-width: 380px) {
+        .container {
+            .section-heading {
+                .section-label {
+                    font-size: 12px;
+                    letter-spacing: 1px;
+                }
+
+                h2 {
+                    font-size: 28px;
+                }
+
+                p {
+                    font-size: 14px;
+                }
+            }
+
+            .steps {
+                gap: 22px;
+
+                .step {
+                    h3 {
+                        font-size: 18px;
+                    }
+
+                    p {
+                        font-size: 13px;
+                    }
+                }
+            }
+        }
+    }
+
+    /* Écrans de 320px */
+    @media (max-width: 320px) {
+        .container {
+            .section-heading {
+                h2 {
+                    font-size: 26px;
+                }
+
+                p {
+                    font-size: 13px;
+                }
+            }
+
+            .steps {
+                gap: 20px;
+
+                .step {
+                    .step-icon {
+                        width: 48px;
+                        height: 48px;
+                        font-size: 16px;
+                    }
+
+                    h3 {
+                        font-size: 17px;
+                    }
+
+                    p {
+                        font-size: 12px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Protection contre les débordements */
+.steps-section,
+.steps-section * {
+    box-sizing: border-box;
+}

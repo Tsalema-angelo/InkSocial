@@ -1,0 +1,18 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+<main class="subscription-checkout subscription-confirmation">
+    <section class="subscription-confirmation__card">
+        <i class="fa-solid fa-clock" aria-hidden="true"></i>
+        <span>DEMANDE ENREGISTRÉE</span>
+        <h1>Paiement en attente de validation</h1>
+        <p>Votre demande pour la formule <strong>{{ paiement.souscription.offre.nom }}</strong> a été enregistrée. L'administration vérifiera votre paiement.</p>
+        <dl>
+            <div><dt>Référence</dt><dd>{{ paiement.reference }}</dd></div>
+            <div><dt>Montant</dt><dd>{{ "{:,.0f}".format(paiement.montant).replace(",", " ") }} Ar</dd></div>
+            <div><dt>Mode</dt><dd>{{ paiement.mode_paiement }}</dd></div>
+        </dl>
+        <a href="{{ url_for('profil.profil_view') }}" class="subscription-checkout__submit">Retour au profil</a>
+    </section>
+</main>
+{% endblock %}

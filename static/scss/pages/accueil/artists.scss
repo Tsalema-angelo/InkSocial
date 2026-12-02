@@ -1,0 +1,635 @@
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+.artists{
+    padding: 70px 0;
+
+    .container{
+        @include m.container();
+
+        .section-heading{
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 30px;
+
+            .section-label{
+                display: block;
+
+                color: v.$color-gold;
+                
+                letter-spacing: 2px;
+                
+                font-size: 15px;
+                
+                font-weight:bold;
+                
+                margin-bottom: 10px;
+            }
+            h2{
+                font-size: 35px;
+                margin-bottom: 5px;
+            }
+
+            p{
+                font-size: 18px;
+                color: v.$color-muted;
+            }
+
+            .see-all{
+                color: v.$color-gold-light;
+                font-size: 18px;
+                border: 1px solid v.$color-gold;
+                padding: 10px 15px;
+                border-radius: 10px;
+                transition: .3s;
+                &:hover{
+                    font-size: 20px;
+                    transform: translateX(3px);
+                }
+            }
+
+        }
+        .artists-grid{
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 15px;
+
+            .artist-card{
+                overflow: hidden;
+                border: 1px solid rgba(255, 255, 255, 0.09);
+                border-radius: 14px;
+                background: v.$color-black;
+                transition: .4s;
+
+                &:hover{
+                    transform: translateY(-8px);
+
+                    border-color: v.$color-gold-border;
+
+                    box-shadow: 0 20px 50px rgba(0,0,0,.4); 
+                }
+                .artist-image{
+                    position: relative;
+
+                    height: 180px;
+                    
+                    overflow: hidden;
+
+                    img{
+                        width: 100%;
+                        
+                        height: 100%;
+                        
+                        object-fit: cover;
+                    }
+
+                    .status{
+                        right: 13px;
+                        position: absolute;
+
+                        top: 13px;
+                        
+                        width: 15px;
+                        height: 15px;
+                        
+                        border-radius: 50%;
+                        
+                        border: 2px solid #111;
+                    }
+
+                }
+
+                .online{
+                    background: v.$color-online;
+                }
+                .offline{
+                    background: v.$color-offline;
+                }
+
+
+                .artist-avatar{
+
+                    position: relative;
+                    
+                    width: 67px;
+                    
+                    height: 67px;
+                    
+                    margin: -20px 0px 0px 20px;
+                    
+                    z-index: 5;
+
+                    img {
+                    
+                        width: 100%;
+                        
+                        height: 100%;
+                        
+                        object-fit: cover;
+                        
+                        border-radius: 50%;
+                        
+                        border: 3px solid #101010;
+                        
+                        outline: 1px solid rgba(233, 170, 63, 0.774);
+                        
+                    }
+
+                    .avatar-status {
+
+                        position: absolute;
+                        
+                        right: 2px;
+                        
+                        bottom: 3px;
+                        
+                        width: 15px;
+                        
+                        height: 15px;
+                        
+                        border-radius: 50%;
+                                                
+                        border: 3px solid #101010;
+                        
+                    }
+
+
+                }
+
+
+                .artist-content{
+                    padding: 0px 15px 20px 20px;
+                    i{
+                        color: v.$color-gold;
+                    }
+
+                    h3{
+                        font-size: v.$font-size-3xl;
+                    }
+                    p{
+                        color: v.$color-white;
+                        text-align: center;
+                        margin: 20px 0px;
+                    }
+
+                    .username{
+                        color: v.$color-muted;
+                        font-size: v.$font-size-lg;
+
+                    }
+
+                    .localisation{
+                        display: flex;
+                        gap: 4rem;
+                        .location, .creations{
+                            display: block;
+                            color: v.$color-muted;
+                            font-size: v.$font-size-lg;
+                            margin-bottom: 7px;
+                        }
+                    }
+
+                    .artist-btn{
+                        display: block;
+
+                        margin-top: 15px;
+                        
+                        padding: 10px 15px;
+                        
+                        text-align: center;
+                        
+                        color: v.$color-gold-light;
+                        
+                        border: 1px solid v.$color-gold-dark;
+                        
+                        border-radius: 8px;
+                        
+                        font-size: v.$font-size-2xl;
+                        background: rgba(224, 198, 50, 0.123);
+                        
+                        transition: .3s;
+                        &:hover{
+                            background: v.$color-gold;
+
+                            color:#111;
+                        }
+                    }
+                }
+            }
+
+        }
+    }
+
+}
+
+
+
+
+
+/* Grands écrans et laptops */
+@media (max-width: 1620px) {
+
+    .artists {
+
+        .container {
+
+            .artists-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 20px;
+            }
+
+            .artist-card {
+
+                .artist-image {
+                    height: 170px;
+                }
+
+                .artist-content {
+
+                    .localisation {
+                        gap: 1.5rem;
+                        flex-wrap: wrap;
+                    }
+
+                    h3 {
+                        font-size: clamp(18px, 1.4vw, 24px);
+                        overflow-wrap: anywhere;
+                    }
+
+                    .username,
+                    .location,
+                    .creations {
+                        font-size: 14px;
+                    }
+
+                    .artist-btn {
+                        font-size: 16px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+/* Laptop et petits ordinateurs */
+@media (max-width: 1200px) {
+
+    .artists {
+        padding: 60px 0;
+
+        .container {
+
+            .section-heading {
+
+                h2 {
+                    font-size: 30px;
+                }
+
+                p {
+                    font-size: 16px;
+                }
+
+                .see-all {
+                    font-size: 15px;
+                    white-space: nowrap;
+                }
+            }
+
+            .artists-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 18px;
+            }
+
+            .artist-card {
+
+                .artist-image {
+                    height: 165px;
+                }
+
+                .artist-content {
+                    padding: 0 14px 18px;
+
+                    p {
+                        font-size: 14px;
+                        margin: 15px 0;
+                    }
+
+                    .localisation {
+                        gap: 12px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+@media (max-width: 1014px){
+    .artists{
+        .container{
+            .artists-grid{
+                .artist-card{
+
+                    .artist-content{
+                        .localisation{
+                            gap: 10px;
+                        }
+                    }
+
+                }
+            }
+        }
+    }
+}
+
+
+/* Tablettes */
+@media (max-width: 900px) {
+
+    .artists {
+        padding: 50px 0;
+
+        .container {
+
+            .section-heading {
+                align-items: flex-start;
+                gap: 20px;
+
+                h2 {
+                    font-size: 27px;
+                }
+
+                p {
+                    font-size: 15px;
+                    line-height: 1.6;
+                }
+
+                .see-all {
+                    padding: 9px 12px;
+                    font-size: 14px;
+                }
+            }
+
+            .artists-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+
+            .artist-card {
+
+                .artist-image {
+                    height: 180px;
+                }
+
+                .artist-avatar {
+                    width: 60px;
+                    height: 60px;
+                    margin-left: 15px;
+                }
+
+                .artist-content {
+                    padding: 0 14px 16px;
+
+                    h3 {
+                        font-size: 20px;
+                    }
+
+                    p {
+                        text-align: left;
+                        margin: 12px 0;
+                    }
+
+                    .localisation {
+                        gap: 10px;
+                    }
+
+                    .artist-btn {
+                        padding: 10px;
+                        font-size: 15px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+/* Téléphones */
+@media (max-width: 600px) {
+
+    .artists {
+        padding: 40px 0;
+
+        .container {
+
+            .section-heading {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+                margin-bottom: 22px;
+
+                .section-label {
+                    font-size: 12px;
+                    letter-spacing: 1.5px;
+                }
+
+                h2 {
+                    font-size: 25px;
+                    line-height: 1.3;
+                }
+
+                p {
+                    font-size: 14px;
+                    line-height: 1.6;
+                }
+
+                .see-all {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 9px 12px;
+                    font-size: 14px;
+
+                    &:hover {
+                        font-size: 14px;
+                        transform: translateX(3px);
+                    }
+                }
+            }
+
+            .artists-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .artist-card {
+                border-radius: 10px;
+
+                &:hover {
+                    transform: translateY(-3px);
+                }
+
+                .artist-image {
+                    height: 130px;
+                }
+
+                .artist-image .status {
+                    top: 8px;
+                    right: 8px;
+                    width: 12px;
+                    height: 12px;
+                }
+
+                .artist-avatar {
+                    width: 48px;
+                    height: 48px;
+                    margin: -15px 0 0 10px;
+
+                    img {
+                        border-width: 2px;
+                    }
+
+                    .avatar-status {
+                        width: 12px;
+                        height: 12px;
+                        right: 0;
+                        bottom: 1px;
+                        border-width: 2px;
+                    }
+                }
+
+                .artist-content {
+                    padding: 0 10px 12px;
+
+                    h3 {
+                        font-size: 16px;
+                        line-height: 1.4;
+                        overflow-wrap: anywhere;
+                    }
+
+                    p {
+                        font-size: 12px;
+                        line-height: 1.5;
+                        margin: 10px 0;
+                        text-align: left;
+                    }
+
+                    .username {
+                        display: block;
+                        font-size: 12px;
+                        overflow-wrap: anywhere;
+                    }
+
+                    .localisation {
+                        flex-direction: column;
+                        gap: 8px;
+
+                        .location,
+                        .creations {
+                            font-size: 12px;
+                            margin-bottom: 0;
+                            overflow-wrap: anywhere;
+                        }
+                    }
+
+                    .artist-btn {
+                        margin-top: 12px;
+                        padding: 9px 6px;
+                        font-size: 12px;
+                        border-radius: 6px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+/* Très petits téléphones : 300 à 380 px */
+@media (max-width: 380px) {
+
+    .artists {
+        padding: 30px 0;
+
+        .container {
+
+            .section-heading {
+
+                h2 {
+                    font-size: 22px;
+                }
+
+                p {
+                    font-size: 13px;
+                }
+            }
+
+            .artists-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .artist-card {
+
+                .artist-image {
+                    height: 190px;
+                }
+
+                .artist-avatar {
+                    width: 58px;
+                    height: 58px;
+                    margin-top: -18px;
+                }
+
+                .artist-content {
+                    padding: 0 15px 16px;
+
+                    h3 {
+                        font-size: 19px;
+                    }
+
+                    p {
+                        font-size: 13px;
+                    }
+
+                    .username,
+                    .localisation .location,
+                    .localisation .creations {
+                        font-size: 13px;
+                    }
+
+                    .localisation {
+                        flex-direction: row;
+                        flex-wrap: wrap;
+                        gap: 12px;
+                    }
+
+                    .artist-btn {
+                        font-size: 14px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+/* Préférence d'accessibilité : animations réduites */
+@media (prefers-reduced-motion: reduce) {
+
+    .artists {
+
+        .artist-card,
+        .artist-btn,
+        .see-all {
+            transition: none;
+        }
+
+        .artist-card:hover,
+        .see-all:hover {
+            transform: none;
+        }
+    }
+}

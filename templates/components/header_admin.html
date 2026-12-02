@@ -1,0 +1,47 @@
+<header class="admin-topbar">
+
+    <div class="admin-breadcrumb">
+        <span>Administration</span>
+        <b>/</b>
+        <strong>Dashboard</strong>
+    </div>
+
+    <div class="admin-topbar__actions">
+        
+        <div class="admin-profile" data-admin-profile-menu>
+            <div class="admin-avatar admin-avatar--gold">AD</div>
+
+            <div class="admin-profile__info">
+                <strong>Administrateur</strong>
+                <span>Super Admin</span>
+            </div>
+
+            <button type="button" class="admin-profile__more" aria-label="Ouvrir les options administrateur"
+                aria-expanded="false" data-admin-profile-menu-button>•••</button>
+
+            <div class="admin-profile-menu" hidden data-admin-profile-menu-panel>
+                <a href="{{ url_for('profil.profil_view') }}">
+                    <i class="fa-regular fa-user"></i> Mon profil
+                </a>
+                <a href="{{ url_for('profil.edit_profil') }}">
+                    <i class="fa-regular fa-pen-to-square"></i> Modifier mon profil
+                </a>
+                <a href="{{ url_for('admin.transfer_admin') }}" class="admin-profile-menu__transfer">
+                    <i class="fa-solid fa-shield-halved"></i> Changer d'administrateur
+                </a>
+                <a href="{{ url_for('setting.setting_list_view') }}">
+                    <i class="fa-solid fa-lock"></i> Sécurité du compte
+                </a>
+                <form class="logout-form" method="POST" action="{{ url_for('auth.logout_view') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="admin-profile-menu__logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Déconnexion</button>
+                </form>
+            </div>
+        </div>
+
+
+        <div class="admin-avatar admin-avatar--top"></div>
+
+    </div>
+
+</header>

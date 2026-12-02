@@ -1,0 +1,920 @@
+
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+/* =========================================
+   SETTINGS PAGE
+========================================= */
+
+.settings-page {
+    @include m.container;
+
+    margin: auto;
+    padding: 60px 50px;
+
+    /* =====================================
+       HEADER
+    ===================================== */
+
+    .page-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 42px;
+
+        .eyebrow {
+            color: v.$color-gold;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        h1 {
+            margin-top: 10px;
+            font-size: clamp(34px, 5vw, 48px);
+            letter-spacing: -1.5px;
+        }
+
+        p {
+            margin-top: 9px;
+            color: v.$color-muted;
+            font-size: 20px;
+        }
+
+        .save-top {
+            flex-shrink: 0;
+            padding: 11px 18px;
+            border: 1px solid v.$color-gold-border;
+            border-radius: 6px;
+            background: transparent;
+            color: v.$color-gold-light;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
+
+            &:hover {
+                background: v.$color-gold;
+                border-color: v.$color-gold;
+                color: #080808;
+            }
+        }
+    }
+
+    /* =====================================
+       MAIN LAYOUT
+    ===================================== */
+
+    .settings-layout {
+        display: grid;
+        grid-template-columns: 285px minmax(0, 1fr);
+        gap: 25px;
+        align-items: start;
+    }
+
+    /* =====================================
+       SIDEBAR
+    ===================================== */
+
+    .settings-sidebar {
+        position: sticky;
+        top: 130px;
+        padding: 8px;
+        background: v.$color-border;
+        border: 1px solid v.$color-border;
+        border-radius: 10px;
+    }
+
+    .settings-link {
+        width: 100%;
+        min-height: 62px;
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr) 15px;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 9px;
+        border: none;
+        border-radius: 7px;
+        background: transparent;
+        color: v.$color-border;
+        text-align: left;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.2s;
+
+        &:hover {
+            background: #151515;
+        }
+
+        &.active {
+            background: rgba(200, 155, 76, 0.09);
+            color: v.$color-gold-light;
+
+            .setting-icon {
+                background: rgba(200, 155, 76, 0.12);
+                color: v.$color-gold;
+            }
+        }
+
+        > span:nth-child(2) {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        strong {
+            color: v.$color-white;
+            font-size: 18px;
+        }
+
+        small {
+            color: v.$color-muted;
+            font-size: 12px;
+        }
+
+        b {
+            color: #4d4943;
+            font-size: 17px;
+        }
+
+        &.danger-link {
+            color: rgba(232, 65, 65, 0.8);
+
+            &:hover {
+                background: rgba(232, 65, 65, 0.05);
+            }
+        }
+    }
+
+    .setting-icon {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 7px;
+        background: #171717;
+        color: v.$color-muted;
+        font-size: 20px;
+    }
+
+    .sidebar-separator {
+        height: 1px;
+        margin: 8px 5px;
+        background: v.$color-border;
+    }
+
+    /* =====================================
+       SETTINGS CONTENT
+    ===================================== */
+
+    .settings-content {
+        min-width: 0;
+    }
+
+    .settings-section {
+        display: none;
+        animation: sectionIn 0.3s ease;
+
+        &.active {
+            display: block;
+        }
+    }
+
+    @keyframes sectionIn {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* =====================================
+       SECTION TITLE
+    ===================================== */
+
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 20px;
+
+        .section-number {
+            color: v.$color-gold;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-size: 30px;
+            letter-spacing: -0.5px;
+        }
+
+        p {
+            margin-top: 4px;
+            color: v.$color-muted;
+            font-size: 15px;
+        }
+    }
+
+    /* =====================================
+       SETTINGS CARDS
+    ===================================== */
+
+    .settings-card {
+        padding: 22px;
+        margin-bottom: 14px;
+        background: v.$color-border;
+        border: 1px solid v.$color-border;
+        border-radius: 9px;
+    }
+
+    .card-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 20px;
+
+        h3 {
+            font-size: 30px;
+        }
+
+        p {
+            margin-top: 5px;
+            color: v.$color-muted;
+            font-size: 15px;
+        }
+
+        > span {
+            color: v.$color-muted;
+            font-size: 18px;
+        }
+    }
+
+    /* =====================================
+       PERSONAL INFORMATION FORM
+    ===================================== */
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        margin-bottom: 15px;
+
+        label {
+            color: #aaa59d;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            height: 42px;
+            padding: 0 12px;
+            border: 1px solid v.$color-border;
+            border-radius: 6px;
+            outline: none;
+            background: #0b0b0b;
+            color: v.$color-white;
+            font-size: 15px;
+            transition: 0.2s;
+
+            &:focus {
+                border-color: v.$color-gold;
+            }
+        }
+    }
+
+    /* =====================================
+       ACCOUNT INFORMATION
+    ===================================== */
+
+    .info-row {
+        min-height: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 12px 0;
+        border-top: 1px solid v.$color-border;
+
+        > div {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        strong {
+            font-size: 15px;
+            color: v.$color-white;
+        }
+
+        span {
+            color: v.$color-muted;
+            font-size: 15px;
+        }
+
+        .status-badge {
+            flex-shrink: 0;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: rgba(69, 201, 107, 0.08);
+            border: 1px solid rgba(69, 201, 107, 0.2);
+            color: v.$color-online;
+        }
+
+        .small-action {
+            flex-shrink: 0;
+            padding: 7px 11px;
+            border: 1px solid v.$color-border;
+            border-radius: 5px;
+            background: transparent;
+            color: v.$color-gold-light;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+
+            &:hover {
+                border-color: v.$color-gold;
+            }
+        }
+    }
+
+    /* =====================================
+       BOTTOM SAVE
+    ===================================== */
+
+    .bottom-save {
+        min-height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding-top: 20px;
+        margin-top: 10px;
+        border-top: 1px solid v.$color-border;
+
+        span {
+            color: v.$color-muted;
+            font-size: 15px;
+        }
+
+        .gold-button {
+            padding: 10px 16px;
+            border: 1px solid v.$color-gold-light;
+            border-radius: 6px;
+            background: v.$color-gold;
+            color: #080808;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
+
+            &:hover {
+                transform: translateY(-1px);
+            }
+        }
+    }
+
+
+
+    .delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 22px;
+
+    background: rgba(220, 53, 69, 0.10);
+    border: 1px solid rgba(220, 53, 69, 0.45);
+    border-radius: 8px;
+
+    color: #ef626d;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    i {
+        font-size: 15px;
+    }
+
+    &:hover {
+        background: #dc3545;
+        border-color: #dc3545;
+        color: #fff;
+
+        transform: translateY(-2px);
+
+        box-shadow: 0 5px 18px rgba(220, 53, 69, 0.25);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    &:focus-visible {
+        outline: 2px solid #ef626d;
+        outline-offset: 3px;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+}
+
+    
+    /* =========================================
+       RESPONSIVE — TABLETTE ET PETITS ÉCRANS
+    ========================================= */
+
+    @media (max-width: 1200px) {
+
+        padding: 45px 30px;
+
+        .settings-layout {
+            grid-template-columns: 240px minmax(0, 1fr);
+            gap: 20px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+
+            p {
+                font-size: 17px;
+            }
+        }
+
+        .settings-link {
+            grid-template-columns: 35px minmax(0, 1fr) 12px;
+            gap: 7px;
+            padding: 8px 6px;
+
+            strong {
+                font-size: 15px;
+            }
+
+            small {
+                font-size: 11px;
+            }
+        }
+
+        .setting-icon {
+            width: 35px;
+            height: 35px;
+            font-size: 17px;
+        }
+
+        .card-heading {
+            h3 {
+                font-size: 24px;
+            }
+
+            > span {
+                font-size: 15px;
+            }
+        }
+    }
+
+
+    /* =========================================
+       TABLETTE — 900px
+    ========================================= */
+
+    @media (max-width: 900px) {
+
+        padding: 35px 20px;
+
+        .settings-layout {
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .settings-sidebar {
+            position: static;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .settings-link {
+            min-width: 0;
+            min-height: 60px;
+            grid-template-columns: 35px minmax(0, 1fr) 12px;
+
+            strong {
+                font-size: 14px;
+            }
+
+            small {
+                font-size: 11px;
+            }
+        }
+
+        .sidebar-separator {
+            display: none;
+        }
+
+        .settings-link.danger-link {
+            min-width: 0;
+        }
+
+        .settings-content {
+            width: 100%;
+        }
+
+        .section-title {
+            h2 {
+                font-size: 26px;
+            }
+        }
+
+        .settings-card {
+            padding: 20px;
+        }
+
+        .bottom-save {
+            align-items: flex-start;
+
+            span {
+                flex: 1 1 100%;
+            }
+        }
+    }
+
+
+    /* =========================================
+       TÉLÉPHONE — 650px
+    ========================================= */
+
+    @media (max-width: 650px) {
+
+        padding: 28px 15px;
+
+        .page-header {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 25px;
+
+            .eyebrow {
+                font-size: 13px;
+                letter-spacing: 2px;
+            }
+
+            h1 {
+                font-size: 34px;
+                letter-spacing: -1px;
+            }
+
+            p {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+            .save-top {
+                width: 100%;
+                padding: 12px;
+                font-size: 15px;
+            }
+        }
+
+        .settings-sidebar {
+            grid-template-columns: 1fr;
+            padding: 6px;
+            gap: 5px;
+        }
+
+        .settings-link {
+            min-height: 58px;
+            grid-template-columns: 38px minmax(0, 1fr) 15px;
+            padding: 8px;
+
+            strong {
+                font-size: 14px;
+            }
+
+            small {
+                font-size: 11px;
+            }
+        }
+
+        .setting-icon {
+            width: 36px;
+            height: 36px;
+            font-size: 16px;
+        }
+
+        .section-title {
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 16px;
+
+            .section-number {
+                padding-top: 5px;
+                font-size: 13px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+
+            p {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+        }
+
+        .settings-card {
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .card-heading {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+
+            h3 {
+                font-size: 20px;
+            }
+
+            p {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+
+            > span {
+                font-size: 13px;
+            }
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .form-group {
+            margin-bottom: 13px;
+
+            label {
+                font-size: 13px;
+            }
+
+            input {
+                height: 43px;
+                font-size: 14px;
+            }
+        }
+
+        .info-row {
+            gap: 10px;
+            padding: 13px 0;
+
+            strong,
+            span {
+                font-size: 13px;
+            }
+
+            .status-badge {
+                padding: 4px 8px;
+                font-size: 12px;
+            }
+
+            .small-action {
+                padding: 6px 9px;
+                font-size: 13px;
+            }
+        }
+
+        .bottom-save {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 15px;
+            padding-top: 18px;
+
+            span {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+
+            .gold-button {
+                width: 100%;
+                padding: 12px 10px;
+                font-size: 14px;
+            }
+        }
+    }
+
+
+    /* =========================================
+       PETIT TÉLÉPHONE — 400px
+    ========================================= */
+
+    @media (max-width: 400px) {
+
+        padding: 24px 10px;
+
+        .page-header {
+            h1 {
+                font-size: 29px;
+            }
+
+            p {
+                font-size: 13px;
+            }
+        }
+
+        .settings-sidebar {
+            padding: 5px;
+        }
+
+        .settings-link {
+            grid-template-columns: 32px minmax(0, 1fr) 12px;
+            gap: 7px;
+            padding: 7px 5px;
+
+            strong {
+                font-size: 13px;
+            }
+
+            small {
+                font-size: 10px;
+            }
+        }
+
+        .setting-icon {
+            width: 31px;
+            height: 31px;
+            font-size: 14px;
+        }
+
+        .section-title {
+            h2 {
+                font-size: 21px;
+            }
+
+            p {
+                font-size: 12px;
+            }
+        }
+
+        .settings-card {
+            padding: 12px;
+        }
+
+        .card-heading {
+            h3 {
+                font-size: 18px;
+            }
+        }
+
+        .form-group {
+            input {
+                padding: 0 9px;
+                font-size: 13px;
+            }
+        }
+
+        .info-row {
+            flex-wrap: wrap;
+
+            > div {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+
+            strong,
+            span {
+                font-size: 12px;
+            }
+        }
+
+        .bottom-save {
+            .gold-button {
+                font-size: 12px;
+            }
+        }
+    }
+
+
+    /* =========================================
+       ÉCRAN MINIMUM — 320px
+    ========================================= */
+
+    @media (max-width: 340px) {
+
+        padding: 20px 8px;
+
+        .page-header {
+            h1 {
+                font-size: 26px;
+            }
+
+            .eyebrow {
+                font-size: 11px;
+                letter-spacing: 1.5px;
+            }
+
+            .save-top {
+                font-size: 13px;
+            }
+        }
+
+        .settings-link {
+            grid-template-columns: 29px minmax(0, 1fr) 10px;
+            gap: 5px;
+            padding: 7px 4px;
+
+            strong {
+                font-size: 12px;
+            }
+
+            small {
+                font-size: 9px;
+                overflow-wrap: anywhere;
+            }
+        }
+
+        .setting-icon {
+            width: 28px;
+            height: 28px;
+            font-size: 13px;
+        }
+
+        .settings-card {
+            padding: 10px;
+        }
+
+        .section-title {
+            gap: 7px;
+
+            h2 {
+                font-size: 19px;
+            }
+
+            p {
+                font-size: 11px;
+            }
+        }
+
+        .card-heading {
+            h3 {
+                font-size: 16px;
+            }
+
+            p {
+                font-size: 12px;
+            }
+        }
+
+        .form-group {
+            label {
+                font-size: 12px;
+            }
+
+            input {
+                height: 40px;
+                font-size: 12px;
+            }
+        }
+
+        .info-row {
+            .small-action {
+                font-size: 11px;
+            }
+        }
+
+        .bottom-save {
+            .gold-button {
+                padding: 11px 7px;
+                font-size: 11px;
+            }
+        }
+    }
+
+
+}
+

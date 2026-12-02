@@ -1,0 +1,112 @@
+{% extends "layouts/base_admin.html" %}
+
+{% macro avatar(user) -%}
+    {% if user.profile and user.profile.avatar and user.profile.avatar != 'default.png' %}
+        <img src="{{ url_for('static', filename='uploads/' ~ user.profile.avatar) }}" alt="">
+    {% else %}
+        <span>{{ (user.profile.name if user.profile and user.profile.name else user.email)[:2]|upper }}</span>
+    {% endif %}
+{%- endmacro %}
+
+{% macro display_name(user) -%}
+    {{ user.profile.name if user.profile and user.profile.name else user.email.split('@')[0] }}
+{%- endmacro %}
+
+{% block title %}Transférer l'administration | InkSocial{% endblock %}
+
+{% block content %}
+<main class="admin-main">
+    <div class="admin-content admin-transfer-page">
+        <a class="admin-transfer-back" href="{{ url_for('admin.admin_view') }}">
+            <i class="fa-solid fa-arrow-left"></i> Retour au dashboard
+        </a>
+
+        {% if selected_user %}
+            <section class="admin-transfer-card admin-transfer-card--confirm">
+                <div class="admin-transfer-heading">
+                    <span class="admin-transfer-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                    <div>
+                        <p class="admin-eyebrow">CONFIRMATION REQUISE</p>
+                        <h1>Transférer les droits administrateur</h1>
+                        <p>Après confirmation, vous perdrez immédiatement tous vos droits d'administration.</p>
+                    </div>
+                </div>
+
+                <div class="admin-transfer-people">
+                    <article class="admin-transfer-person">
+                        <span>Administrateur actuel</span>
+                        <div class="admin-transfer-person__identity">
+                            <div class="admin-transfer-person__avatar">{{ avatar(current_admin) }}</div>
+                            <div><strong>{{ display_name(current_admin) }}</strong><small>{{ current_admin.email }}</small></div>
+                        </div>
+                    </article>
+                    <i class="fa-solid fa-arrow-right-long admin-transfer-arrow" aria-hidden="true"></i>
+                    <article class="admin-transfer-person admin-transfer-person--target">
+                        <span>Futur administrateur</span>
+                        <div class="admin-transfer-person__identity">
+                            <div class="admin-transfer-person__avatar">{{ avatar(selected_user) }}</div>
+                            <div><strong>{{ display_name(selected_user) }}</strong><small>{{ selected_user.email }}</small></div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="admin-transfer-warning">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <p>Cette action est définitive. Vous serez déconnecté et <strong>{{ display_name(selected_user) }}</strong> deviendra l'unique administrateur.</p>
+                </div>
+
+                <form method="POST" class="admin-transfer-confirm-form">
+                    <input type="hidden" name="csrf_token" value="{{ admin_transfer_csrf }}">
+                    <input type="hidden" name="target_user_id" value="{{ selected_user.id }}">
+                    <label for="transfer-password">Votre mot de passe actuel</label>
+                    <input id="transfer-password" name="password" type="password" autocomplete="current-password" required>
+                    <div class="admin-transfer-actions">
+                        <a href="{{ url_for('admin.transfer_admin') }}" class="admin-transfer-cancel">Annuler</a>
+                        <button type="submit" class="admin-transfer-submit">
+                            Confirmer le transfert <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+            </section>
+        {% else %}
+            <section class="admin-transfer-card">
+                <div class="admin-transfer-heading">
+                    <span class="admin-transfer-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                    <div>
+                        <p class="admin-eyebrow">ADMINISTRATION</p>
+                        <h1>Transférer les droits administrateur</h1>
+                        <p>Sélectionnez le membre qui deviendra l'unique administrateur de InkSocial.</p>
+                    </div>
+                </div>
+
+                <div class="admin-transfer-warning">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <p>Après validation par votre mot de passe, votre compte redeviendra un compte utilisateur normal.</p>
+                </div>
+
+                <form method="GET" class="admin-transfer-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" name="q" value="{{ search_query }}" placeholder="Rechercher par nom, pseudo ou email">
+                    <button type="submit">Rechercher</button>
+                </form>
+
+                <div class="admin-transfer-list" aria-label="Utilisateurs disponibles">
+                    {% for user in candidates %}
+                    <article class="admin-transfer-user">
+                        <div class="admin-transfer-user__avatar">{{ avatar(user) }}</div>
+                        <div class="admin-transfer-user__info">
+                            <strong>{{ display_name(user) }}</strong>
+                            <span>@{{ user.profile.pseudo if user.profile and user.profile.pseudo else 'utilisateur' }}</span>
+                            <small>{{ user.email }}</small>
+                        </div>
+                        <a href="{{ url_for('admin.transfer_admin', target=user.id) }}" class="admin-transfer-select">Sélectionner</a>
+                    </article>
+                    {% else %}
+                    <p class="admin-transfer-empty">Aucun utilisateur disponible.</p>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}

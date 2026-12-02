@@ -1,0 +1,552 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+
+
+    <main>
+
+        <section class="services-hero">
+
+            <div class="hero-glow hero-glow-left"></div>
+            <div class="hero-glow hero-glow-right"></div>
+
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <span class="section-label">
+                        <i class="fa-solid fa-briefcase"></i>
+                        NOS SERVICES
+                    </span>
+
+                    <h1>
+                        Tout l'univers du
+                        <span>tatouage</span>
+                        au même endroit.
+                    </h1>
+
+                    <p>
+                        InkSocial. réunit les outils essentiels pour
+                        découvrir des tatoueurs, partager des créations,
+                        échanger avec la communauté et développer son
+                        univers artistique.
+                    </p>
+
+
+                    <div class="hero-buttons">
+
+                        <a href="{{ lien_tatoueurs }}" class="button button-primary">
+                            Découvrir les tatoueurs
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <a href="{{ lien_rejoindre }}" class="button button-outline">
+                            {% if utilisateur %}Accéder à la communauté{% else %}Créer un compte{% endif %}
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-panel">
+
+                    <div class="hero-panel-top">
+
+                        <span>
+                            InkSocial.
+                        </span>
+
+                        <span class="status">
+                            <i class="fa-solid fa-circle"></i>
+                            {% if artiste and artiste.en_ligne %}En ligne{% elif artiste %}Vérifié{% else %}InkSocial{% endif %}
+                        </span>
+
+                    </div>
+
+
+                    <div class="hero-profile">
+
+                        <div class="profile-avatar">
+
+                            <img
+                                src="{{ url_for('static', filename=artiste.photo_avatar if artiste else 'images/5.jfif') }}"
+                                alt="{{ artiste.name if artiste else 'Tatoueur' }}"
+                            >
+
+                            {% if artiste and artiste.en_ligne %}
+                                <span></span>
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="user">
+
+                            <strong>
+                                {{ artiste.name if artiste else 'InkSocial' }}
+                            </strong>
+
+                            <small>
+                                {{ artiste.specialites or artiste.profession if artiste else 'Communauté tatouage' }}
+                            </small>
+
+                        </div>
+
+
+                        <a class="mes" href="{{ lien_message_artiste }}" aria-label="Envoyer un message">
+                            <i class="fa-solid fa-message"></i>
+                        </a>
+
+                    </div>
+
+
+                    <a class="hero-work" href="{{ lien_profil_artiste }}">
+
+                        <img
+                            src="{{ url_for('static', filename=publication.photo if publication else 'images/7.jfif') }}"
+                            alt="Création de tatouage"
+                        >
+
+                        <div class="work-overlay">
+
+                            <span>
+                                <i class="fa-solid fa-heart"></i>
+                                {{ publication.nombre_likes if publication else 0 }}
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-comment"></i>
+                                {{ publication.nombre_commentaires if publication else 0 }}
+                            </span>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="services-section section">
+
+            <div class="container">
+
+                <div class="section-heading centered">
+
+                    <span class="section-label">
+                        CE QUE NOUS PROPOSONS
+                    </span>
+
+                    <h2>
+                        Des services pensés pour
+                        <span>votre passion.</span>
+                    </h2>
+
+                    <p>
+                        Que vous soyez tatoueur ou passionné,
+                        InkSocial. vous offre un espace pour
+                        découvrir, partager et échanger.
+                    </p>
+
+                </div>
+
+
+                <div class="services-grid">
+
+
+                    <article class="service-card ">
+
+                        <div class="service-number">
+                            01
+                        </div>
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+
+                        <h3>
+                            Trouver un tatoueur
+                        </h3>
+
+                        <p>
+                            Recherchez facilement un tatoueur selon
+                            son style, sa localisation ou ses
+                            spécialités.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Recherche par style
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Recherche par localisation
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Profils vérifiés
+                            </li>
+
+                        </ul>
+
+                        <a href="{{ lien_tatoueurs }}">
+                            Trouver un tatoueur
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </article>
+
+
+
+                    <article class="service-card">
+
+                        <div class="service-number">
+                            03
+                        </div>
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+
+                        <h3>
+                            Messagerie
+                        </h3>
+
+                        <p>
+                            Échangez directement avec les tatoueurs
+                            et les membres de la communauté.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Discussions privées
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Messages en temps réel
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Statut en ligne
+                            </li>
+
+                        </ul>
+
+                        <a href="{{ lien_messages }}">
+                            Ouvrir la messagerie
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </article>
+
+
+                    <!-- SERVICE 04 -->
+
+                    <article class="service-card">
+
+                        <div class="service-number">
+                            04
+                        </div>
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <h3>
+                            Communauté
+                        </h3>
+
+                        <p>
+                            Rejoignez une communauté qui partage
+                            la même passion pour le tatouage.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Publications
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Commentaires
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Relations
+                            </li>
+
+                        </ul>
+
+                        <a href="{{ lien_rejoindre }}">
+                            Rejoindre la communauté
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </article>
+
+
+                    <!-- SERVICE 05 -->
+
+                    <article class="service-card">
+
+                        <div class="service-number">
+                            05
+                        </div>
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+
+                        <h3>
+                            Favoris
+                        </h3>
+
+                        <p>
+                            Sauvegardez les artistes et les créations
+                            qui vous inspirent dans votre compte.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Artistes favoris
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Créations sauvegardées
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Accès rapide
+                            </li>
+
+                        </ul>
+
+                        <a href="{{ lien_favoris }}">
+                            Voir mes favoris
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-number">
+                            06
+                        </div>
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+
+                        <h3>
+                            Notifications
+                        </h3>
+
+                        <p>
+                            Restez informé des interactions et
+                            des nouvelles activités dans notre inksocial.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Likes
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Commentaires
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Demandes d'amitié
+                            </li>
+
+                        </ul>
+
+                        <a href="{{ lien_notifications }}">
+                            Voir les notifications
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-number">
+                            07
+                        </div>
+
+                        <div class="service-icon">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+
+                        <h3>
+                            Rendez-vous
+                        </h3>
+
+                        <p>
+                            Facilitez vos échanges avec les artistes
+                            avant une future séance.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Demandes
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Discussions
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Organisation
+                            </li>
+
+                        </ul>
+
+                        <a href="{{ lien_messages }}">
+                            Découvrir
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="steps-section section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        SIMPLE ET RAPIDE
+                    </span>
+
+                    <h2>
+                        Commencez en
+                        <span>3 étapes.</span>
+                    </h2>
+
+                </div>
+
+
+                <div class="steps">
+
+                    <a class="step" href="{{ lien_compte }}">
+
+                        <span class="step-number">
+                            01
+                        </span>
+
+                        <div class="step-icon">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+
+                        <h3>
+                            Créez votre compte
+                        </h3>
+
+                        <p>
+                            {% if utilisateur %}Personnalisez votre profil.{% else %}Inscrivez-vous gratuitement et personnalisez votre profil.{% endif %}
+                        </p>
+
+                    </a>
+
+
+                    <div class="step-line"></div>
+
+
+                    <a class="step" href="{{ lien_tatoueurs }}">
+
+                        <span class="step-number">
+                            02
+                        </span>
+
+                        <div class="step-icon">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+
+                        <h3>
+                            Explorez
+                        </h3>
+
+                        <p>
+                            Découvrez les tatoueurs, créations
+                            et différentes communautés.
+                        </p>
+
+                    </a>
+
+
+                    <div class="step-line"></div>
+
+
+                    <a class="step" href="{{ lien_messages }}">
+
+                        <span class="step-number">
+                            03
+                        </span>
+
+                        <div class="step-icon">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+
+                        <h3>
+                            Connectez-vous
+                        </h3>
+
+                        <p>
+                            Suivez, échangez et partagez votre
+                            passion avec les autres membres.
+                        </p>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+{% endblock content %}

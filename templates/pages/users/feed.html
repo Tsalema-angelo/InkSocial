@@ -1,0 +1,552 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Fil d'actualité | InkSocial{% endblock %}
+
+{% block content %}
+
+{% macro display_name(user) -%}
+    {{ user.profile.pseudo if user.profile and user.profile.pseudo else user.email }}
+{%- endmacro %}
+
+{% macro avatar_url(user) -%}
+    {{ url_for('static', filename='uploads/' ~ user.profile.avatar) if user.profile and user.profile.avatar and user.profile.avatar != 'default.png' else url_for('static', filename='images/default.png') }}
+{%- endmacro %}
+
+{% macro comment_item(comment, post, replies=[]) -%}
+    <article class="comment" id="comment-item-{{ comment.id }}">
+        <a class="comment-avatar presence-avatar" href="{{ url_for('profil.profil_public', user_id=comment.user.id) }}">
+            <img src="{{ avatar_url(comment.user) }}" alt="Photo de profil de {{ display_name(comment.user) }}">
+            <span class="presence-indicator{% if comment.user.is_online %} is-online{% endif %}"
+                data-presence-user-id="{{ comment.user.id }}"
+                {% if not comment.user.is_online %}hidden{% endif %}
+                aria-label="En ligne"></span>
+        </a>
+        <div class="comment-body">
+            {% if edit_comment_id == comment.id %}
+                <form class="edit-comment-form" action="{{ url_for('feed.update_comment', comment_id=comment.id) }}" method="POST">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="filter" value="{{ feed_filter }}">
+                    <label for="edit-comment-{{ comment.id }}">Modifier le commentaire</label>
+                    <textarea id="edit-comment-{{ comment.id }}" name="contenu" maxlength="2000" required>{{ comment.contenu }}</textarea>
+                    <div>
+                        <button type="submit">Enregistrer</button>
+                        <a href="{{ url_for('feed.feed_view', filter=feed_filter) }}">Annuler</a>
+                    </div>
+                </form>
+            {% else %}
+                <div class="comment-bubble">
+                    <a class="comment-author" href="{{ url_for('profil.profil_public', user_id=comment.user.id) }}">
+                        {{ display_name(comment.user) }}
+                    </a>
+                    <p>{{ comment.contenu }}</p>
+                </div>
+            {% endif %}
+
+            <div class="comment-tools">
+                {% if comment.date_creation %}
+                    <time datetime="{{ comment.date_locale.isoformat() }}">{{ comment.date_locale.strftime('%d/%m/%Y à %H:%M') }}</time>
+                {% endif %}
+                <button type="button" class="comment-tool" data-reply-button
+                        data-post-id="{{ post.id }}" data-comment-id="{{ comment.id }}"
+                        data-comment-author="{{ display_name(comment.user) }}">
+                    Répondre
+                </button>
+                <form action="{{ url_for('feed.toggle_comment_like', comment_id=comment.id) }}" method="POST">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="filter" value="{{ feed_filter }}">
+                    <button type="submit" class="comment-tool comment-love {% if comment.id in liked_comment_ids %}active{% endif %}"
+                            aria-label="J'adore ce commentaire">
+                        <i class="{% if comment.id in liked_comment_ids %}fa-solid{% else %}fa-regular{% endif %} fa-heart"></i>
+                        J'adore{% if comment_likes.get(comment.id, 0) %} ({{ comment_likes.get(comment.id, 0) }}){% endif %}
+                    </button>
+                </form>
+                {% if comment.user_id == current_user.id %}
+                    <details class="comment-menu">
+                        <summary aria-label="Options du commentaire"><i class="fa-solid fa-ellipsis"></i></summary>
+                        <div class="comment-menu-panel">
+                            <a href="{{ url_for('feed.feed_view', edit_comment=comment.id, filter=feed_filter) }}">
+                                <i class="fa-regular fa-pen-to-square"></i> Modifier
+                            </a>
+                            <form action="{{ url_for('feed.delete_comment', comment_id=comment.id) }}" method="POST">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <input type="hidden" name="filter" value="{{ feed_filter }}">
+                                <button type="submit" class="delete-comment">
+                                    <i class="fa-regular fa-trash-can"></i> Supprimer
+                                </button>
+                            </form>
+                        </div>
+                    </details>
+                {% endif %}
+            </div>
+
+            {% if replies %}
+                <div class="comment-replies" aria-label="Réponses au commentaire">
+                    {% for reply in replies %}
+                        {{ comment_item(reply, post) }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </article>
+{%- endmacro %}
+
+<div class="page-layout feed-page"
+     data-mention-url="{{ url_for('feed.mention_suggestions') }}">
+
+    <aside class="left-sidebar">
+        <div class="quote-card">
+            <div class="quote-overlay">
+                <img
+                    
+                    src="{{ url_for('static', filename='images/communaute-inksocial.png') }}"
+                    alt="Communauté InkSocial"
+                >
+            </div>
+            <div class="quote-content">
+                <div class="quote-line"></div>
+                <p>L’art du tatouage<br>rassemble les gens.</p>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div>
+                <a href="{{ url_for('main.cgu_view') }}">Conditions</a>
+                <span><i class="fa-solid fa-circle"></i></span>
+                <a href="{{ url_for('main.confidentialite_view') }}">Confidentialité</a>
+            </div>
+            <p><i class="fa-regular fa-copyright"></i> 2026 InkSocial</p>
+        </div>
+    </aside>
+
+    <main class="main feed-main">
+
+        <section class="page-heading">
+            <div>
+                <small>INKSOCIAL</small>
+                <h1>Fil d'actualité</h1>
+                <p>Découvrez, partagez et restez connecté avec la communauté.</p>
+            </div>
+
+            <form method="GET" action="{{ url_for('feed.feed_view') }}">
+                <label for="feed-filter" hidden>Filtrer les publications</label>
+                <select id="feed-filter" name="filter" class="feed-filter"
+                        onchange="this.form.submit()">
+                    <option value="all" {% if feed_filter == 'all' %}selected{% endif %}>Pour vous</option>
+                    <option value="saved" {% if feed_filter == 'saved' %}selected{% endif %}>Enregistrées</option>
+                </select>
+            </form>
+        </section>
+
+        <!-- CREATION DE PUBLICATION -->
+        {% if can_publish_post %}
+        <section class="create-post">
+            <form id="create-post-form" action="{{ url_for('feed.create_post') }}"
+                  method="POST" enctype="multipart/form-data">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="create-top">
+                    <a class="create-avatar presence-avatar" href="{{ url_for('profil.profil_view') }}">
+                        <img src="{{ avatar_url(current_user) }}" alt="Mon profil">
+                        <span class="presence-indicator{% if current_user.is_online %} is-online{% endif %}"
+                            data-presence-user-id="{{ current_user.id }}"
+                            {% if not current_user.is_online %}hidden{% endif %}
+                            aria-label="En ligne"></span>
+                    </a>
+
+                    <label class="create-input-wrap" for="new-post-content">
+                        <span>Partager une création avec la communauté...</span>
+                        <textarea
+                            id="new-post-content"
+                            name="contenu"
+                            class="create-input"
+                            placeholder="À quoi pensez-vous ?"
+                            rows="2"
+                            maxlength="5000"
+                        ></textarea>
+                        
+                    </label>
+                </div>
+
+                <div class="selected-photo" id="selected-photo" hidden>
+                    <img id="selected-photo-preview" alt="Aperçu de la photo à publier">
+                    <div>
+                        <strong id="selected-photo-name"></strong>
+                        <span>La photo sera publiée avec votre texte.</span>
+                    </div>
+                    <button type="button" id="remove-selected-photo" aria-label="Retirer la photo">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="create-bottom">
+                    <label class="create-action create-photo-action">
+                        <i class="fa-regular fa-image"></i>
+                        <span>Photo</span>
+                        <input id="new-post-image" type="file" name="image"
+                               accept="image/png,image/jpeg,image/webp" hidden>
+                    </label>
+
+                    <label class="create-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <input type="text" name="localisation"
+                               placeholder="Ajouter un lieu (facultatif)"
+                               maxlength="150">
+                    </label>
+
+                    <button type="submit" name="type" value="creation" class="publish-button">
+                        Publier <i class="fa-solid fa-arrow-up"></i>
+                    </button>
+                </div>
+            </form>
+        </section>
+        {% endif %}
+
+        <!-- FIL DES PUBLICATIONS -->
+        <div class="main-content">
+            {% if publications %}
+                {% for publication in publications %}
+                    {% set post = publication.post %}
+                    {% set post_author = post.user %}
+
+                    <article class="post-card" id="publication-{{ post.id }}">
+
+                        <header class="post-header">
+                            <div class="post-user">
+                                <a class="post-avatar presence-avatar"
+                                   href="{{ url_for('profil.profil_public', user_id=post_author.id) }}">
+                                    <img src="{{ avatar_url(post_author) }}"
+                                         alt="Photo de profil de {{ display_name(post_author) }}">
+                                    <span class="presence-indicator{% if post_author.is_online %} is-online{% endif %}"
+                                        data-presence-user-id="{{ post_author.id }}"
+                                        {% if not post_author.is_online %}hidden{% endif %}
+                                        aria-label="En ligne"></span>
+                                </a>
+
+                                <div class="post-user-info">
+                                    <div class="name-line">
+                                        <a href="{{ url_for('profil.profil_public', user_id=post_author.id) }}">
+                                            {{ display_name(post_author) }}
+                                        </a>
+                                    </div>
+                                    <div class="post-meta">
+                                        {% if post.date_creation %}
+                                            <time datetime="{{ post.date_locale.isoformat() }}">{{ post.date_locale.strftime('%d/%m/%Y à %H:%M') }}</time>
+                                        {% endif %}
+                                        <span aria-hidden="true">·</span>
+                                        <i class="fa-solid fa-earth-africa" aria-label="Public"></i>
+                                        {% if post.localisation %}
+                                            <span>{{ post.localisation }}</span>
+                                        {% else %}
+                                            <span>Public</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            {% if post.user_id == current_user.id %}
+                                <details class="post-menu">
+                                    <summary aria-label="Options de publication">
+                                        <i class="fa-solid fa-ellipsis"></i>
+                                    </summary>
+                                    <div class="post-menu-panel">
+                                        <a href="{{ url_for('feed.feed_view', edit_post=post.id, filter=feed_filter) }}">
+                                            <i class="fa-regular fa-pen-to-square"></i> Modifier
+                                        </a>
+                                        <form action="{{ url_for('feed.delete_post', post_id=post.id) }}"
+                                              method="POST">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                            <input type="hidden" name="filter" value="{{ feed_filter }}">
+                                            <button type="submit">
+                                                <i class="fa-regular fa-trash-can"></i> Supprimer
+                                            </button>
+                                        </form>
+                                    </div>
+                                </details>
+                            {% else %}
+                                <form method="POST" class="post-report-form" action="{{ url_for('signal.creer_signalement', type_contenu='publication', contenu_id=post.id) }}" onsubmit="return confirm('Signaler cette publication à l’administration ?');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" title="Signaler cette publication" aria-label="Signaler cette publication">
+                                        <i class="fa-regular fa-flag" aria-hidden="true"></i> Signaler
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </header>
+
+                        {% if post.contenu %}
+                            <div class="post-text">
+                                <p>{{ post.contenu }}</p>
+                            </div>
+                        {% endif %}
+
+                        {% if post.image %}
+                            <div class="post-image">
+                                <a href="{{ url_for('static', filename='uploads/' ~ post.image) }}"
+                                   target="_blank" rel="noopener"
+                                   aria-label="Ouvrir l'image de la publication">
+                                    <img src="{{ url_for('static', filename='uploads/' ~ post.image) }}"
+                                         alt="Publication de {{ display_name(post_author) }}"
+                                         loading="lazy">
+                                </a>
+                                <a class="fullscreen"
+                                   href="{{ url_for('static', filename='uploads/' ~ post.image) }}"
+                                   target="_blank" rel="noopener"
+                                   aria-label="Agrandir l'image">
+                                    <i class="fa-solid fa-expand"></i>
+                                </a>
+                            </div>
+                        {% endif %}
+
+                        {% if edit_post_id == post.id %}
+                            <form class="edit-post-form"
+                                  action="{{ url_for('feed.update_post', post_id=post.id) }}"
+                                  method="POST" enctype="multipart/form-data">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <input type="hidden" name="filter" value="{{ feed_filter }}">
+                                <label for="edit-content-{{ post.id }}">Modifier le texte</label>
+                                <textarea id="edit-content-{{ post.id }}" name="contenu"
+                                          rows="3" maxlength="5000">{{ post.contenu or '' }}</textarea>
+
+                                <label for="edit-location-{{ post.id }}">Localisation</label>
+                                <input id="edit-location-{{ post.id }}" type="text"
+                                       name="localisation" value="{{ post.localisation or '' }}"
+                                       placeholder="Localisation (facultatif)" maxlength="150">
+
+                                <label class="edit-file">
+                                    <i class="fa-regular fa-image"></i> Remplacer l'image
+                                    <input type="file" name="image"
+                                           accept="image/png,image/jpeg,image/webp">
+                                </label>
+                                <div class="edit-actions">
+                                    <button type="submit">Enregistrer</button>
+                                    <a href="{{ url_for('feed.feed_view', filter=feed_filter) }}">Annuler</a>
+                                </div>
+                            </form>
+                        {% endif %}
+
+                        <div class="post-stats">
+                            <span class="likes-summary">
+                                <i class="fa-solid fa-heart"></i>
+                                {{ publication.nombre_likes }} J'aime
+                            </span>
+                            <a href="#comments-{{ post.id }}">
+                                {{ publication.nombre_commentaires }} commentaire{% if publication.nombre_commentaires != 1 %}s{% endif %}
+                            </a>
+                        </div>
+
+                        <div class="post-actions">
+                            <form action="{{ url_for('feed.toggle_like', post_id=post.id) }}"
+                                  method="POST">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <input type="hidden" name="filter" value="{{ feed_filter }}">
+                                <button type="submit"
+                                        class="post-action-button like-button {% if publication.est_aime %}active{% endif %}">
+                                    {% if publication.est_aime %}
+                                        <i class="fa-solid fa-heart"></i>
+                                    {% else %}
+                                        <i class="fa-regular fa-heart"></i>
+                                    {% endif %}
+                                    <span>J'aime</span>
+                                </button>
+                            </form>
+
+                            <button type="button" class="post-action-button"
+                                    data-comment-focus="{{ post.id }}">
+                                <i class="fa-regular fa-comment"></i>
+                                <span>Commenter</span>
+                            </button>
+
+                            <form action="{{ url_for('feed.toggle_saved_post', post_id=post.id) }}"
+                                  method="POST">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <input type="hidden" name="filter" value="{{ feed_filter }}">
+                                <button type="submit"
+                                        class="post-action-button {% if publication.est_enregistre %}saved{% endif %}">
+                                    {% if publication.est_enregistre %}
+                                        <i class="fa-solid fa-bookmark"></i>
+                                        <span>Enregistré</span>
+                                    {% else %}
+                                        <i class="fa-regular fa-bookmark"></i>
+                                        <span>Enregistrer</span>
+                                    {% endif %}
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- COMMENTAIRES : APERÇU COMPACT -->
+                        <section class="post-comments" id="comments-{{ post.id }}"
+                                 aria-label="Commentaires de la publication">
+                            {% set root_comments = publication.root_comments %}
+                            {% if root_comments %}
+                                {% for comment in root_comments[:2] %}
+                                    {{ comment_item(comment, post, publication.comment_replies.get(comment.id, [])) }}
+                                {% endfor %}
+
+                                {% if root_comments|length > 2 %}
+                                    <details class="more-comments">
+                                        <summary>Voir les {{ root_comments|length - 2 }} autres commentaires</summary>
+                                        <div class="more-comments-list">
+                                            {% for comment in root_comments[2:] %}
+                                                {{ comment_item(comment, post, publication.comment_replies.get(comment.id, [])) }}
+                                            {% endfor %}
+                                        </div>
+                                    </details>
+                                {% endif %}
+                            {% else %}
+                                <p class="no-comments">Aucun commentaire pour le moment. Lancez la conversation.</p>
+                            {% endif %}
+                        </section>
+
+                        <!-- AJOUTER UN COMMENTAIRE -->
+                        <div class="reply-context" id="reply-context-{{ post.id }}" hidden>
+                            <span id="reply-message-{{ post.id }}"></span>
+                            <button type="button" data-cancel-reply="{{ post.id }}">Annuler</button>
+                        </div>
+                        <form class="comment-input" id="comment-form-{{ post.id }}"
+                              action="{{ url_for('feed.create_comment', post_id=post.id) }}"
+                              method="POST">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+
+                            <input type="hidden" name="filter" value="{{ feed_filter }}">
+                            <input type="hidden" name="parent_comment_id" id="parent-comment-{{ post.id }}">
+
+                            <a class="comment-input-avatar presence-avatar" href="{{ url_for('profil.profil_view') }}">
+                                <img src="{{ avatar_url(current_user) }}" alt="Mon profil">
+                                <span class="presence-indicator{% if current_user.is_online %} is-online{% endif %}"
+                                    data-presence-user-id="{{ current_user.id }}"
+                                    {% if not current_user.is_online %}hidden{% endif %}
+                                    aria-label="En ligne"></span>
+                            </a>
+
+                            <div class="comment-composer">
+                                <input type="text" name="contenu"
+                                       id="comment-{{ post.id }}"
+                                       placeholder="Écrire un commentaire..."
+                                       maxlength="2000" required>
+                                <button type="submit" aria-label="Envoyer le commentaire">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </article>
+                {% endfor %}
+            {% else %}
+                <section class="empty-feed">
+                    <div class="empty-feed-icon"><i class="fa-regular fa-images"></i></div>
+                    <h2>Aucune publication pour le moment</h2>
+                    <p>La communauté InkSocial attend vos créations. Partagez votre premier tatouage !</p>
+                </section>
+            {% endif %}
+        </div>
+    </main>
+
+    <aside class="right-sidebar">
+        <div class="profile-card">
+            <div class="profile-cover">
+                {% if current_user.profile and current_user.profile.couverture %}
+                    <img src="{{ url_for('static', filename='uploads/' ~ current_user.profile.couverture) }}"
+                         alt="Couverture de {{ display_name(current_user) }}">
+                {% endif %}
+                <div class="cover-overlay"></div>
+            </div>
+            <div class="profile-content">
+                <div class="avatar-wrapper presence-avatar">
+                    <a href="{{ url_for('profil.profil_view') }}">
+                        <img src="{{ avatar_url(current_user) }}" alt="Mon profil">
+                    </a>
+                    <span class="presence-indicator{% if current_user.is_online %} is-online{% endif %}"
+                        data-presence-user-id="{{ current_user.id }}"
+                        {% if not current_user.is_online %}hidden{% endif %}
+                        aria-label="En ligne"></span>
+                </div>
+                <h3>{{ display_name(current_user) }}</h3>
+                <p class="username">@{{ display_name(current_user) }}</p>
+                <a href="{{ url_for('profil.profil_view') }}" class="profile-button">Voir mon profil</a>
+            </div>
+        </div>
+
+        <section class="right-quote">
+            <div></div>
+            <p>Plus qu'un tatouage,<br>une histoire.</p>
+        </section>
+    </aside>
+</div>
+
+<script>
+    (() => {
+        document.querySelectorAll('[data-reply-button]').forEach((button) => {
+            button.addEventListener('click', () => {
+                const postId = button.dataset.postId;
+                const commentId = button.dataset.commentId;
+                const author = button.dataset.commentAuthor.trim();
+                const parentInput = document.getElementById(`parent-comment-${postId}`);
+                const context = document.getElementById(`reply-context-${postId}`);
+                const message = document.getElementById(`reply-message-${postId}`);
+                const input = document.getElementById(`comment-${postId}`);
+
+                if (!parentInput || !context || !message || !input) return;
+
+                parentInput.value = commentId;
+                message.textContent = `Réponse à ${author}`;
+                context.hidden = false;
+                input.placeholder = `Répondre à ${author}...`;
+                input.focus();
+            });
+        });
+
+        document.querySelectorAll('[data-cancel-reply]').forEach((button) => {
+            button.addEventListener('click', () => {
+                const postId = button.dataset.cancelReply;
+                const parentInput = document.getElementById(`parent-comment-${postId}`);
+                const context = document.getElementById(`reply-context-${postId}`);
+                const input = document.getElementById(`comment-${postId}`);
+
+                if (parentInput) parentInput.value = '';
+                if (context) context.hidden = true;
+                if (input) input.placeholder = 'Écrire un commentaire...';
+            });
+        });
+    })();
+
+    (() => {
+        const input = document.getElementById('new-post-image');
+        const preview = document.getElementById('selected-photo');
+        const image = document.getElementById('selected-photo-preview');
+        const name = document.getElementById('selected-photo-name');
+        const remove = document.getElementById('remove-selected-photo');
+
+        if (!input || !preview || !image || !name || !remove) return;
+
+        let previewUrl = null;
+
+        const clearPreview = () => {
+            if (previewUrl) URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+            image.removeAttribute('src');
+            name.textContent = '';
+            preview.hidden = true;
+        };
+
+        input.addEventListener('change', () => {
+            clearPreview();
+            const [file] = input.files;
+            if (!file) return;
+
+            previewUrl = URL.createObjectURL(file);
+            image.src = previewUrl;
+            name.textContent = file.name;
+            preview.hidden = false;
+        });
+
+        remove.addEventListener('click', () => {
+            input.value = '';
+            clearPreview();
+        });
+    })();
+</script>
+
+<script src="{{ url_for('static', filename='js/mentions.js') }}"></script>
+
+{% endblock content %}

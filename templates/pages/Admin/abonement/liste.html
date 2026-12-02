@@ -1,0 +1,240 @@
+{% extends "layouts/base_admin.html" %}
+{% from "components/pagination.html" import render_pagination %}
+
+{% block content %}
+<main class="admin-main">
+    <header class="admin-topbar">
+        <div class="admin-breadcrumb">
+            <span>Administration</span><b>/</b><strong>Abonnements</strong>
+        </div>
+        <div class="admin-topbar__actions">
+
+            <div class="admin-profile" data-admin-profile-menu>
+                
+                <div class="admin-avatar admin-avatar--top presence-avatar">
+                    {{ utilisateur.profile.name[0]|upper if utilisateur.profile and utilisateur.profile.name else "A" }}
+                    <span class="presence-indicator{% if utilisateur.is_online %} is-online{% endif %}"
+                        data-presence-user-id="{{ utilisateur.id }}" {% if not utilisateur.is_online %}hidden{% endif %}
+                        aria-label="En ligne"></span>
+                </div>
+
+                <div class="admin-profile__info">
+                    <strong>Administrateur</strong>
+                    <span>Super Admin</span>
+                </div>
+
+                <button type="button" class="admin-profile__more" aria-label="Ouvrir les options administrateur"
+                    aria-expanded="false" data-admin-profile-menu-button>•••</button>
+
+                <div class="admin-profile-menu" hidden data-admin-profile-menu-panel>
+                    <a href="{{ url_for('profil.profil_view') }}">
+                        <i class="fa-regular fa-user"></i> Mon profil
+                    </a>
+                    <a href="{{ url_for('profil.edit_profil') }}">
+                        <i class="fa-regular fa-pen-to-square"></i> Modifier mon profil
+                    </a>
+                    <a href="{{ url_for('admin.transfer_admin') }}" class="admin-profile-menu__transfer">
+                        <i class="fa-solid fa-shield-halved"></i> Changer d'administrateur
+                    </a>
+                    <a href="{{ url_for('setting.setting_list_view') }}">
+                        <i class="fa-solid fa-lock"></i> Sécurité du compte
+                    </a>
+                    <form class="logout-form" method="POST" action="{{ url_for('auth.logout_view') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="admin-profile-menu__logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Déconnexion</button></form>
+                </div>
+            </div>
+
+
+        </div>
+
+    </header>
+
+    <div class="admin-content subscription-page">
+        <div class="admin-page-header">
+            <div>
+                <p class="admin-eyebrow">GESTION COMMERCIALE</p>
+                <h1>Abonnements</h1>
+                <p class="admin-page-header__description">Gérez les offres proposées aux tatoueurs et suivez leur disponibilité.</p>
+            </div>
+            <a href="{{ url_for('abonement.creer_abonement') }}" class="admin-primary-button" data-open-subscription-form>
+                <i class="fa-solid fa-plus"></i> Nouvel abonnement
+            </a>
+        </div>
+
+        <section class="admin-stats subscription-stats">
+            <article class="admin-stat-card">
+                <div class="admin-stat-card__top"><div class="admin-stat-icon admin-stat-icon--users"><i class="fa-solid fa-layer-group"></i></div></div>
+                <p>Total des offres</p><h2>{{ total_abonnements|default(0) }}</h2>
+                <small>Offres enregistrées</small>
+            </article>
+            <article class="admin-stat-card">
+                <div class="admin-stat-card__top"><div class="admin-stat-icon admin-stat-icon--clients"><i class="fa-solid fa-circle-check"></i></div></div>
+                <p>Offres actives</p><h2>{{ abonnements_actifs|default(0) }}</h2>
+                <small>Disponibles aux utilisateurs</small>
+            </article>
+            <article class="admin-stat-card">
+                <div class="admin-stat-card__top"><div class="admin-stat-icon admin-stat-icon--tattooers"><i class="fa-solid fa-users"></i></div></div>
+                <p>Abonnés</p><h2>{{ total_abonnes|default(0) }}</h2>
+                <small>Utilisateurs abonnés</small>
+            </article>
+            <article class="admin-stat-card">
+                <div class="admin-stat-card__top"><div class="admin-stat-icon admin-stat-icon--posts"><i class="fa-solid fa-coins"></i></div></div>
+                <p>Revenu mensuel</p><h2>{{ revenu_mensuel|default(0) }} Ar</h2>
+                <small>Selon les paiements confirmés</small>
+            </article>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="subscription-flashes">
+                    {% for category, message in messages %}
+                        <p class="subscription-flash subscription-flash--{{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <section class="admin-panel subscription-panel">
+            <div class="admin-panel__header subscription-panel__header">
+                <div><h2>Liste des offres</h2><p>Consultez et gérez les formules d'abonnement.</p></div>
+                <form class="subscription-filters" method="GET" action="{{ url_for('abonement.list_abonement_view') }}">
+                    <label class="subscription-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" name="q" value="{{ request.args.get('q', '') }}" placeholder="Rechercher une offre">
+                    </label>
+                    <select name="statut" aria-label="Filtrer par statut">
+                        <option value="">Tous les statuts</option>
+                        <option value="actif" {% if request.args.get('statut') == 'actif' %}selected{% endif %}>Actif</option>
+                        <option value="inactif" {% if request.args.get('statut') == 'inactif' %}selected{% endif %}>Inactif</option>
+                    </select>
+                    <button class="subscription-filter-button" type="submit">Filtrer</button>
+                </form>
+            </div>
+
+            <div class="admin-table-wrapper">
+                <table class="admin-table subscription-table">
+                    <thead><tr>
+                        <th>OFFRE</th><th>PRIX</th><th>DURÉE</th><th>PUBLICATIONS</th><th>ABONNÉS</th><th>STATUT</th><th>CRÉATION</th><th>ACTIONS</th>
+                    </tr></thead>
+                    <tbody>
+                    {% for abonnement in abonnements %}
+                        <tr>
+                            <td>
+                                <div class="subscription-offer">
+                                    <span class="subscription-offer__icon"><i class="fa-solid fa-crown"></i></span>
+                                    <div><strong>{{ abonnement.nom }}</strong><small>{{ abonnement.description or 'Aucune description' }}</small></div>
+                                </div>
+                            </td>
+                            <td class="subscription-price">{{ "{:,.0f}".format(abonnement.prix).replace(",", " ") }} Ar</td>
+                            <td>{{ abonnement.duree }} jour(s)</td>
+                            <td>{{ abonnement.limite_publications if abonnement.limite_publications else 'Illimité' }}</td>
+                            <td>{{ abonnes_par_offre.get(abonnement.id, 0) }}</td>
+                            <td>
+                                {% if abonnement.actif %}
+                                    <span class="subscription-status subscription-status--active"><i></i> Actif</span>
+                                {% else %}
+                                    <span class="subscription-status subscription-status--inactive"><i></i> Inactif</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ abonnement.date_creation.strftime('%d/%m/%Y') if abonnement.date_creation else '—' }}</td>
+                            <td>
+                                <div class="subscription-actions">
+                                    <a href="{{ url_for('abonement.modifier_abonement', offre_id=abonnement.id) }}" class="subscription-action subscription-action--edit" title="Modifier" aria-label="Modifier {{ abonnement.nom }}"><i class="fa-solid fa-pen"></i></a>
+                                    <a href="{{ url_for('paiement.paiement_view', offre=abonnement.id) }}" class="subscription-action" title="Voir les paiements" aria-label="Voir les paiements de {{ abonnement.nom }}"><i class="fa-solid fa-receipt"></i></a>
+                                    <form method="POST" action="{{ url_for('abonement.supprimer_abonement', offre_id=abonnement.id) }}" onsubmit="return confirm('Supprimer cette offre ?');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button class="subscription-action subscription-action--delete" type="submit" title="Supprimer" aria-label="Supprimer"><i class="fa-solid fa-trash"></i></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="8">
+                            <div class="subscription-empty"><i class="fa-solid fa-box-open"></i><strong>Aucun abonnement trouvé</strong><span>Ajoutez une offre ou modifiez vos filtres.</span></div>
+                        </td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="subscription-panel__footer"><span>{{ abonnements|length }} offre(s) affichée(s)</span></div>
+            {{ render_pagination(pagination, 'abonement.list_abonement_view', pagination_args) }}
+        </section>
+    </div>
+</main>
+
+<dialog class="subscription-modal" id="subscription-form-modal" aria-labelledby="subscription-form-title">
+    <div class="subscription-modal__header">
+        <div>
+            <p class="admin-eyebrow">GESTION COMMERCIALE</p>
+            <h2 id="subscription-form-title">Nouvel abonnement</h2>
+            <p>Créez une offre disponible pour les tatoueurs.</p>
+        </div>
+        <button type="button" class="subscription-modal__close" data-close-subscription-form aria-label="Fermer le formulaire">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <form method="POST" action="{{ url_for('abonement.creer_abonement') }}" class="subscription-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>
+            <span>Nom de l'offre</span>
+            <input name="nom" maxlength="100" required placeholder="Ex. Formule Pro">
+        </label>
+        <label>
+            <span>Prix (Ar)</span>
+            <input name="prix" type="number" min="0" step="0.01" required placeholder="0">
+        </label>
+        <label>
+            <span>Durée (jours)</span>
+            <input name="duree" type="number" min="1" max="3650" required placeholder="30">
+        </label>
+        <label>
+            <span>Limite de publications</span>
+            <input name="limite_publications" type="number" min="0" max="100000" required value="0" placeholder="0">
+            <small>Indiquez 0 pour un nombre illimité.</small>
+        </label>
+        <label>
+            <span>Numéro MVola</span>
+            <input name="numero_mvola" type="tel" inputmode="tel" maxlength="30" required placeholder="Ex. 034 00 000 00">
+        </label>
+        <label>
+            <span>Numéro Orange Money</span>
+            <input name="numero_orange_money" type="tel" inputmode="tel" maxlength="30" required placeholder="Ex. 032 00 000 00">
+        </label>
+        <label>
+            <span>Numéro Airtel Money</span>
+            <input name="numero_airtel_money" type="tel" inputmode="tel" maxlength="30" required placeholder="Ex. 033 00 000 00">
+        </label>
+        <label class="subscription-form__description">
+            <span>Description</span>
+            <textarea name="description" maxlength="500" rows="5" placeholder="Décrivez les avantages de l'offre."></textarea>
+        </label>
+        <label class="subscription-form__toggle">
+            <input type="checkbox" name="actif" checked>
+            <span>Offre active et disponible à la souscription</span>
+        </label>
+        <div class="subscription-form__actions">
+            <button type="button" class="subscription-secondary-button" data-close-subscription-form>Annuler</button>
+            <button type="submit" class="admin-primary-button">Créer l'offre</button>
+        </div>
+    </form>
+</dialog>
+
+<script>
+    (() => {
+        const dialog = document.querySelector('#subscription-form-modal');
+        const opener = document.querySelector('[data-open-subscription-form]');
+        if (!dialog || !opener) return;
+
+        opener.addEventListener('click', (event) => {
+            event.preventDefault();
+            dialog.showModal();
+        });
+        dialog.querySelectorAll('[data-close-subscription-form]').forEach((button) => {
+            button.addEventListener('click', () => dialog.close());
+        });
+        dialog.addEventListener('click', (event) => {
+            if (event.target === dialog) dialog.close();
+        });
+    })();
+</script>
+{% endblock content %}

@@ -1,0 +1,374 @@
+
+{% extends "layouts/base_admin.html" %}
+
+{% block title %}Paramètres | InkSocial{% endblock %}
+
+{% block content %}
+
+<main class="admin-main">
+
+    <!-- BARRE SUPÉRIEURE -->
+    <header class="admin-topbar">
+
+        <div class="admin-breadcrumb">
+            <span>Administration</span>
+            <b>/</b>
+            <strong>Paramètres</strong>
+        </div>
+
+        <div class="admin-topbar__actions">
+
+            <div class="admin-profile" data-admin-profile-menu>
+                
+                <div class="admin-avatar admin-avatar--top presence-avatar">
+                    {{ utilisateur.profile.name[0]|upper if utilisateur.profile and utilisateur.profile.name else "A" }}
+                    <span class="presence-indicator{% if utilisateur.is_online %} is-online{% endif %}"
+                        data-presence-user-id="{{ utilisateur.id }}" {% if not utilisateur.is_online %}hidden{% endif %}
+                        aria-label="En ligne"></span>
+                </div>
+
+                <div class="admin-profile__info">
+                    <strong>Administrateur</strong>
+                    <span>Super Admin</span>
+                </div>
+
+                <button type="button" class="admin-profile__more" aria-label="Ouvrir les options administrateur"
+                    aria-expanded="false" data-admin-profile-menu-button>•••</button>
+
+                <div class="admin-profile-menu" hidden data-admin-profile-menu-panel>
+                    <a href="{{ url_for('profil.profil_view') }}">
+                        <i class="fa-regular fa-user"></i> Mon profil
+                    </a>
+                    <a href="{{ url_for('profil.edit_profil') }}">
+                        <i class="fa-regular fa-pen-to-square"></i> Modifier mon profil
+                    </a>
+                    <a href="{{ url_for('admin.transfer_admin') }}" class="admin-profile-menu__transfer">
+                        <i class="fa-solid fa-shield-halved"></i> Changer d'administrateur
+                    </a>
+                    <a href="{{ url_for('setting.setting_list_view') }}">
+                        <i class="fa-solid fa-lock"></i> Sécurité du compte
+                    </a>
+                    <form class="logout-form" method="POST" action="{{ url_for('auth.logout_view') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="admin-profile-menu__logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Déconnexion</button></form>
+                </div>
+            </div>
+
+
+        </div>
+
+
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <div class="admin-content settings-page">
+
+        <!-- EN-TÊTE -->
+        <section class="settings-header">
+
+            <div>
+                <p class="admin-eyebrow">
+                    CONFIGURATION DE LA PLATEFORME
+                </p>
+
+                <h1>Paramètres <span>généraux</span></h1>
+
+                <p class="settings-header__description">
+                    Gérez les informations et les préférences de votre
+                    plateforme InkSocial depuis un seul espace.
+                </p>
+            </div>
+
+            <div class="settings-header__icon">
+                <i class="fa-solid fa-gear"></i>
+            </div>
+
+        </section>
+
+        <!-- MESSAGES D'ERREUR -->
+        {% if errors %}
+            <div class="settings-alert settings-alert--error" role="alert">
+
+                <i class="fa-solid fa-circle-exclamation"></i>
+
+                <div>
+                    {% for error in errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+            </div>
+        {% endif %}
+
+        <!-- MESSAGE DE SUCCÈS -->
+        {% if success %}
+            <div class="settings-alert settings-alert--success" role="status">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <p>{{ success }}</p>
+
+            </div>
+        {% endif %}
+
+        <!-- FORMULAIRE -->
+        <form
+            method="POST"
+            action="{{ url_for('settings_admin.list_settings_admin_view') }}"
+            class="settings-form"
+        >
+
+            <!-- CSRF -->
+            {% if csrf_token is defined %}
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+            {% endif %}
+
+            <!-- INFORMATIONS DU SITE -->
+            <section class="admin-panel settings-panel">
+
+                <div class="settings-panel__header">
+
+                    <div class="settings-panel__icon">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+
+                    <div>
+                        <h2>Informations du site</h2>
+
+                        <p>
+                            Configurez le nom et les coordonnées
+                            de votre plateforme.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="settings-fields">
+
+                    <div class="settings-field">
+
+                        <label for="site_name">
+                            Nom de la plateforme
+                        </label>
+
+                        <input
+                            type="text"
+                            id="site_name"
+                            name="site_name"
+                            value="{{ settings.site_name }}"
+                            placeholder="InkSocial"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="settings-field">
+
+                        <label for="site_email">
+                            E-mail de contact
+                        </label>
+
+                        <input
+                            type="email"
+                            id="site_email"
+                            name="site_email"
+                            value="{{ settings.site_email or '' }}"
+                            placeholder="contact@inksocial.com"
+                            maxlength="150"
+                        >
+
+                    </div>
+
+                    <div class="settings-field settings-field--full">
+
+                        <label for="site_description">
+                            Description de la plateforme
+                        </label>
+
+                        <textarea
+                            id="site_description"
+                            name="site_description"
+                            rows="4"
+                            placeholder="Présentez la communauté InkSocial..."
+                        >{{ settings.site_description or '' }}</textarea>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- GESTION DES COMPTES -->
+            <section class="admin-panel settings-panel">
+
+                <div class="settings-panel__header">
+
+                    <div class="settings-panel__icon">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+
+                    <div>
+                        <h2>Comptes et inscriptions</h2>
+
+                        <p>
+                            Gérez les inscriptions et la validation
+                            des profils tatoueurs.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="settings-options">
+
+                    <!-- INSCRIPTIONS -->
+                    <label
+                        class="settings-option"
+                        for="allow_registration"
+                    >
+
+                        <span class="settings-option__text">
+
+                            <strong>
+                                Autoriser les inscriptions
+                            </strong>
+
+                            <small>
+                                Permettre aux nouveaux utilisateurs
+                                de créer un compte.
+                            </small>
+
+                        </span>
+
+                        <input
+                            type="checkbox"
+                            id="allow_registration"
+                            name="allow_registration"
+                            value="1"
+                            {% if settings.allow_registration %}checked{% endif %}
+                        >
+
+                        <span class="settings-switch"></span>
+
+                    </label>
+
+                    <!-- VALIDATION TATOUEURS -->
+                    <label
+                        class="settings-option"
+                        for="require_approval"
+                    >
+
+                        <span class="settings-option__text">
+
+                            <strong>
+                                Validation des tatoueurs
+                            </strong>
+
+                            <small>
+                                Activer la validation des profils tatoueurs
+                                avant leur approbation.
+                            </small>
+
+                        </span>
+
+                        <input
+                            type="checkbox"
+                            id="require_approval"
+                            name="require_approval"
+                            value="1"
+                            {% if settings.require_approval %}checked{% endif %}
+                        >
+
+                        <span class="settings-switch"></span>
+
+                    </label>
+
+                </div>
+
+            </section>
+
+            <!-- NOTIFICATIONS -->
+            <section class="admin-panel settings-panel">
+
+                <div class="settings-panel__header">
+
+                    <div class="settings-panel__icon">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+
+                    <div>
+                        <h2>Notifications</h2>
+
+                        <p>
+                            Configurez les notifications de la plateforme.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="settings-options">
+
+                    <label
+                        class="settings-option"
+                        for="email_notifications"
+                    >
+
+                        <span class="settings-option__text">
+
+                            <strong>
+                                Notifications par e-mail
+                            </strong>
+
+                            <small>
+                                Autoriser l'envoi de notifications
+                                par e-mail.
+                            </small>
+
+                        </span>
+
+                        <input
+                            type="checkbox"
+                            id="email_notifications"
+                            name="email_notifications"
+                            value="1"
+                            {% if settings.email_notifications %}checked{% endif %}
+                        >
+
+                        <span class="settings-switch"></span>
+
+                    </label>
+
+                </div>
+
+            </section>
+
+            <!-- ACTIONS -->
+            <div class="settings-actions">
+
+                <button
+                    type="reset"
+                    class="settings-button settings-button--secondary"
+                >
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Réinitialiser
+                </button>
+
+                <button
+                    type="submit"
+                    class="settings-button settings-button--primary"
+                >
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Enregistrer les paramètres
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+{% endblock content %}

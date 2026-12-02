@@ -1,0 +1,1038 @@
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+
+.community {
+    background: rgba(87, 87, 87, 0.192);
+    padding: 100px 0px;
+
+    .community-grid {
+
+        display: grid;
+        
+        grid-template-columns: repeat(3, 1fr);
+        
+        gap: 25px;              
+        
+    }
+
+    .container{
+        @include m.container;
+
+        .community-card,
+        .how-card{
+            height: 550px;
+            margin-top: 6rem;
+        }
+
+        .community-card,
+        .message-demo,
+        .how-card{
+
+            padding: 30px;
+            
+            border: 1px solid rgba(255, 255, 255, .1);
+            
+            border-radius: 13px;
+            
+            background:
+            linear-gradient(
+                145deg,
+                rgba(25, 25, 25, .9),
+                rgba(12, 12, 12, .9)
+            );
+
+            .section-label{
+
+                display: block;
+                color: v.$color-gold;
+                letter-spacing: 2px;
+                font-size: 15px;
+                font-weight: bold;
+                margin-bottom: 10px;
+
+            }
+
+            h2 {
+            
+                margin-bottom: 30px;
+                font-size: 30px;
+                
+            }
+
+            .community-list {
+
+                i{
+                    color: v.$color-gold;
+                }
+
+                display: grid;
+                
+                grid-template-columns: repeat(2, 1fr);
+                
+                gap: 16px;
+                
+                margin-bottom: 30px;
+                
+                
+                a,
+                span {
+                    
+                    color: v.$color-muted;
+                    
+                    font-size: v.$font-size-2xl;
+
+                    text-decoration: none;
+                    
+                }
+               
+            }
+            
+            .community-users {
+
+                display: flex;
+                
+                align-items: center;
+                
+                gap: 12px;
+                
+                margin-bottom: 25px;
+                
+                
+                strong {
+                    
+                    color: v.$color-gold-light;
+                    
+                    font-size: v.$font-size-3xl;
+
+                    display: flex;
+                    gap: 10px;
+
+                    i{
+                        margin-top: 5px;
+                    }
+                    
+                }
+                
+            }
+
+            .chat-window {
+
+                background: #090909;
+                
+                border: 1px solid rgba(255, 255, 255, .08);
+                
+                border-radius: 12px;
+                
+                overflow: hidden;
+
+                .chat-header {
+
+                    display: flex;
+                    
+                    align-items: center;
+                    
+                    gap: 10px;
+                    
+                    padding: 12px;
+                    
+                    border-bottom: 1px solid rgba(255, 255, 255, .08);
+                    .avatar{
+                        position: relative;
+
+                        img{
+                            width: 50px;
+                            height: 50px;
+                            border-radius: 50%;
+                        }
+
+                        .online-dot{
+                            position: absolute;
+                            width: 12px;
+                            height: 12px;
+                            bottom: 3px;
+                            left: 35px;
+                                                        
+                            border-radius: 50%;
+                            
+                            background: #25d366;
+                            
+                            border: 2px solid #191919;
+                            
+                            box-shadow: 0 0 0 0 rgba(37,211,102,.6);
+                            
+                            animation: onlinePulse 2s infinite;
+                        }
+                    }
+                    
+                    strong {
+                        
+                        display: block;
+                        
+                        color: v.$color-white;
+                        
+                        font-size: v.$font-size-xl;
+                        
+                    }
+
+                    span {
+                    
+                        color: #36bd6b;
+                    
+                        font-size: v.$font-size-lg;
+                    
+                    }
+
+                }
+
+                .messages {
+
+                    display: flex;
+                    
+                    flex-direction: column;
+                    
+                    gap: 10px;
+                    
+                    padding: 18px;
+                    
+                    min-height: 280px;
+
+                    .time-received{
+                        color: v.$color-muted;
+                        font-size: 15px;
+
+                    }
+
+                    .time-send{
+                        color: v.$color-muted;
+                        font-size: 15px;
+                        text-align: end;
+
+                    }
+
+                    .message-date{
+
+                        color: v.$color-muted;
+                        text-align: center;
+                        padding-bottom: 15px;
+                        border-bottom: 1.5px solid rgba(255, 255, 255, .08);
+                    }
+
+                    .message {
+
+                        max-width: 80%;
+                        
+                        padding: 10px 12px;
+                        
+                        border-radius: 12px;
+                        
+                        font-size: v.$font-size-md;
+                        
+                        
+                        &.received {
+                            
+                            align-self: flex-start;
+                            
+                            background: #202020;
+                            
+                            color: #d9d7d2;
+                            
+                        }
+
+
+                        &.sent {
+
+                            align-self: flex-end;
+                            background: v.$color-gold-dark;
+                            color: v.$color-white;
+
+                        }
+                        
+                    }
+                    
+                }
+
+                .message-input {
+
+                    display: flex;
+                    
+                    align-items: center;
+                    
+                    justify-content: space-between;
+                    
+                    margin: 10px;
+                    
+                    padding: 8px 8px 8px 13px;
+                    
+                    border-radius: 20px;
+                    
+                    background: #191919;
+                    
+                    color: #666;
+                    
+                    font-size: v.$font-size-xl;
+                        
+                        
+                    button {
+                            
+                        width: 28px;
+                            
+                        height: 28px;
+                            
+                        border: none;
+                            
+                        border-radius: 50%;
+                        
+                        background: v.$color-gold;
+                        
+                        cursor: pointer;
+                            
+                    }
+                }
+                
+            }
+            .steps{                
+                margin-bottom: 25px;
+                position: relative;
+                
+                &::before {
+                    content: "";
+                    position: absolute;
+                    top: 15px;
+                    bottom: 15px;
+                    left: 19px;
+                    width: 1px;
+                    background: v.$color-gold-dark;
+                }
+                
+                .step{
+                    position: relative;
+                    
+                    display: flex;
+                    
+                    gap: 15px;
+                    
+                    margin-bottom: 23px;
+                    
+                    
+                    > span {
+                        position: relative;
+                        z-index: 2;
+                        width: 40px;
+                        height: 40px;
+                        flex-shrink: 0;
+                        display: grid;
+                        place-items: center;
+                        border: 1px solid v.$color-gold;
+                        border-radius: 50%;
+                        background: #121212;
+                        color: v.$color-gold-light;
+                        font-size: v.$font-size-3xl;
+                        
+                    }
+                    
+                    
+                    strong {
+                        
+                        display: block;
+                        color: v.$color-white;
+                        font-size: v.$font-size-xl;
+                        
+                    }
+                    
+                    
+                    p {
+                        
+                        color: v.$color-muted;
+                        font-size: v.$font-size-xl;
+                        
+                    }
+                }
+                
+            }
+            
+            
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                min-height: 42px;
+                border-radius: 10px;
+                border: 1px solid v.$color-white;
+                font-size: v.$font-size-2xl;
+                font-weight: bold;
+                transition: .3s ease;
+                cursor: pointer;
+                padding: 10px 32px;
+                
+            }
+
+            .btn-outline{
+                background: rgba(255, 255, 255, 0);
+                &:hover{
+                    background: rgba(200, 155, 76, 0.11);
+                    color: v.$color-gold-light;
+                    border-color: v.$color-gold;
+                    transform: translateY(-3px);
+                }
+            }
+            
+            .btn-gold {
+                
+                color: #18130b;
+                border-color: v.$color-gold;
+                background:
+                linear-gradient(135deg,v.$color-gold-light,v.$color-gold);
+                box-shadow:0 8px 25px rgba(199,154,74,.15);
+                
+            }
+        
+            .btn-gold:hover {
+                transform: translateY(-3px);
+                box-shadow:
+                0 14px 35px rgba(199,154,74,.3);
+                
+            }
+
+        }
+        
+    }
+
+}
+
+
+
+
+
+
+//  Écrans larges : jusqu'à 1620px 
+
+
+@media (max-width: 1620px) {
+
+    .community {
+        padding: 80px 0;
+
+        .container.community-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .community-card,
+        .message-demo,
+        .how-card {
+            min-width: 0;
+            padding: 24px;
+
+            h2 {
+                font-size: clamp(23px, 2vw, 32px);
+                line-height: 1.35;
+                overflow-wrap: anywhere;
+            }
+
+            .community-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+
+                span {
+                    font-size: 15px;
+                    line-height: 1.5;
+                    overflow-wrap: anywhere;
+                }
+            }
+
+            .community-users {
+                flex-wrap: wrap;
+
+                strong {
+                    font-size: 20px;
+                    flex-wrap: wrap;
+                    overflow-wrap: anywhere;
+                }
+            }
+
+            .chat-window {
+                min-width: 0;
+
+                .messages {
+                    padding: 12px;
+                    min-height: 0;
+
+                    .message {
+                        max-width: 90%;
+                        overflow-wrap: anywhere;
+                    }
+                }
+            }
+
+            .steps {
+
+                .step {
+                    gap: 12px;
+
+                    strong {
+                        font-size: 16px;
+                        line-height: 1.5;
+                    }
+
+                    p {
+                        font-size: 14px;
+                        line-height: 1.6;
+                    }
+                }
+            }
+
+            .btn {
+                max-width: 100%;
+                padding: 10px 16px;
+                font-size: 15px;
+                text-align: center;
+                
+            }
+
+        }
+
+        .community-card,
+        .how-card {
+            height: auto;
+            min-height: 0;
+            margin-top: 2rem;
+
+        }
+    }
+}
+
+
+
+//  Petits laptops et tablettes paysage 
+
+
+@media (max-width: 1200px) {
+
+    .community {
+        padding: 65px 0;
+
+        .container.community-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .community-card,
+        .message-demo,
+        .how-card {
+            padding: 22px;
+
+            h2 {
+                font-size: 27px;
+                margin-bottom: 22px;
+            }
+        }
+
+        .community-card,
+        .how-card {
+            margin-top: 0;
+        }
+
+        .message-demo {
+            grid-column: 1 / -1;
+
+            .chat-window {
+                max-width: 600px;
+                margin-inline: auto;
+            }
+        }
+    }
+}
+
+
+
+//  Tablettes portrait
+
+
+
+@media (max-width: 900px) {
+
+    .community {
+        padding: 55px 0;
+
+        .container.community-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 22px;
+        }
+
+        .community-card,
+        .message-demo,
+        .how-card {
+            width: 100%;
+            min-width: 0;
+            height: auto;
+            margin-top: 0;
+            padding: 26px;
+        }
+
+        .community-card,
+        .how-card {
+            min-height: 0;
+        }
+
+        .message-demo {
+            grid-column: auto;
+
+            .chat-window {
+                max-width: none;
+            }
+        }
+
+        .community-card,
+        .message-demo,
+        .how-card {
+
+            h2 {
+                font-size: 29px;
+            }
+
+            .community-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 15px;
+            }
+
+            .community-users {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .btn {
+                min-height: 44px;
+            }
+        }
+    }
+}
+
+
+
+//  Mobiles : 601px maximum
+
+
+@media (max-width: 600px) {
+
+    .community {
+        padding: 40px 0;
+
+        .container.community-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
+            width: 100%;
+            min-width: 0;
+            padding-right: 12px;
+            padding-left: 12px;
+        }
+
+        .container {
+            .community-card,
+            .message-demo,
+            .how-card {
+                height: auto;
+                min-height: 0;
+                margin-top: 0;
+                padding: 18px;
+                border-radius: 12px;
+
+                .section-label {
+                    font-size: 12px;
+                    letter-spacing: 1.5px;
+                    line-height: 1.6;
+                }
+
+                h2 {
+                    font-size: clamp(21px, 5vw, 25px);
+                    line-height: 1.4;
+                    margin-bottom: 20px;
+                    overflow-wrap: anywhere;
+
+                    br {
+                        display: none;
+                    }
+                }
+
+                .community-list {
+                    grid-template-columns: minmax(0, 1fr);
+                    gap: 12px;
+                    margin-bottom: 22px;
+
+                    a {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        font-size: 14px;
+                        line-height: 1.5;
+                        min-width: 0;
+                    }
+
+                    span {
+                        font-size: 14px;
+                        line-height: 1.5;
+                        min-width: 0;
+                        overflow-wrap: anywhere;
+                    }
+
+                    a i {
+                        flex-shrink: 0;
+                        font-size: 14px;
+                    }
+                }
+
+                .community-users {
+                    margin-bottom: 20px;
+                    gap: 8px;
+
+                    strong {
+                        font-size: 19px;
+                        gap: 8px;
+                        line-height: 1.5;
+                    }
+                }
+
+                .chat-window {
+                    width: 100%;
+                    min-width: 0;
+                    border-radius: 10px;
+
+                    .chat-header {
+                        padding: 10px;
+                        gap: 9px;
+                        min-width: 0;
+
+                        .avatar {
+                            flex-shrink: 0;
+
+                            img {
+                                display: block;
+                                width: 40px;
+                                height: 40px;
+                                object-fit: cover;
+                            }
+
+                            .online-dot {
+                                width: 10px;
+                                height: 10px;
+                                left: 28px;
+                                bottom: 2px;
+                            }
+                        }
+
+                        > div:last-child {
+                            min-width: 0;
+                        }
+
+                        strong {
+                            font-size: 14px;
+                            overflow-wrap: anywhere;
+                        }
+
+                        span {
+                            font-size: 12px;
+                        }
+                    }
+
+                    .messages {
+                        padding: 12px 10px;
+                        gap: 9px;
+                        min-height: 0;
+
+                        .message-date {
+                            font-size: 12px;
+                            padding-bottom: 10px;
+                        }
+
+                        .time-received,
+                        .time-send {
+                            font-size: 12px;
+                        }
+
+                        .message {
+                            max-width: 92%;
+                            min-width: 0;
+                            padding: 9px 10px;
+                            font-size: 13px;
+                            line-height: 1.5;
+                            overflow-wrap: anywhere;
+                            word-break: normal;
+                        }
+                    }
+
+                    .message-input {
+                        margin: 7px;
+                        padding: 7px 8px 7px 11px;
+                        gap: 8px;
+                        min-width: 0;
+                        font-size: 13px;
+
+                        span {
+                            min-width: 0;
+                            overflow-wrap: anywhere;
+                        }
+
+                        button {
+                            flex: 0 0 30px;
+                            width: 30px;
+                            height: 30px;
+                        }
+                    }
+                }
+
+                .steps {
+                    margin-bottom: 22px;
+
+                    &::before {
+                        left: 16px;
+                    }
+
+                    .step {
+                        gap: 12px;
+                        margin-bottom: 20px;
+
+                        > span {
+                            flex: 0 0 34px;
+                            width: 34px;
+                            height: 34px;
+                            font-size: 19px;
+                        }
+
+                        > div {
+                            min-width: 0;
+                        }
+
+                        strong {
+                            font-size: 15px;
+                            line-height: 1.5;
+                            overflow-wrap: anywhere;
+                        }
+
+                        p {
+                            font-size: 13px;
+                            line-height: 1.6;
+                            overflow-wrap: anywhere;
+                        }
+                    }
+                }
+
+                .btn {
+                    display: flex;
+                    min-width: 0;
+                    min-height: 44px;
+                    padding: 6px 10px;
+                    gap: 8px;
+                    font-size: 14px;
+                    line-height: 1.5;
+                    white-space: normal;
+                }
+            }
+        }
+    }
+}
+
+
+
+//    PETITS MOBILES : 400px à 320px
+
+
+
+@media (max-width: 400px) {
+
+    .community {
+        padding: 30px 0;
+
+        .container.community-grid {
+            gap: 15px;
+            padding-right: 12px;
+            padding-left: 12px;
+        }
+
+        .container {
+            .community-card,
+            .message-demo,
+            .how-card {
+                padding: 14px;
+                border-radius: 10px;
+
+                .section-label {
+                    font-size: 11px;
+                    letter-spacing: 1px;
+                    margin-bottom: 8px;
+                }
+
+                h2 {
+                    font-size: 21px;
+                    line-height: 1.4;
+                    margin-bottom: 17px;
+                }
+
+                .community-list {
+                    gap: 11px;
+
+                    a {
+                        gap: 6px;
+                        font-size: 13px;
+                    }
+
+                    span {
+                        font-size: 13px;
+                    }
+
+                    a i {
+                        font-size: 13px;
+                    }
+                }
+
+                .community-users {
+
+                    strong {
+                        font-size: 17px;
+                        gap: 7px;
+                    }
+                }
+
+                .chat-window {
+
+                    .chat-header {
+                        padding: 8px;
+                        gap: 8px;
+
+                        .avatar {
+
+                            img {
+                                width: 34px;
+                                height: 34px;
+                            }
+
+                            .online-dot {
+                                width: 9px;
+                                height: 9px;
+                                left: 24px;
+                                bottom: 2px;
+                            }
+                        }
+
+                        strong {
+                            font-size: 12px;
+                        }
+
+                        span {
+                            font-size: 11px;
+                        }
+                    }
+
+                    .messages {
+                        padding: 9px 8px;
+                        gap: 8px;
+
+                        .message-date {
+                            padding-bottom: 8px;
+                        }
+
+                        .message {
+                            max-width: 96%;
+                            padding: 8px;
+                            font-size: 12px;
+                            border-radius: 9px;
+                        }
+                    }
+
+                    .message-input {
+                        margin: 6px;
+                        padding: 6px 7px 6px 9px;
+                        gap: 5px;
+                        font-size: 11px;
+
+                        button {
+                            flex-basis: 27px;
+                            width: 27px;
+                            height: 27px;
+                            font-size: 11px;
+                        }
+                    }
+                }
+
+
+            }
+        }
+
+
+    }
+
+
+}
+
+
+@media (max-width: 374px){
+
+    .community{
+
+        .container{
+
+            .how-card{
+
+                height: auto;
+                min-height: 0;
+                
+                .steps{
+                    margin-bottom: 0;
+                }
+
+                .btn-gold{
+                    font-size: 15px;
+                }
+
+            }
+
+        }
+
+    }
+
+}
+
+
+/* Éviter les débordements dans cette section */
+.community,
+.community * {
+    box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .community .online-dot {
+        animation: none;
+    }
+
+    .community .btn {
+        transition: none;
+    }
+
+    .community .btn:hover {
+        transform: none;
+    }
+}
+
+/* 901px à 1200px : les cartes utilisent toute la largeur */
+@media (min-width: 901px) and (max-width: 1200px) {
+    .community .container.community-grid {
+        .community-card,
+        .how-card {
+            grid-column: 1 / -1;
+        }
+    }
+}
+
+/* Centrer le contenu des cartes entre 901px et 1200px */
+@media (min-width: 901px) and (max-width: 1200px) {
+    .community .container.community-grid {
+        .community-card,
+        .how-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+    }
+}

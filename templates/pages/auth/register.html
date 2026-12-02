@@ -1,0 +1,238 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<div class="auth-page">
+
+    <section class="auth-visual">
+
+        <div class="visual-overlay"></div>
+
+        <div class="visual-content">
+
+            <div class="visual-text">
+
+                <span class="eyebrow">
+                    INKSOCIAL
+                </span>
+
+                <h1>
+                    Votre histoire
+                    <span>commence ici.</span>
+                </h1>
+
+                <p>
+                    Rejoignez une communauté de tatoueurs
+                    et de passionnés. Découvrez, échangez
+                    et donnez vie à vos projets.
+                </p>
+
+                <div class="visual-features">
+
+                    <div>
+                        <span>01</span>
+                        <p>Découvrez des tatoueurs talentueux</p>
+                    </div>
+
+                    <div>
+                        <span>02</span>
+                        <p>Partagez vos créations</p>
+                    </div>
+
+                    <div>
+                        <span>03</span>
+                        <p>Échangez directement</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="visual-bottom">
+            <i class="fa-regular fa-copyright"></i> 2026 InkSocial
+        </div>
+
+    </section>
+
+
+    <section class="auth-form-section">
+
+        <div class="auth-form-container">
+
+            <div class="form-header">
+
+                <span class="form-label">
+                    BIENVENUE
+                </span>
+
+                <h2>
+                    Créer votre compte
+                </h2>
+
+                <p>
+                    Rejoignez InkSocial en quelques secondes.
+                </p>
+
+            </div>
+
+            {% if errors %}
+
+                <div class="form-errors">
+
+                    {% for error in errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+            <form
+                class="register-form"
+                method="POST"
+            >
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Adresse email
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            <i class="fa-solid fa-at"></i>
+                        </span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="exemple@email.com"
+                            value="{{ email }}"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Mot de passe
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Créer un mot de passe"
+                            minlength="12"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="password-strength">
+
+                        <small id="strengthText">
+                            12 caractères, majuscule, minuscule, chiffre et symbole
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRMATION -->
+                <div class="form-group">
+
+                    <label for="password_confirm">
+                        Confirmer le mot de passe
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+
+                        <input
+                            type="password"
+                            id="password_confirm"
+                            name="password_confirm"
+                            placeholder="Confirmez votre mot de passe"
+                            minlength="12"
+                            autocomplete="new-password"
+                            required
+                        >
+
+
+                    </div>
+
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+
+                    <span>
+                        Créer mon compte
+                    </span>
+
+                    <span class="arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </button>
+
+
+                <div class="separator">
+
+                    <span></span>
+
+                    <p>ou</p>
+
+                    <span></span>
+
+                </div>
+
+
+                <!-- LOGIN -->
+                <p class="login-link">
+
+                    Vous avez déjà un compte ?
+
+                    <a href="{{ url_for('auth.login_view') }}">
+                        Se connecter
+                    </a>
+
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+{% endblock %}

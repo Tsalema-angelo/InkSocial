@@ -1,0 +1,486 @@
+{% extends "layouts/base.html" %}
+{% from "components/location.html" import carte %}
+
+{% block content %}
+
+
+<main>
+
+    <section class="contact-hero">
+
+        <div class="hero-bg"></div>
+
+        <div class="container hero-content">
+
+            <div class="hero-label">
+                <span><i class="fa-solid fa-phone"></i></span>
+                CONTACTEZ-NOUS
+            </div>
+
+            <h1>
+                Parlons de votre
+                <strong>projet.</strong>
+            </h1>
+
+            <p>
+                Une question, une suggestion ou besoin d'aide ?
+                L'équipe Inksocial est là pour vous accompagner.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="contact-section">
+
+        <div class="container contact-grid">
+
+
+            <!-- ===== LEFT ===== -->
+
+            <div class="contact-info">
+
+                <div class="section-label">
+                    RESTONS EN CONTACT
+                </div>
+
+                <h2>
+                    Une question ?
+                    <br>
+                    <strong>Nous sommes là.</strong>
+                </h2>
+
+                <p class="intro">
+                    Que vous soyez tatoueur, passionné de tatouage
+                    ou simplement curieux, vous pouvez nous contacter
+                    à tout moment.
+                </p>
+
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+
+                    <div class="info">
+                        <span class="contact-title">
+                            Email
+                        </span>
+
+                        <a href="mailto:{{ contact_email }}">
+                            {{ contact_email }}
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+
+                    <div>
+                        <span class="contact-title">
+                            Téléphone
+                        </span>
+
+                        <a href="tel:{{ contact_phone_link }}">
+                            {{ contact_phone }}
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div>
+                        <span class="contact-title">
+                            Localisation
+                        </span>
+
+                        <p>
+                            {{ carte(localisation='Antananarivo, Madagascar') }}
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <span class="contact-title">
+                            Disponibilité
+                        </span>
+
+                        <p>
+                            Lundi — Vendredi
+                            <br>
+                            08:00 — 17:00
+                        </p>
+                    </div>
+
+                </div>
+
+
+
+                <div class="social-block">
+
+                    <span>
+                        SUIVEZ-NOUS
+                    </span>
+
+                    <div class="social-links">
+
+
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"
+                            aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"
+                            aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"
+                            aria-label="TikTok">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="contact-form-wrapper">
+
+                <div class="form-header">
+
+                    <span class="form-number">
+                        01
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Envoyez-nous un message
+                        </h3>
+
+                        <p>
+                            Nous vous répondrons dans les meilleurs délais.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form class="contact-form" method="post" action="{{ url_for('main.contact_view') }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="name">
+                                Nom complet
+                            </label>
+
+                            <input type="text" id="name" name="name" placeholder="Votre nom" maxlength="100"
+                                value="{{ form_data.name }}" required>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Adresse email
+                            </label>
+
+                            <input type="email" id="email" name="email" placeholder="vous@email.com" maxlength="255"
+                                value="{{ form_data.email }}" required>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label class="subject" for="subject">
+                            Sujet
+                        </label>
+
+                        <select id="subject" name="subject" required>
+
+                            <option value="" {% if not form_data.subject %}selected{% endif %}>
+                                Choisissez un sujet
+                            </option>
+
+                            <option value="general" {% if form_data.subject=="general" %}selected{% endif %}>
+                                Question générale
+                            </option>
+
+                            <option value="account" {% if form_data.subject=="account" %}selected{% endif %}>
+                                Problème avec mon compte
+                            </option>
+
+                            <option value="artist" {% if form_data.subject=="artist" %}selected{% endif %}>
+                                Je suis tatoueur
+                            </option>
+
+                            <option value="report" {% if form_data.subject=="report" %}selected{% endif %}>
+                                Signaler un problème
+                            </option>
+
+                            <option value="partnership" {% if form_data.subject=="partnership" %}selected{% endif %}>
+                                Partenariat
+                            </option>
+
+                            <option value="other" {% if form_data.subject=="other" %}selected{% endif %}>
+                                Autre demande
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="message" for="message">
+                            Votre message
+                        </label>
+
+                        <textarea id="message" name="message" rows="4" cols="95"
+                            placeholder="Expliquez-nous votre demande..." maxlength="5000"
+                            required>{{ form_data.message }}</textarea>
+
+                    </div>
+
+
+
+                    <label class="checkbox-wrapper">
+
+                        <input type="checkbox" name="consent" value="on" {% if form_data.consent %}checked{% endif %}
+                            required>
+
+                        <span class="checkmark"></span>
+
+                        <span class="checkbox-text">
+                            J'accepte que inksocial utilise
+                            ces informations pour répondre à ma demande.
+                        </span>
+
+                    </label>
+
+
+
+                    <button type="submit" class="btn btn-submit">
+
+                        Envoyer le message
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+
+                    <p class="form-note">
+                        <i class="fa-solid fa-lock"></i>
+
+                        Vos informations restent confidentielles.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="faq-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="section-label">
+                    <span></span>
+                    BESOIN D'AIDE ?
+                </div>
+
+                <h2>
+                    Questions
+                    <strong>fréquentes</strong>
+                </h2>
+
+                <p>
+                    Retrouvez rapidement les réponses aux questions
+                    les plus courantes.
+                </p>
+
+            </div>
+
+
+            <div class="faq-grid">
+
+
+                <article class="faq-card">
+
+                    <div class="faq-number">
+                        01
+                    </div>
+
+                    <h3>
+                        Comment créer un compte ?
+                    </h3>
+
+                    <p>
+                        Cliquez sur « Créer un compte » et renseignez
+                        vos informations pour rejoindre la communauté
+                        Inksocial.
+                    </p>
+
+                </article>
+
+
+                <article class="faq-card">
+
+                    <div class="faq-number">
+                        02
+                    </div>
+
+                    <h3>
+                        Comment trouver un tatoueur ?
+                    </h3>
+
+                    <p>
+                        Utilisez notre page Tatoueurs pour rechercher
+                        des artistes selon leur style et leur localisation.
+                    </p>
+
+                </article>
+
+
+                <article class="faq-card">
+
+                    <div class="faq-number">
+                        03
+                    </div>
+
+                    <h3>
+                        Puis-je contacter un tatoueur ?
+                    </h3>
+
+                    <p>
+                        Oui. Depuis son profil, vous pourrez accéder
+                        à la messagerie pour échanger directement avec lui.
+                    </p>
+
+                </article>
+
+
+                <article class="faq-card">
+
+                    <div class="faq-number">
+                        04
+                    </div>
+
+                    <h3>
+                        Je suis tatoueur, puis-je rejoindre Inksocial ?
+                    </h3>
+
+                    <p>
+                        Oui. Inksocial permet aux artistes de créer
+                        leur profil professionnel et de présenter leur travail.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <a class="info-more" href="{{ url_for('main.faq_view') }}">
+                Voir toutes les questions
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <section class="contact-cta">
+
+        <div class="container">
+
+            <div class="cta-box">
+
+                <div class="cta-content">
+
+                    <span class="section-label">
+                        <span><i class="fa-regular fa-handshake"></i></span>
+                        REJOIGNEZ-NOUS
+                    </span>
+
+                    <h2>
+                        Votre passion.
+                        <br>
+                        <strong>Votre communauté.</strong>
+                    </h2>
+
+                    <p>
+                        Découvrez des tatoueurs, partagez vos créations
+                        et échangez avec une communauté passionnée.
+                    </p>
+
+                    <a href="{{ url_for('feed.feed_view') if session.get('user_id') else url_for('auth.register_view') }}"
+                        class="btn btn-gold">
+                        Créer mon compte
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+                <div class="cta-decoration">
+                    <span>IS</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+{% endblock content %}

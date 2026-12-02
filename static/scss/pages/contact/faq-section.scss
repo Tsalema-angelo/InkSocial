@@ -1,0 +1,433 @@
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+
+.faq-section {
+
+    padding:100px 0;
+
+    background:#0a0a0a;
+
+    border-top:1px solid v.$color-border;
+
+    border-bottom: 1px solid v.$color-border;
+
+    .container{
+
+        @include m.container;
+
+    }
+
+    .section-heading {
+
+        max-width: 650px;
+
+        margin-bottom: 50px;
+
+        .section-label{
+                
+            gap: 8px;
+            color: v.$color-gold;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+
+        }
+
+
+        h2 {
+
+            margin-top: 18px;
+
+            color: v.$color-white;
+
+            font-size: clamp(36px, 5vw, 55px);
+
+            line-height: 1.05;
+
+            letter-spacing: -1.5px;
+
+            strong {
+
+                color: v.$color-gold;
+
+                font-weight: bold;
+            }
+
+        }
+
+        
+        p {
+
+            margin-top: 18px;
+
+            color: v.$color-muted;
+            font-size: 25px;
+
+            line-height: 1.8;
+        }
+    }
+
+    .faq-grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(4, 1fr);
+
+        gap: 18px;
+
+        .faq-card {
+
+            padding: 27px;
+
+            background: v.$color-border;
+
+            border: 1px solid v.$color-border;
+
+            border-radius:10px;
+
+            &:hover{
+                border-color: v.$color-gold;
+                transform: translateY(-3px);
+            }
+
+            
+            .faq-number {
+
+                margin-bottom: 30px;
+
+                color: v.$color-gold;
+
+                font-size: 18px;
+
+                font-weight: bold;
+
+                letter-spacing: 2px;
+            }
+
+            h3 {
+
+                color: v.$color-white;
+
+                font-size: 20px;
+
+                line-height: 1.35;
+            }
+
+            p {
+
+                margin-top: 13px;
+
+                color: v.$color-muted;
+
+                font-size: 15px;
+
+                line-height: 1.7;
+            }
+
+        }
+
+    }
+
+
+}
+
+
+
+/* =========================================
+   FAQ SECTION — RESPONSIVE
+========================================= */
+
+/* Très grands écrans : 1621px et plus */
+@media (min-width: 1621px) {
+
+    .faq-section {
+
+        padding: 120px 0;
+
+        .container {
+            max-width: 1500px;
+        }
+
+        .faq-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+
+            .faq-card {
+                padding: 32px;
+
+                h3 {
+                    font-size: 22px;
+                }
+
+                p {
+                    font-size: 16px;
+                }
+            }
+        }
+    }
+}
+
+
+/* Laptop et écrans jusqu'à 1620px */
+@media (max-width: 1620px) {
+
+    .faq-section {
+
+        padding: 90px 0;
+
+        .section-heading {
+            max-width: 700px;
+
+            h2 {
+                font-size: clamp(36px, 3.5vw, 52px);
+            }
+
+            p {
+                font-size: 21px;
+            }
+        }
+
+        .faq-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+
+            .faq-card {
+                padding: 24px;
+
+                .faq-number {
+                    margin-bottom: 24px;
+                }
+
+                h3 {
+                    font-size: 19px;
+                }
+
+                p {
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+}
+
+
+/* Petits laptops et tablettes paysage */
+@media (max-width: 1200px) {
+
+    .faq-section {
+
+        padding: 80px 0;
+
+        .section-heading {
+            margin-bottom: 40px;
+
+            .section-label {
+                font-size: 16px;
+            }
+
+            h2 {
+                font-size: clamp(34px, 4vw, 46px);
+            }
+
+            p {
+                font-size: 19px;
+                line-height: 1.7;
+            }
+        }
+
+        .faq-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+
+            .faq-card {
+                padding: 26px;
+
+                .faq-number {
+                    margin-bottom: 22px;
+                }
+
+                h3 {
+                    font-size: 20px;
+                }
+
+                p {
+                    font-size: 15px;
+                }
+            }
+        }
+    }
+}
+
+
+/* Tablettes portrait */
+@media (max-width: 768px) {
+
+    .faq-section {
+
+        padding: 65px 0;
+
+        .section-heading {
+            margin-bottom: 32px;
+
+            .section-label {
+                font-size: 14px;
+                letter-spacing: 1.5px;
+            }
+
+            h2 {
+                margin-top: 14px;
+                font-size: clamp(30px, 6vw, 40px);
+                letter-spacing: -1px;
+                line-height: 1.15;
+            }
+
+            p {
+                margin-top: 14px;
+                font-size: 17px;
+                line-height: 1.7;
+            }
+        }
+
+        .faq-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+
+            .faq-card {
+                padding: 22px;
+                border-radius: 9px;
+
+                .faq-number {
+                    margin-bottom: 18px;
+                    font-size: 16px;
+                }
+
+                h3 {
+                    font-size: 18px;
+                    line-height: 1.4;
+                }
+
+                p {
+                    margin-top: 10px;
+                    font-size: 14px;
+                    line-height: 1.65;
+                }
+            }
+        }
+    }
+}
+
+
+/* Téléphones */
+@media (max-width: 480px) {
+
+    .faq-section {
+
+        padding: 50px 0;
+
+        .section-heading {
+            margin-bottom: 28px;
+
+            .section-label {
+                font-size: 12px;
+                letter-spacing: 1.2px;
+            }
+
+            h2 {
+                margin-top: 12px;
+                font-size: clamp(27px, 7vw, 34px);
+                letter-spacing: -0.7px;
+                line-height: 1.2;
+            }
+
+            p {
+                margin-top: 12px;
+                font-size: 15px;
+                line-height: 1.7;
+            }
+        }
+
+        .faq-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+
+            .faq-card {
+                padding: 22px 20px;
+
+                .faq-number {
+                    margin-bottom: 16px;
+                    font-size: 15px;
+                }
+
+                h3 {
+                    font-size: 18px;
+                }
+
+                p {
+                    font-size: 14px;
+                    line-height: 1.7;
+                }
+            }
+        }
+    }
+}
+
+
+/* Petits téléphones : 300px à 360px */
+@media (max-width: 360px) {
+
+    .faq-section {
+
+        padding: 40px 0;
+
+        .section-heading {
+
+            h2 {
+                font-size: 27px;
+            }
+
+            p {
+                font-size: 14px;
+            }
+        }
+
+        .faq-grid {
+
+            gap: 12px;
+
+            .faq-card {
+                padding: 18px 16px;
+
+                .faq-number {
+                    margin-bottom: 14px;
+                    font-size: 14px;
+                    letter-spacing: 1.5px;
+                }
+
+                h3 {
+                    font-size: 17px;
+                }
+
+                p {
+                    font-size: 13px;
+                    line-height: 1.65;
+                }
+            }
+        }
+    }
+}
+
+
+/* Désactivation des effets hover sur les écrans tactiles */
+@media (hover: none) {
+
+    .faq-section {
+
+        .faq-grid {
+
+            .faq-card:hover {
+                transform: none;
+            }
+        }
+    }
+}

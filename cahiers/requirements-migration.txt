@@ -1,0 +1,3 @@
+# Dépendance unique et temporaire pour migrate_mysql_to_sqlite.py.
+# PyMySQL n'est plus utilisé par l'application InkSocial elle-même.
+PyMySQL>=1.1,<2

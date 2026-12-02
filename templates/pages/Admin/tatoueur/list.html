@@ -1,0 +1,270 @@
+
+{% extends "layouts/base_admin.html" %}
+{% from "components/pagination.html" import render_pagination %}
+
+{% block title %}Tatoueurs | InkSocial{% endblock %}
+
+{% block content %}
+
+<main class="admin-main">
+
+    <header class="admin-topbar">
+        <div class="admin-breadcrumb">
+            <span>Administration</span>
+            <b>/</b>
+            <strong>Tatoueurs</strong>
+        </div>
+
+       <div class="admin-topbar__actions">
+
+            <div class="admin-profile" data-admin-profile-menu>
+                
+                <div class="admin-avatar admin-avatar--top presence-avatar">
+                    {{ utilisateur.profile.name[0]|upper if utilisateur.profile and utilisateur.profile.name else "A" }}
+                    <span class="presence-indicator{% if utilisateur.is_online %} is-online{% endif %}"
+                        data-presence-user-id="{{ utilisateur.id }}" {% if not utilisateur.is_online %}hidden{% endif %}
+                        aria-label="En ligne"></span>
+                </div>
+
+                <div class="admin-profile__info">
+                    <strong>Administrateur</strong>
+                    <span>Super Admin</span>
+                </div>
+
+                <button type="button" class="admin-profile__more" aria-label="Ouvrir les options administrateur"
+                    aria-expanded="false" data-admin-profile-menu-button>•••</button>
+
+                <div class="admin-profile-menu" hidden data-admin-profile-menu-panel>
+                    <a href="{{ url_for('profil.profil_view') }}">
+                        <i class="fa-regular fa-user"></i> Mon profil
+                    </a>
+                    <a href="{{ url_for('profil.edit_profil') }}">
+                        <i class="fa-regular fa-pen-to-square"></i> Modifier mon profil
+                    </a>
+                    <a href="{{ url_for('admin.transfer_admin') }}" class="admin-profile-menu__transfer">
+                        <i class="fa-solid fa-shield-halved"></i> Changer d'administrateur
+                    </a>
+                    <a href="{{ url_for('setting.setting_list_view') }}">
+                        <i class="fa-solid fa-lock"></i> Sécurité du compte
+                    </a>
+                    <form class="logout-form" method="POST" action="{{ url_for('auth.logout_view') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="admin-profile-menu__logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Déconnexion</button></form>
+                </div>
+            </div>
+
+
+        </div>
+
+    </header>
+
+    <div class="admin-content admin-tattooers-page">
+
+        <!-- EN-TÊTE -->
+        <section class="tattooers-header">
+            <div>
+                <p class="admin-eyebrow">GESTION DES PROFESSIONNELS</p>
+                <h1>Tatoueurs</h1>
+                <p class="tattooers-header__description">
+                    Gérez les profils et les comptes des artistes de InkSocial.
+                </p>
+            </div>
+
+            <div class="tattooers-total">
+                <div class="tattooers-total__icon">
+                    <i class="fa-solid fa-pen-fancy"></i>
+                </div>
+
+
+                    <strong>{{ nombres_tatoueurs }}</strong>
+                    <span>Tatoueurs inscrits</span>
+
+            </div>
+        </section>
+
+        <!-- RECHERCHE ET FILTRES -->
+        <section class="tattooers-toolbar">
+            <form method="GET"
+                  action="{{ url_for('tatoueur.list_tatoueur_view') }}"
+                  class="tattooers-filters">
+
+                <label class="tattooers-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        type="search"
+                        name="q"
+                        value="{{ request.args.get('q', '') }}"
+                        placeholder="Nom ou adresse email..."
+                        aria-label="Rechercher un tatoueur">
+                </label>
+
+                <select name="statut" aria-label="Filtrer par statut">
+                    <option value="">Tous les statuts</option>
+                    <option value="actif"
+                        {% if request.args.get('statut') == 'actif' %}selected{% endif %}>
+                        Actifs
+                    </option>
+                    <option value="inactif"
+                        {% if request.args.get('statut') == 'inactif' %}selected{% endif %}>
+                        Inactifs
+                    </option>
+                </select>
+
+                <button type="submit" class="tattooers-filter-button">
+                    <i class="fa-solid fa-filter"></i>
+                    Filtrer
+                </button>
+
+                <a href="{{ url_for('tatoueur.list_tatoueur_view') }}"
+                   class="tattooers-reset"
+                   aria-label="Réinitialiser les filtres">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </a>
+            </form>
+        </section>
+
+        {% if errors %}
+            <div class="tattooers-alert tattooers-alert--error">
+                {% for error in errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if success %}
+            <div class="tattooers-alert tattooers-alert--success">
+                {% for message in success %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- LISTE -->
+        <section class="admin-panel tattooers-panel">
+
+            <div class="tattooers-panel__header">
+                <div>
+                    <h2>Liste des tatoueurs</h2>
+                    <p>Retrouvez les artistes inscrits sur la plateforme.</p>
+                </div>
+
+                <span class="tattooers-count">
+                    {{ tatoueurs|length }} résultat(s)
+                </span>
+            </div>
+
+            <div class="tattooers-table-wrapper">
+                <table class="tattooers-table">
+
+                    <thead>
+                        <tr>
+                            <th>ARTISTE</th>
+                            <th>SPÉCIALITÉ</th>
+                            <th>STATUT</th>
+                            <th>INSCRIPTION</th>
+                            <th class="tattooers-actions-heading">ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for tatoueur in tatoueurs %}
+                            <tr>
+                                <td>
+                                    <div class="tattooer-identity">
+
+                                        {% if tatoueur.avatar %}
+                                            <img
+                                                class="tattooer-identity__photo"
+                                                src="{{ url_for('static', filename='uploads/' ~ tatoueur.avatar) }}"
+                                                alt="Photo de {{ tatoueur.name }}">
+                                        {% else %}
+                                            <div class="tattooer-identity__avatar">
+                                                {{ tatoueur.name[:2]|upper }}
+                                            </div>
+                                        {% endif %}
+
+                                        <div class="tattooer-identity__info">
+                                            <strong>{{ tatoueur.name }}</strong>
+                                            <span>{{ tatoueur.user.email }}</span>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="tattooer-specialty">
+                                        {{ tatoueur.specialites or 'Non renseignée' }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="tattooer-status tattooer-status--active">
+                                        <i></i> Vérifié
+                                    </span>
+                                </td>
+
+                                <td class="tattooer-date">
+                                    {% if tatoueur.date_creation %}
+                                        {{ tatoueur.date_creation.strftime('%d/%m/%Y') }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <div class="tattooer-actions">
+                                        <a href="{{ url_for('profil.profil_public', user_id=tatoueur.user_id) }}"
+                                           class="tattooer-action"
+                                           title="Consulter"
+                                           aria-label="Consulter le tatoueur">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </a>
+
+                                        <a href="{{ url_for('tatoueur.modifier_tatoueur', profile_id=tatoueur.id) }}"
+                                           class="tattooer-action"
+                                           title="Modifier"
+                                           aria-label="Modifier le tatoueur">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </a>
+
+                                        <form method="POST"
+                                              action="{{ url_for('tatoueur.supprimer_tatoueur', profile_id=tatoueur.id) }}"
+                                              onsubmit="return confirm('Supprimer définitivement le compte de ce tatoueur ? Cette action est irréversible.');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                            <button type="submit"
+                                                    class="tattooer-action"
+                                                    title="Supprimer définitivement"
+                                                    aria-label="Supprimer définitivement le compte de {{ tatoueur.name }}">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        {% else %}
+                            <tr>
+                                <td colspan="5">
+                                    <div class="tattooers-empty">
+                                        <i class="fa-solid fa-pen-fancy"></i>
+                                        <strong>Aucun tatoueur trouvé</strong>
+                                        <span>
+                                            Essayez une autre recherche ou réinitialisez les filtres.
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+            <footer class="tattooers-panel__footer">
+                <span>{{ tatoueurs|length }} tatoueur(s) affiché(s)</span>
+            </footer>
+            {{ render_pagination(pagination, 'tatoueur.list_tatoueur_view', pagination_args) }}
+
+        </section>
+
+    </div>
+</main>
+
+{% endblock content %}

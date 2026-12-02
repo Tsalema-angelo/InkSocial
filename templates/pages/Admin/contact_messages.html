@@ -1,0 +1,138 @@
+{% extends "layouts/base_admin.html" %}
+{% from "components/pagination.html" import render_pagination %}
+
+{% block title %}Messages de contact | InkSocial{% endblock %}
+
+{% block content %}
+<main class="admin-main">
+    <header class="admin-topbar">
+        <div class="admin-breadcrumb">
+            <span>Administration</span>
+            <b>/</b>
+            <strong>Messages contact</strong>
+        </div>
+    </header>
+
+    <div class="admin-content admin-reports-page">
+        <section class="reports-header">
+            <div>
+                <p class="admin-eyebrow">SUPPORT INKSOCIAL</p>
+                <h1>Messages de contact</h1>
+                <p class="reports-header__description">
+                    Consultez les demandes envoyées depuis la page Contact et répondez directement par e-mail.
+                </p>
+            </div>
+
+            <div class="reports-total">
+                <div class="reports-total__icon"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                    <strong>{{ messages_count }}</strong>
+                    <span>message(s) reçu(s)</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="reports-toolbar">
+            <form method="get" action="{{ url_for('admin.contact_messages_view') }}" class="reports-filters">
+                <label class="reports-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" name="q" value="{{ search_query }}" placeholder="Nom, e-mail ou message..." aria-label="Rechercher un message de contact">
+                </label>
+                <button type="submit" class="reports-filter-button"><i class="fa-solid fa-filter"></i> Rechercher</button>
+                {% if search_query %}
+                    <a href="{{ url_for('admin.contact_messages_view') }}" class="reports-reset" aria-label="Réinitialiser la recherche" title="Réinitialiser"><i class="fa-solid fa-rotate-left"></i></a>
+                {% endif %}
+            </form>
+        </section>
+
+        <section class="admin-panel reports-panel">
+            <div class="reports-panel__header">
+                <div>
+                    <h2>Demandes reçues</h2>
+                    <p>Les plus récentes apparaissent en premier.</p>
+                </div>
+                <span class="reports-count">{{ pagination.total }} résultat(s)</span>
+            </div>
+
+            <div class="reports-table-wrapper">
+                <table class="reports-table">
+                    <thead>
+                        <tr>
+                            <th>EXPÉDITEUR</th>
+                            <th>SUJET</th>
+                            <th>MESSAGE</th>
+                            <th>DATE</th>
+                            <th class="reports-actions-heading">ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for contact_message in messages %}
+                            <tr>
+                                <td>
+                                    <div class="report-identity">
+                                        <div class="report-identity__avatar">{{ contact_message.name[:2]|upper }}</div>
+                                        <div class="report-identity__info">
+                                            <strong>{{ contact_message.name }}</strong>
+                                            <span>{{ contact_message.email }}</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="report-reason">{{ subject_labels.get(contact_message.subject, 'Autre demande') }}</span></td>
+                                <td>
+                                    <div class="report-content">
+                                        <span>{{ contact_message.message }}</span>
+                                    </div>
+                                </td>
+                                <td class="report-date">{{ contact_message.created_at.strftime('%d/%m/%Y à %H:%M') if contact_message.created_at else '—' }}</td>
+                                <td class="contact-response-cell">
+                                    {% if contact_message.response %}
+                                        <p class="contact-response-cell__text">{{ contact_message.response }}</p>
+                                        <small>
+                                            Répondu le {{ contact_message.responded_at.strftime('%d/%m/%Y à %H:%M') if contact_message.responded_at else '—' }}
+                                        </small>
+                                    {% endif %}
+
+                                    <div class="report-actions">
+                                        <details class="contact-reply">
+                                            <summary class="report-action" title="Écrire une réponse" aria-label="Écrire une réponse à {{ contact_message.name }}">
+                                                <i class="fa-solid fa-reply"></i>
+                                            </summary>
+
+                                            <form method="post" action="{{ url_for('admin.reply_contact_message', message_id=contact_message.id) }}" class="contact-reply__form">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                <label for="response-{{ contact_message.id }}">Réponse à {{ contact_message.name }}</label>
+                                                <textarea id="response-{{ contact_message.id }}" name="response" rows="4" maxlength="5000" required placeholder="Écrivez votre réponse..."></textarea>
+                                                <button type="submit" class="reports-filter-button"><i class="fa-solid fa-paper-plane"></i> Envoyer la réponse</button>
+                                            </form>
+                                        </details>
+
+                                        <form method="post" action="{{ url_for('admin.delete_contact_message', message_id=contact_message.id) }}" onsubmit="return confirm('Supprimer définitivement cette demande de contact ?');">
+                                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                            <button type="submit" class="report-action report-action--delete" title="Supprimer la demande" aria-label="Supprimer la demande de {{ contact_message.name }}">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="5">
+                                    <div class="reports-empty">
+                                        <i class="fa-regular fa-envelope"></i>
+                                        <strong>Aucun message de contact</strong>
+                                        <span>Les demandes reçues depuis la page Contact apparaîtront ici.</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <footer class="reports-panel__footer"><span>{{ messages|length }} message(s) affiché(s)</span></footer>
+            {{ render_pagination(pagination, 'admin.contact_messages_view', pagination_args) }}
+        </section>
+    </div>
+</main>
+{% endblock content %}

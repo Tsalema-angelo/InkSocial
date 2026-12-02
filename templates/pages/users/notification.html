@@ -1,0 +1,837 @@
+
+{% extends "layouts/base.html" %}
+
+{% block title %}Notifications | InkSocial{% endblock %}
+
+{% block content %}
+
+<main
+    class="notifications-page"
+    data-realtime-notifications-url="{{ url_for('notification.notification_view', filter=active_filter, q=search_query) }}"
+>
+
+    <!-- ==========================================
+         HEADER
+    =========================================== -->
+
+    <section class="page-header">
+
+        <div class="page-header__content">
+
+            <span class="page-label">
+                ACTIVITÉ
+            </span>
+
+            <h1>Notifications</h1>
+
+            <p>
+                Retrouvez toutes les activités liées à votre compte.
+            </p>
+
+        </div>
+
+        {% if unread_count > 0 %}
+
+        <form
+            method="POST"
+            action="{{ url_for('notification.mark_all_read') }}"
+        >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <button type="submit" class="mark-all">
+
+                <i class="fa-regular fa-square-check"></i>
+
+                Tout marquer comme lu
+
+            </button>
+
+        </form>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- ==========================================
+         STATISTIQUES
+    =========================================== -->
+
+    <section class="notification-stats">
+
+        <article class="stat-card">
+
+            <div class="stat-icon red">
+                <i class="fa-regular fa-eye-slash"></i>
+            </div>
+
+            <div class="stat-info">
+                <span>Non lues</span>
+                <strong>{{ unread_count }}</strong>
+            </div>
+
+        </article>
+
+
+        <article class="stat-card">
+
+            <div class="stat-icon green">
+                <i class="fa-solid fa-heart"></i>
+            </div>
+
+            <div class="stat-info">
+                <span>Interactions</span>
+                <strong>{{ interaction_count }}</strong>
+            </div>
+
+        </article>
+
+
+        <article class="stat-card">
+
+            <div class="stat-icon purple">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+
+            <div class="stat-info">
+                <span>Cette semaine</span>
+                <strong>{{ week_count }}</strong>
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- ==========================================
+         TOOLBAR
+    =========================================== -->
+
+    <section class="notification-toolbar">
+
+        <div class="tabs">
+
+            <a
+                href="{{ url_for(
+                    'notification.notification_view',
+                    filter='all',
+                    q=search_query
+                ) }}"
+                class="tab {{ 'active' if active_filter == 'all' else '' }}"
+            >
+
+                Toutes
+
+                <span>{{ total_count }}</span>
+
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'notification.notification_view',
+                    filter='unread',
+                    q=search_query
+                ) }}"
+                class="tab {{ 'active' if active_filter == 'unread' else '' }}"
+            >
+
+                Non lues
+
+                <span>{{ unread_count }}</span>
+
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'notification.notification_view',
+                    filter='mentions',
+                    q=search_query
+                ) }}"
+                class="tab {{ 'active' if active_filter == 'mentions' else '' }}"
+            >
+
+                Mentions
+
+                <span>{{ mentions_count }}</span>
+
+            </a>
+
+        </div>
+
+
+        <form
+            class="notification-search"
+            method="GET"
+            action="{{ url_for('notification.notification_view') }}"
+        >
+
+            <input
+                type="hidden"
+                name="filter"
+                value="{{ active_filter }}"
+            >
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="search"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Rechercher dans les notifications..."
+                aria-label="Rechercher une notification"
+            >
+
+            {% if search_query %}
+
+                <a
+                    href="{{ url_for(
+                        'notification.notification_view',
+                        filter=active_filter
+                    ) }}"
+                    class="clear-search"
+                    aria-label="Effacer la recherche"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </a>
+
+            {% endif %}
+
+            <button type="submit" aria-label="Rechercher">
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ==========================================
+         NOTIFICATIONS
+    =========================================== -->
+
+    <section class="notifications-container">
+
+        {% if today_notifications %}
+
+        <div class="section-title">
+
+            <span>AUJOURD'HUI</span>
+
+            <span class="section-count">
+                {{ today_notifications|length }}
+            </span>
+
+        </div>
+
+
+        {% for item in today_notifications %}
+
+            {% set actor = item.actor %}
+            {% set profile = actor.profile if actor else none %}
+            {% set target = notification_posts.get(item.target_id) %}
+
+            <article class="notification {{ 'unread' if not item.is_read else '' }}"
+                     data-notification-url="{{ url_for('notification.open_notification', notification_id=item.id) }}"
+                     role="link" tabindex="0">
+
+                <!-- TYPE -->
+
+                <div class="notification-icon {{ item.type }}">
+
+                    <i class="fa-solid {{ get_notification_icon(item.type) }}"></i>
+
+                </div>
+
+
+                <!-- AVATAR -->
+
+                <div class="notification-avatar-wrapper presence-avatar">
+                {% if profile and profile.avatar %}
+
+                    <img
+                        class="notification-avatar"
+                        src="{{ url_for('static', filename='uploads/' ~ profile.avatar) }}"
+                        alt="{{ profile.name }}"
+                        loading="lazy"
+                    >
+
+                {% else %}
+
+                    <img
+                        class="notification-avatar"
+                        src="{{ url_for('static', filename='images/default.png') }}"
+                        alt="Profil"
+                        loading="lazy"
+                    >
+
+                {% endif %}
+                    {% if actor %}
+                    <span class="presence-indicator{% if actor.is_online %} is-online{% endif %}"
+                        data-presence-user-id="{{ actor.id }}"
+                        {% if not actor.is_online %}hidden{% endif %}
+                        aria-label="En ligne"></span>
+                    {% endif %}
+                </div>
+
+
+                <!-- CONTENU -->
+
+                <div class="notification-content">
+
+                    <p>
+
+                        <strong>
+                            {{ profile.name if profile else 'InkSocial' }}
+                        </strong>
+
+                        {{ item.content }}
+
+                    </p>
+
+                    {% if profile and profile.est_verifie %}
+
+                        <i class="fa-solid fa-circle-check verified-icon"></i>
+
+                    {% endif %}
+
+                    <span class="notification-time">
+
+                        Aujourd'hui à
+                        {{ notification_dates[item.id].strftime('%H:%M') }}
+
+                    </span>
+
+                </div>
+
+
+                <!-- APERÇU PUBLICATION -->
+
+                {% if target and target.image %}
+
+                    <div class="notification-preview">
+
+                        <img
+                            src="{{ url_for('static', filename='uploads/' ~ target.image) }}"
+                            alt="Publication concernée"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- ACTIONS -->
+
+                <div class="notification-actions">
+
+                    {% if not item.is_read %}
+
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'notification.mark_notification_read',
+                                notification_id=item.id
+                            ) }}"
+                        >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                            <button
+                                type="submit"
+                                class="notification-action"
+                                title="Marquer comme lu"
+                            >
+
+                                <i class="fa-solid fa-check"></i>
+
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'notification.delete_notification',
+                            notification_id=item.id
+                        ) }}"
+                    >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <button
+                            type="submit"
+                            class="notification-action delete-action"
+                            title="Supprimer"
+                        >
+
+                            <i class="fa-regular fa-trash-can"></i>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+        {% endfor %}
+
+        {% endif %}
+
+
+        <!-- ======================================
+             HIER
+        ======================================= -->
+
+        {% if yesterday_notifications %}
+
+        <div class="section-title">
+
+            <span>HIER</span>
+
+            <span class="section-count">
+                {{ yesterday_notifications|length }}
+            </span>
+
+        </div>
+
+
+        {% for item in yesterday_notifications %}
+
+            {% set actor = item.actor %}
+            {% set profile = actor.profile if actor else none %}
+            {% set target = notification_posts.get(item.target_id) %}
+
+            <article class="notification {{ 'unread' if not item.is_read else '' }}"
+                     data-notification-url="{{ url_for('notification.open_notification', notification_id=item.id) }}"
+                     role="link" tabindex="0">
+
+                <div class="notification-icon {{ item.type }}">
+
+                    <i class="fa-solid {{ get_notification_icon(item.type) }}"></i>
+
+                </div>
+
+
+                <div class="notification-avatar-wrapper presence-avatar">
+                {% if profile and profile.avatar %}
+
+                    <img
+                        class="notification-avatar"
+                        src="{{ url_for('static', filename='uploads/' ~ profile.avatar) }}"
+                        alt="{{ profile.name }}"
+                        loading="lazy"
+                    >
+
+                {% else %}
+
+                    <img
+                        class="notification-avatar"
+                        src="{{ url_for('static', filename='images/default.png') }}"
+                        alt="Profil"
+                        loading="lazy"
+                    >
+
+                {% endif %}
+                    {% if actor %}
+                    <span class="presence-indicator{% if actor.is_online %} is-online{% endif %}"
+                        data-presence-user-id="{{ actor.id }}"
+                        {% if not actor.is_online %}hidden{% endif %}
+                        aria-label="En ligne"></span>
+                    {% endif %}
+                </div>
+
+
+                <div class="notification-content">
+
+                    <p>
+
+                        <strong>
+                            {{ profile.name if profile else 'InkSocial' }}
+                        </strong>
+
+                        {{ item.content }}
+
+                    </p>
+
+                    <span class="notification-time">
+
+                        Hier à
+                        {{ notification_dates[item.id].strftime('%H:%M') }}
+
+                    </span>
+
+                </div>
+
+
+                {% if target and target.image %}
+
+                    <div class="notification-preview">
+
+                        <img
+                            src="{{ url_for('static', filename='uploads/' ~ target.image) }}"
+                            alt="Publication concernée"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                {% endif %}
+
+
+                <div class="notification-actions">
+
+                    {% if not item.is_read %}
+
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'notification.mark_notification_read',
+                                notification_id=item.id
+                            ) }}"
+                        >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                            <button
+                                type="submit"
+                                class="notification-action"
+                                title="Marquer comme lu"
+                            >
+                                <i class="fa-solid fa-check"></i>
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'notification.delete_notification',
+                            notification_id=item.id
+                        ) }}"
+                    >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <button
+                            type="submit"
+                            class="notification-action delete-action"
+                            title="Supprimer"
+                        >
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+        {% endfor %}
+
+        {% endif %}
+
+
+        <!-- ======================================
+             PLUS ANCIENNES
+        ======================================= -->
+
+        {% if older_notifications %}
+
+        <div class="section-title">
+
+            <span>PLUS ANCIENNES</span>
+
+            <span class="section-count">
+                {{ older_notifications|length }}
+            </span>
+
+        </div>
+
+
+        {% for item in older_notifications %}
+
+            {% set actor = item.actor %}
+            {% set profile = actor.profile if actor else none %}
+            {% set target = notification_posts.get(item.target_id) %}
+
+            <article class="notification {{ 'unread' if not item.is_read else '' }}"
+                     data-notification-url="{{ url_for('notification.open_notification', notification_id=item.id) }}"
+                     role="link" tabindex="0">
+
+                <div class="notification-icon {{ item.type }}">
+
+                    <i class="fa-solid {{ get_notification_icon(item.type) }}"></i>
+
+                </div>
+
+
+                <div class="notification-avatar-wrapper presence-avatar">
+                {% if profile and profile.avatar %}
+
+                    <img
+                        class="notification-avatar"
+                        src="{{ url_for('static', filename='uploads/' ~ profile.avatar) }}"
+                        alt="{{ profile.name }}"
+                        loading="lazy"
+                    >
+
+                {% else %}
+
+                    <img
+                        class="notification-avatar"
+                        src="{{ url_for('static', filename='images/default.png') }}"
+                        alt="Profil"
+                        loading="lazy"
+                    >
+
+                {% endif %}
+                    {% if actor %}
+                    <span class="presence-indicator{% if actor.is_online %} is-online{% endif %}"
+                        data-presence-user-id="{{ actor.id }}"
+                        {% if not actor.is_online %}hidden{% endif %}
+                        aria-label="En ligne"></span>
+                    {% endif %}
+                </div>
+
+
+                <div class="notification-content">
+
+                    <p>
+
+                        <strong>
+                            {{ profile.name if profile else 'InkSocial' }}
+                        </strong>
+
+                        {{ item.content }}
+
+                    </p>
+
+                    <span class="notification-time">
+
+                        {{ notification_dates[item.id].strftime('%d/%m/%Y à %H:%M') }}
+
+                    </span>
+
+                </div>
+
+
+                {% if target and target.image %}
+
+                    <div class="notification-preview">
+
+                        <img
+                            src="{{ url_for('static', filename='uploads/' ~ target.image) }}"
+                            alt="Publication concernée"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                {% endif %}
+
+
+                <div class="notification-actions">
+
+                    {% if not item.is_read %}
+
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'notification.mark_notification_read',
+                                notification_id=item.id
+                            ) }}"
+                        >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                            <button
+                                type="submit"
+                                class="notification-action"
+                                title="Marquer comme lu"
+                            >
+
+                                <i class="fa-solid fa-check"></i>
+
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'notification.delete_notification',
+                            notification_id=item.id
+                        ) }}"
+                    >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <button
+                            type="submit"
+                            class="notification-action delete-action"
+                            title="Supprimer"
+                        >
+
+                            <i class="fa-regular fa-trash-can"></i>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+        {% endfor %}
+
+        {% endif %}
+
+
+        <!-- ======================================
+             AUCUN RÉSULTAT
+        ======================================= -->
+
+        {% if not notifications %}
+
+            <div class="notification-empty">
+
+                <div class="empty-icon">
+
+                    <i class="fa-regular fa-bell-slash"></i>
+
+                </div>
+
+                {% if search_query %}
+
+                    <h3>Aucun résultat</h3>
+
+                    <p>
+                        Aucune notification ne correspond à votre recherche.
+                    </p>
+
+                {% elif active_filter == 'unread' %}
+
+                    <h3>Aucune notification non lue</h3>
+
+                    <p>
+                        Vous avez consulté toutes vos notifications.
+                    </p>
+
+                {% elif active_filter == 'mentions' %}
+
+                    <h3>Aucune mention</h3>
+
+                    <p>
+                        Vous n'avez pas encore été mentionné.
+                    </p>
+
+                {% else %}
+
+                    <h3>Aucune notification</h3>
+
+                    <p>
+                        Les activités liées à votre compte apparaîtront ici.
+                    </p>
+
+                {% endif %}
+
+                <a
+                    href="{{ url_for('notification.notification_view') }}"
+                    class="empty-link"
+                >
+                    Voir toutes les notifications
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- ==========================================
+         FIN
+    =========================================== -->
+
+    {% if notifications %}
+
+        <div class="notifications-end">
+
+            <div class="end-icon">
+
+                <i class="fa-solid fa-check"></i>
+
+            </div>
+
+            <h3>Vous êtes à jour</h3>
+
+            <p>
+                Vous avez consulté toutes les notifications affichées.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</main>
+
+<script>
+    const bindNotificationCards = (root = document) => {
+        root.querySelectorAll('[data-notification-url]').forEach((card) => {
+            const openNotification = () => {
+                window.location.href = card.dataset.notificationUrl;
+            };
+
+            card.addEventListener('click', (event) => {
+                if (!event.target.closest('button, form, a')) openNotification();
+            });
+
+            card.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openNotification();
+                }
+            });
+        });
+    };
+
+    const refreshNotifications = async () => {
+        const currentPage = document.querySelector('.notifications-page');
+        const listUrl = currentPage?.dataset.realtimeNotificationsUrl;
+        if (!currentPage || !listUrl || document.activeElement?.matches('.notification-search input')) {
+            return;
+        }
+
+        try {
+            const response = await fetch(listUrl, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            });
+            if (!response.ok) return;
+
+            const updatedDocument = new DOMParser().parseFromString(
+                await response.text(),
+                'text/html'
+            );
+            const updatedPage = updatedDocument.querySelector('.notifications-page');
+            if (!updatedPage) return;
+
+            currentPage.replaceWith(updatedPage);
+            bindNotificationCards(updatedPage);
+        } catch (_) {
+            // Le cycle suivant réessaiera automatiquement.
+        }
+    };
+
+    bindNotificationCards();
+    window.setInterval(refreshNotifications, 5000);
+
+</script>
+
+{% endblock content %}

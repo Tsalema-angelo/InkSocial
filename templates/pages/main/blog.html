@@ -1,0 +1,81 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<section class="info-page">
+
+    <div class="container">
+
+        <header class="info-hero">
+            <p class="info-kicker">Ressources</p>
+            <h1>Journal de la communauté</h1>
+            <p>
+                {% if total %}
+                    {{ total }} publication{{ "s" if total != 1 else "" }}
+                    {% if recherche %}pour « {{ recherche }} »{% endif %}.
+                {% else %}
+                    Les créations publiées par les membres apparaîtront ici.
+                {% endif %}
+            </p>
+        </header>
+
+        <form class="info-filters" method="get" action="{{ url_for('main.blog_view') }}">
+            <label>
+                <span>Recherche</span>
+                <input type="search" name="q" value="{{ recherche }}" placeholder="Texte ou lieu d'une création">
+            </label>
+            <button type="submit">Chercher</button>
+            <a class="info-filters__link" href="{{ lien_publier }}">
+                {% if connecte %}Publier une création{% else %}Se connecter pour publier{% endif %}
+            </a>
+        </form>
+
+        {% if articles %}
+        <div class="info-cards">
+            {% for article in articles %}
+            <article class="info-card">
+                {% if article.photo %}
+                <img src="{{ url_for('static', filename=article.photo) }}" alt="{{ article.titre }}">
+                {% endif %}
+                <div>
+                    <p class="info-kicker">{{ article.date or "Date inconnue" }}</p>
+                    <h3>{{ article.titre }}</h3>
+                    <p>{{ article.texte }}</p>
+                    <a href="{{ article.lien }}">
+                        Voir le profil de {{ article.auteur }}
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        {% if nombre_pages > 1 %}
+        <nav class="info-pager" aria-label="Pages du journal">
+            {% if numero_page > 1 %}
+            <a href="{{ url_for('main.blog_view', page=numero_page - 1, q=recherche or none) }}">Précédent</a>
+            {% endif %}
+            <span>Page {{ numero_page }} / {{ nombre_pages }}</span>
+            {% if numero_page < nombre_pages %}
+            <a href="{{ url_for('main.blog_view', page=numero_page + 1, q=recherche or none) }}">Suivant</a>
+            {% endif %}
+        </nav>
+        {% endif %}
+
+        {% else %}
+        <p class="info-empty">
+            {% if recherche %}
+                Aucune publication ne contient « {{ recherche }} ».
+                <a href="{{ url_for('main.blog_view') }}">Voir tout le journal</a>
+            {% else %}
+                Le journal est encore vide.
+                <a href="{{ lien_publier }}">Publier la première création</a>
+            {% endif %}
+        </p>
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,161 @@
+@use "../utils/variables" as v;
+
+// ========================================
+// ANIMATIONS GLOBALES ET EFFETS DE SCROLL
+// ========================================
+
+html {
+    scroll-behavior: smooth;
+}
+
+@keyframes ink-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes ink-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ink-fade-down {
+    from {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ink-scale-in {
+    from {
+        opacity: 0;
+        transform: scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+// La classe est ajoutée par un petit script dans le <head> :
+// les éléments ne sont masqués que si JavaScript est actif.
+.js-animations {
+
+    [data-reveal] {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+            opacity .7s cubic-bezier(.22, 1, .36, 1),
+            transform .7s cubic-bezier(.22, 1, .36, 1);
+        transition-delay: var(--reveal-delay, 0ms);
+        will-change: opacity, transform;
+    }
+
+    [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .flash-message {
+        animation: ink-fade-down .45s ease both;
+    }
+
+    .cookie-banner {
+        animation: ink-fade-up .55s .15s ease both;
+    }
+
+    .map-link i {
+        transition: transform .25s ease;
+    }
+
+    .map-link:hover i,
+    .map-link:focus-visible i {
+        transform: translateY(-2px) scale(1.1);
+    }
+}
+
+// Barre de progression du défilement
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1100;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, v.$color-gold-dark, v.$color-gold-light);
+    box-shadow: 0 0 12px rgba(v.$color-gold, .55);
+    transition: width .1s linear;
+}
+
+// Bouton « remonter en haut »
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 900;
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(v.$color-gold, .45);
+    border-radius: 50%;
+    background: rgba(v.$color-black-light, .92);
+    color: v.$color-gold-light;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition:
+        opacity .3s ease,
+        transform .3s ease,
+        visibility .3s ease,
+        background .3s ease;
+
+    &:hover,
+    &:focus-visible {
+        background: rgba(v.$color-gold, .16);
+    }
+
+    &.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+// Respect des préférences d'accessibilité
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js-animations [data-reveal] {
+        opacity: 1;
+        transform: none;
+    }
+}

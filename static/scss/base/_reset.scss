@@ -1,0 +1,82 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+body {
+
+        background:
+        radial-gradient(
+            circle at 80% 10%,
+            rgba(199,154,74,.06),
+            transparent 30%
+        ),
+        var(--black);
+
+    color: var(--text);
+
+    font-family: "Inter", sans-serif;
+
+    line-height: 1.6;
+
+    overflow-x: hidden;
+}
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(
+            rgba(255,255,255,.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 4px 4px;
+
+    opacity: .3;
+
+    z-index: -1;
+
+}
+
+img {
+
+    display: block;
+    max-width: 100%;
+    
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    
+    font-family: inherit;
+}
+
+button {
+
+    border: 0;
+    cursor: pointer;
+}
+

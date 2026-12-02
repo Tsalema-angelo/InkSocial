@@ -1,0 +1,28 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+<div class="auth-page">
+    <section class="auth-form-section">
+        <div class="auth-form-container">
+            {% if invalid %}
+                <div class="form-header">
+                    <span class="form-label">LIEN INVALIDE</span>
+                    <h2>Confirmation indisponible</h2>
+                    <p>Ce lien a expiré ou a déjà été utilisé.</p>
+                </div>
+                <p class="register-link"><a href="{{ url_for('auth.resend_verification_view') }}">Renvoyer un e-mail de confirmation</a></p>
+            {% else %}
+                <div class="form-header">
+                    <span class="form-label">SÉCURITÉ</span>
+                    <h2>Confirmer votre e-mail</h2>
+                    <p>Confirmez que vous contrôlez cette adresse pour activer votre compte.</p>
+                </div>
+                <form class="login-form" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="submit-btn"><span>Confirmer mon adresse</span><span class="arrow"><i class="fa-solid fa-check"></i></span></button>
+                </form>
+            {% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}

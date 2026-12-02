@@ -1,0 +1,132 @@
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+
+
+        .create-post {
+
+            margin-bottom: 20px;
+            
+            padding: 15px;
+            
+            border: 1px solid rgba(255,255,255,.09);
+            
+            border-radius: 12px;
+            
+            background: v.$color-black;
+
+            &:hover {
+            border-color: rgba(223, 169, 76, 0.178);
+        }
+
+            .create-top {
+
+                display: flex;
+                
+                align-items: center;
+                
+                gap: 10px;
+                
+                
+                img {
+                
+                    height: 50px;
+                    width: 50px;
+                    
+                    object-fit: cover;
+                    
+                    border: 1px solid v.$color-gold-dark;
+                    
+                    border-radius: 50%;
+                }
+
+                
+                .create-input {
+
+                    flex: 1;
+                    
+                    height: 40px;
+                    
+                    padding: 0 14px;
+                    
+                    border: 1px solid rgba(255,255,255,.09);
+                    
+                    border-radius: 22px;
+                    
+                    background: #0b0b0b;
+                    
+                    color: #777;
+                    
+                    text-align: left;
+                    
+                    font-size: v.$font-size-lg;
+                    
+                    transition: .25s;
+                    
+                    
+                    &:hover {
+                        
+                        border-color: v.$color-gold-dark;
+                        
+                        color: v.$color-white;
+                    }
+                }
+
+            }
+
+            .create-actions {
+                
+                display: grid;
+                
+                grid-template-columns:1fr 1fr 1fr;
+    
+                gap: 15px;
+                
+                margin-top: 12px;
+                
+                padding-top: 11px;
+                
+                border-top: 1px solid rgba(255,255,255,.09);
+                
+                button {
+
+                    height: 34px;
+                    
+                    border: 1px solid #77777742;
+                    
+                    border-radius: 6px;
+                    
+                    background: transparent;
+                    
+                    color: #888;
+                    
+                    font-size: v.$font-size-xl;
+                    
+                    transition: .25s;
+                    
+                    
+                    &:hover {
+                        
+                        border-color: v.$color-gold;
+                        
+                        background: rgba(226, 163, 53, 0.089);
+                        
+                        color: v.$color-gold-light;
+                    }
+                    
+                }
+
+                span {
+
+                    color: v.$color-gold;
+                    margin-right: 5px;
+
+                }
+            }
+        
+        }
+
+
+
+
+

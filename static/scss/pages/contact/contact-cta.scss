@@ -1,0 +1,527 @@
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+
+
+.contact-cta {
+
+    padding:100px 0;
+
+    .container{
+        @include m.container;
+
+        .cta-box {
+
+            position: relative;
+            overflow: hidden;
+            padding:70px;
+            background:linear-gradient(135deg,#15110a,#0e0e0e);
+            border:1px solid rgba(v.$color-gold, .2);
+            border-radius:10px;
+
+            .cta-content {
+            
+                position: relative;
+
+                z-index: 2;
+
+                max-width: 620px;
+
+                .section-label{
+                
+                    gap: 8px;
+                    color: v.$color-gold;
+                    font-size: 18px;
+                    font-weight: bold;
+                    letter-spacing: 2px;
+
+                }
+
+                h2{
+
+                    margin-top: 18px;
+
+                    color: v.$color-white;
+
+                    font-size: clamp(38px, 5vw, 60px);
+
+                    line-height: 1;
+
+                    letter-spacing: -2px;
+
+                    
+                    strong {
+
+                        color: v.$color-gold;
+                        font-weight:bold;
+
+                    }
+
+                }
+
+                
+                p {
+
+                    max-width: 520px;
+
+                    margin:20px 0px;
+
+                    color: v.$color-muted;
+
+                    font-size: 18px;
+
+                    line-height: 1.8;
+                }
+
+                .btn {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 10px;
+                    min-height: 42px;
+                    border-radius: 10px;
+                    border: 1px solid transparent;
+                    font-size: 18px;
+                    font-weight: bold;
+                    transition: .3s ease;
+                    cursor: pointer;
+                    padding: 10px 32px;
+
+                }
+
+                .btn-gold {
+                    background:
+                    linear-gradient(135deg,v.$color-gold-light,v.$color-gold
+                    );
+                    box-shadow:0 8px 25px rgba(199,154,74,.15);
+                    color: #251d10;
+
+                    &:hover{
+                        transform: translateY(-3px);
+                        box-shadow:0 14px 35px rgba(199,154,74,.3);
+                    }
+                }
+
+            }
+
+            .cta-decoration {
+
+                position: absolute;
+
+                right: 60px;
+                top: 50%;
+
+                transform: translateY(-50%);
+
+                width: 260px;
+                height: 260px;
+
+                border: 1px solid rgba(v.$color-gold, 0.2);
+           
+                border-radius: 50%;
+
+                @include m.flex-center;
+
+                &::before {
+
+                    content: "";
+
+                    position: absolute;
+
+                    width: 180px;
+                    height: 180px;
+
+                    border:1px solid rgba(v.$color-gold, .2);
+
+                    border-radius: 50%;
+                }
+
+                span {
+
+                    color: rgba(v.$color-gold, 0.6);
+
+                    font-family: Verdana, Geneva, Tahoma, sans-serif;
+
+                    font-size: 60px;
+
+                    font-weight: bold;
+
+                    letter-spacing: 5px;
+                }
+
+            }
+
+        }
+
+    }
+
+}
+
+
+
+
+
+
+/* =========================================
+   RESPONSIVE — CONTACT CTA
+========================================= */
+
+/* Grands écrans : 1621px et plus */
+@media (min-width: 1621px) {
+
+    .contact-cta {
+        padding: 110px 0;
+
+        .container {
+            .cta-box {
+                padding: 85px;
+
+                .cta-content {
+                    max-width: 700px;
+
+                    h2 {
+                        font-size: clamp(60px, 4vw, 72px);
+                    }
+
+                    p {
+                        max-width: 580px;
+                        font-size: 19px;
+                    }
+                }
+
+                .cta-decoration {
+                    right: 100px;
+                    width: 300px;
+                    height: 300px;
+
+                    &::before {
+                        width: 215px;
+                        height: 215px;
+                    }
+
+                    span {
+                        font-size: 70px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+/* Écrans jusqu'à 1620px */
+@media (max-width: 1620px) {
+
+    .contact-cta {
+        padding: 90px 30px;
+
+        .container {
+            .cta-box {
+                padding: 60px;
+
+                .cta-content {
+                    max-width: 58%;
+
+                    h2 {
+                        font-size: clamp(38px, 4.5vw, 56px);
+                        line-height: 1.08;
+                        letter-spacing: -1.5px;
+                    }
+
+                    p {
+                        max-width: 500px;
+                        font-size: 17px;
+                        line-height: 1.75;
+                    }
+
+                    .btn {
+                        font-size: 16px;
+                    }
+                }
+
+                .cta-decoration {
+                    right: 45px;
+                    width: 230px;
+                    height: 230px;
+
+                    &::before {
+                        width: 160px;
+                        height: 160px;
+                    }
+
+                    span {
+                        font-size: 52px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+/* Laptops et petits ordinateurs */
+@media (max-width: 1200px) {
+
+    .contact-cta {
+        padding: 75px 25px;
+
+        .container {
+            .cta-box {
+                padding: 45px;
+
+                .cta-content {
+                    max-width: 62%;
+
+                    .section-label {
+                        font-size: 15px;
+                        letter-spacing: 1.5px;
+                    }
+
+                    h2 {
+                        margin-top: 16px;
+                        font-size: clamp(36px, 4.5vw, 48px);
+                        letter-spacing: -1px;
+                        line-height: 1.12;
+                    }
+
+                    p {
+                        margin: 18px 0;
+                        font-size: 16px;
+                        line-height: 1.7;
+                    }
+
+                    .btn {
+                        padding: 11px 24px;
+                        font-size: 15px;
+                    }
+                }
+
+                .cta-decoration {
+                    right: 30px;
+                    width: 190px;
+                    height: 190px;
+
+                    &::before {
+                        width: 135px;
+                        height: 135px;
+                    }
+
+                    span {
+                        font-size: 43px;
+                        letter-spacing: 4px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+/* Tablettes */
+@media (max-width: 768px) {
+
+    .contact-cta {
+        padding: 60px 22px;
+
+        .container {
+            .cta-box {
+                padding: 38px 30px;
+
+                .cta-content {
+                    max-width: 100%;
+
+                    .section-label {
+                        font-size: 14px;
+                        letter-spacing: 1.3px;
+                    }
+
+                    h2 {
+                        max-width: 500px;
+                        font-size: clamp(34px, 6vw, 44px);
+                        line-height: 1.15;
+                        letter-spacing: -1px;
+                    }
+
+                    p {
+                        max-width: 480px;
+                        font-size: 16px;
+                        line-height: 1.7;
+                    }
+
+                    .btn {
+                        min-height: 46px;
+                        padding: 11px 22px;
+                        font-size: 15px;
+                    }
+                }
+
+                .cta-decoration {
+                    right: 20px;
+                    top: auto;
+                    bottom: 20px;
+                    transform: none;
+                    width: 120px;
+                    height: 120px;
+                    opacity: 0.55;
+
+                    &::before {
+                        width: 85px;
+                        height: 85px;
+                    }
+
+                    span {
+                        font-size: 30px;
+                        letter-spacing: 2px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+/* Téléphones */
+@media (max-width: 480px) {
+
+    .contact-cta {
+        padding: 45px 16px;
+
+        .container {
+            .cta-box {
+                padding: 30px 22px;
+                border-radius: 9px;
+
+                .cta-content {
+                    max-width: 100%;
+
+                    .section-label {
+                        display: flex;
+                        align-items: center;
+                        flex-wrap: wrap;
+                        gap: 7px;
+                        font-size: 12px;
+                        letter-spacing: 1px;
+                        line-height: 1.6;
+                    }
+
+                    h2 {
+                        margin-top: 15px;
+                        font-size: clamp(30px, 8vw, 38px);
+                        line-height: 1.17;
+                        letter-spacing: -0.7px;
+                        overflow-wrap: break-word;
+                    }
+
+                    p {
+                        margin: 16px 0 20px;
+                        font-size: 15px;
+                        line-height: 1.75;
+                    }
+
+                    .btn {
+                        display: inline-flex;
+                        max-width: 100%;
+                        min-height: 46px;
+                        padding: 11px 17px;
+                        gap: 8px;
+                        font-size: 14px;
+                        text-align: center;
+                        flex-wrap: wrap;
+                    }
+                }
+
+                .cta-decoration {
+                    right: 12px;
+                    bottom: 12px;
+                    width: 82px;
+                    height: 82px;
+                    opacity: 0.3;
+                    pointer-events: none;
+
+                    &::before {
+                        width: 58px;
+                        height: 58px;
+                    }
+
+                    span {
+                        font-size: 22px;
+                        letter-spacing: 1px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+/* Très petits téléphones : 300px à 360px */
+@media (max-width: 360px) {
+
+    .contact-cta {
+        padding: 35px 12px;
+
+        .container {
+            .cta-box {
+                padding: 25px 16px;
+
+                .cta-content {
+                    .section-label {
+                        font-size: 11px;
+                        letter-spacing: 0.8px;
+                    }
+
+                    h2 {
+                        font-size: 29px;
+                        letter-spacing: -0.5px;
+                    }
+
+                    p {
+                        font-size: 14px;
+                        line-height: 1.7;
+                    }
+
+                    .btn {
+                        width: 100%;
+                        padding: 11px 10px;
+                        gap: 7px;
+                        font-size: 13px;
+                    }
+                }
+
+                .cta-decoration {
+                    right: 8px;
+                    bottom: 8px;
+                    width: 65px;
+                    height: 65px;
+                    opacity: 0.22;
+
+                    &::before {
+                        width: 45px;
+                        height: 45px;
+                    }
+
+                    span {
+                        font-size: 18px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+/* Appareils tactiles */
+@media (hover: none) {
+
+    .contact-cta {
+        .container {
+            .cta-box {
+                .cta-content {
+                    .btn-gold:hover {
+                        transform: none;
+                    }
+                }
+            }
+        }
+    }
+}

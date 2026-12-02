@@ -1,0 +1,199 @@
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+
+.messenger {
+    width: 100%;
+    height: calc(100vh - 190px);
+    min-height: 500px;
+    display: grid;
+    grid-template-columns:
+        330px
+        minmax(400px, 1fr)
+        280px;
+    overflow: hidden;
+    background: v.$color-black;
+
+    border:
+        1px solid v.$color-border;
+
+    border-radius: 10px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+
+
+    .conversation-sidebar {
+        min-height: 0;
+        min-width: 0;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: #0d0d0d;
+        border-right:
+        1px solid v.$color-border;
+
+        .conversation-header {
+
+            height: 78px;
+            
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            
+            padding: 0 18px;
+            
+            border-bottom:
+            1px solid v.$color-border;
+
+            h2 {
+                
+                color: v.$color-white;
+                
+                font-size: 25px;
+            }
+
+            span {
+
+                color: v.$color-muted;
+                
+                font-size: 15px;
+            }
+
+            .icon-button {
+                width: 45px;
+                height: 45px;
+                @include m.flex-center();
+                border:
+                1px solid
+                rgba(200, 155, 76, 0.25);
+                border-radius: 10px;
+                background:
+                rgba(200, 155, 76, 0.08);
+                color: v.$color-gold;
+                transition: 0.2s ease;
+                font-size: 22px;
+
+                &:hover{
+                    background: rgba(230, 166, 56, 0.281);
+                    border-color: rgba(200, 155, 76, 0.45);
+                }
+            }
+            
+        }
+
+        .conversation-search {
+
+            height: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 12px;
+            background: #141414;
+            border:
+            1px solid v.$color-border;
+            border-radius: 10px;
+            color: v.$color-muted;
+            margin: 15px;
+            font-size: 20px;
+
+            input {
+
+                width: 100%;
+                border: 0;
+                outline: 0;
+                background: transparent;
+                color: v.$color-white;
+                font-size: 15px;
+
+                &::placeholder{
+                    color: #5e5b56;
+                }
+
+            }
+                
+        }
+
+        .conversation-filter {
+
+            display: flex;
+            gap: 5px;
+            padding: 10px;
+
+            .filter-button {
+
+                padding: 10px 10px;
+                border: 1px solid transparent;
+                color: #fff;
+                background: transparent;
+                border-radius: 10px;
+                font-size: 20px;
+                font-weight: bold;
+                transition: 0.25s ease;
+
+                &:hover{
+                    border-color: #e0a134;
+                    background: rgba(224, 197, 42, 0.171);
+                }
+            }
+
+            .active{
+                border-color: #e0a134;
+                background: rgba(224, 197, 42, 0.171);
+            }
+
+        }
+
+        .conversation-list{
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+
+            &::-webkit-scrollbar{
+                width: 5px;
+            }
+
+            &::-webkit-scrollbar-track{
+                background: transparent;
+            }
+
+            &::-webkit-scrollbar-thumb{
+                background: #292929;
+                border-radius: 10px;
+
+                &:hover{
+                    background: v.$color-gold-dark;
+                }
+            }
+
+            .conversation-item {
+
+                width: 100%;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 13px 15px;
+                background: transparent;
+                border-left:
+                2px solid transparent;
+                text-align: left;
+                transition: 0.2s ease;
+
+                &:hover{
+                    background: #141414;
+                }
+            }
+
+            .active{
+                background:linear-gradient(
+                    90deg,
+                    rgba(200, 155, 76, 0.11),
+                    rgba(200, 154, 76, 0.164)
+                );
+
+               border-left-color:v.$color-gold;
+            }
+        }
+    }
+}

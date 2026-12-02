@@ -1,0 +1,735 @@
+
+{% extends "layouts/base.html" %}
+
+{% block title %}Messagerie | InkSocial{% endblock %}
+
+{% block content %}
+
+<main class="messages-page">
+
+    <section
+        class="messages-container{% if conversation_active %} has-active-conversation{% endif %}"
+        aria-label="Messagerie InkSocial"
+        data-message-conversation="{{ conversation_active.id if conversation_active else '' }}"
+        data-current-user="{{ user_connecte.id }}"
+        data-message-conversations='{{ conversations|map(attribute="id")|list|tojson }}'
+        data-realtime-conversation-url="{{ url_for('message.realtime_conversation', conversation_id=conversation_active.id) if conversation_active else '' }}"
+        data-realtime-list-url="{{ url_for('message.message_view', q=recherche) }}"
+    >
+
+        <!-- LISTE DES CONVERSATIONS -->
+
+        <aside class="messages-sidebar">
+
+            <header class="messages-sidebar__header">
+                <div class="messages-sidebar__heading">
+                    <div>
+                        <span class="messages-eyebrow">INKSOCIAL</span>
+                        <h1>Messages</h1>
+                    </div>
+
+                    <span class="messages-count">
+                        {{ conversations|length }}
+                    </span>
+                </div>
+
+                <p>Retrouvez vos conversations avec la communauté InkSocial.</p>
+
+                {% if nombre_non_lus > 0 %}
+                    <p class="messages-unread-summary" data-realtime-unread-summary>
+                        {{ nombre_non_lus }} message(s) non lu(s)
+                    </p>
+                {% endif %}
+            </header>
+
+
+            <!-- RECHERCHE -->
+
+            <form
+                class="messages-search"
+                method="GET"
+                action="{{ url_for('message.message_view') }}"
+                role="search"
+            >
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ recherche }}"
+                    placeholder="Rechercher un client ou un tatoueur..."
+                    aria-label="Rechercher un membre ou une conversation"
+                    maxlength="100"
+                >
+
+                {% if recherche %}
+                    <a
+                        href="{{ url_for('message.message_view') }}"
+                        class="messages-search__clear"
+                        aria-label="Effacer la recherche"
+                    >
+                        &times;
+                    </a>
+                {% endif %}
+            </form>
+
+            <a
+                class="messages-find-member"
+                href="{{ url_for('search.search_list_view', type='client') }}"
+            >
+                <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                Trouver un client à contacter
+            </a>
+
+            <!-- CONTACTS -->
+
+            <div class="messages-contacts">
+
+                <div class="messages-contacts__heading">
+                    <h2>Conversations</h2>
+                    <span>{{ conversations|length }}</span>
+                </div>
+
+                {% if conversations %}
+
+                    <nav
+                        class="messages-contacts__list"
+                        aria-label="Liste des conversations"
+                    >
+
+                        {% for conv in conversations %}
+
+                            {% set contact = conv.autre_utilisateur(user_connecte.id) %}
+
+                            {% if contact %}
+
+                                {% set profil = contact.profile|default(none, true) %}
+
+                                {% set nom = (
+                                    profil.pseudo
+                                    if profil and profil.pseudo
+                                    else (contact.email or 'Utilisateur')
+                                ) %}
+
+                                {% set avatar = (
+                                    profil.avatar
+                                    if profil and profil.avatar
+                                    else none
+                                ) %}
+
+                                {% set dernier = conv.dernier_message_visible|default(none, true) %}
+
+                                {% set non_lus = compteurs_non_lus.get(conv.id, 0) %}
+
+                                <div class="messages-contact-wrapper" data-conversation-id="{{ conv.id }}">
+
+                                    <a
+                                        href="{{ url_for(
+                                            'message.conversation_view',
+                                            conversation_id=conv.id
+                                        ) }}"
+                                        class="messages-contact{% if conversation_active and conversation_active.id == conv.id %} active{% endif %}"
+                                    >
+
+                                        <div class="messages-contact__avatar presence-avatar">
+                                            {% if avatar %}
+                                                <img
+                                                    src="{{ url_for('static', filename='uploads/' ~ avatar) }}"
+                                                    alt="Photo de {{ nom }}"
+                                                    loading="lazy"
+                                                >
+                                            {% else %}
+                                                <img
+                                                    src="{{ url_for('static', filename='images/default.png') }}"
+                                                    alt="Avatar par défaut"
+                                                    loading="lazy"
+                                                >
+                                            {% endif %}
+                                            <span class="presence-indicator{% if contact.is_online %} is-online{% endif %}"
+                                                data-presence-user-id="{{ contact.id }}"
+                                                {% if not contact.is_online %}hidden{% endif %}
+                                                aria-label="En ligne"></span>
+                                        </div>
+
+                                        <div class="messages-contact__content">
+
+                                            <div class="messages-contact__top">
+                                                <h3>{{ nom }}</h3>
+
+                                                {% if dernier and dernier.date_locale %}
+                                                    <time data-last-message-time datetime="{{ dernier.date_locale.isoformat() }}">
+                                                        {{ dernier.date_locale.strftime('%H:%M') }}
+                                                    </time>
+                                                {% endif %}
+                                            </div>
+
+                                            <div class="messages-contact__bottom">
+                                                {% if dernier %}
+                                                    <p data-last-message>
+                                                        {% if dernier.expediteur_id == user_connecte.id %}
+                                                            <span class="messages-contact__you">Vous :</span>
+                                                        {% endif %}
+
+                                                        {{ dernier.apercu|truncate(45, true, '...') }}
+                                                    </p>
+                                                {% else %}
+                                                    <p class="messages-contact__empty" data-last-message>
+                                                        Commencez la conversation
+                                                    </p>
+                                                {% endif %}
+                                            </div>
+
+                                            <span class="messages-chat__unread-count" data-conversation-unread data-count="{{ non_lus }}" {% if non_lus == 0 %}hidden{% endif %}>
+                                                {{ non_lus if non_lus < 100 else '99+' }}
+                                            </span>
+
+                                        </div>
+                                    </a>
+
+                                    <!-- SUPPRIMER LA CONVERSATION -->
+
+                                    <form
+                                        class="messages-contact__delete-form"
+                                        method="POST"
+                                        action="{{ url_for(
+                                            'message.supprimer_conversation',
+                                            conversation_id=conv.id
+                                        ) }}"
+                                        onsubmit="return confirm('Supprimer cette conversation de votre boîte de réception ?');"
+                                    >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button
+                                            type="submit"
+                                            class="messages-contact__delete"
+                                            aria-label="Supprimer la conversation avec {{ nom }}"
+                                            title="Supprimer la conversation"
+                                        >
+                                            <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </nav>
+
+                {% else %}
+
+                    <div class="messages-empty-list">
+                        <h3>
+                            {% if recherche %}
+                                Aucun résultat
+                            {% else %}
+                                Aucune conversation
+                            {% endif %}
+                        </h3>
+
+                        <p>
+                            {% if recherche %}
+                                Aucun contact ne correspond à « {{ recherche }} ».
+                            {% else %}
+                                Commencez à discuter avec un membre d'InkSocial.
+                            {% endif %}
+                        </p>
+
+                        {% if recherche %}
+                            <a href="{{ url_for('message.message_view') }}">
+                                Voir toutes les conversations
+                            </a>
+                        {% endif %}
+                    </div>
+
+                {% endif %}
+
+                <!-- NOUVELLES DISCUSSIONS (clients et tatoueurs) -->
+
+                {% if recherche and nouveaux_contacts %}
+
+                    <div class="messages-new-contacts">
+
+                        <div class="messages-contacts__heading">
+                            <h2>Nouvelles discussions</h2>
+                            <span>{{ nouveaux_contacts|length }}</span>
+                        </div>
+
+                        {% for contact in nouveaux_contacts %}
+                            {% set profil = contact.profile|default(none, true) %}
+
+                            <a
+                                href="{{ url_for('message.nouvelle_conversation', user_id=contact.id) }}"
+                                class="messages-new-contact"
+                            >
+                                {% if profil and profil.avatar %}
+                                    <img
+                                        class="messages-new-contact__avatar"
+                                        src="{{ url_for('static', filename='uploads/' ~ profil.avatar) }}"
+                                        alt=""
+                                    >
+                                {% else %}
+                                    <span class="messages-new-contact__avatar messages-new-contact__avatar--placeholder">
+                                        <i class="fa-solid fa-user" aria-hidden="true"></i>
+                                    </span>
+                                {% endif %}
+
+                                <span class="messages-new-contact__info">
+                                    <strong>{{ profil.pseudo if profil and profil.pseudo else contact.email }}</strong>
+                                    <small>
+                                        {% if profil and profil.est_tatoueur %}
+                                            Tatoueur
+                                        {% else %}
+                                            Client
+                                        {% endif %}
+                                    </small>
+                                </span>
+
+                                <i class="fa-solid fa-paper-plane messages-new-contact__icon" aria-hidden="true"></i>
+                            </a>
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <footer class="messages-sidebar__footer">
+                <span class="messages-status-dot" aria-hidden="true"></span>
+                <p>Votre communauté InkSocial</p>
+            </footer>
+
+        </aside>
+
+        <!-- DISCUSSION -->
+
+        <section class="messages-chat" aria-label="Conversation sélectionnée">
+
+            {% if conversation_active %}
+
+                {% set contact = contact_user %}
+
+                {% set profil_contact = contact_profile %}
+
+                {% set nom_contact = (
+                    profil_contact.pseudo
+                    if profil_contact and profil_contact.pseudo
+                    else (contact.email if contact else 'Utilisateur')
+                ) %}
+
+                {% set avatar_contact = (
+                    profil_contact.avatar
+                    if profil_contact and profil_contact.avatar
+                    else none
+                ) %}
+
+                <!-- EN-TÊTE -->
+
+                <header class="messages-chat__header">
+
+                    <a
+                        href="{{ url_for('message.message_view') }}"
+                        class="messages-mobile-back"
+                    >
+                        &#8592; Messages
+                    </a>
+
+                    <div class="messages-chat__user">
+
+                        <div class="messages-chat__avatar presence-avatar">
+                            {% if avatar_contact %}
+                                <img
+                                    src="{{ url_for('static', filename='uploads/' ~ avatar_contact) }}"
+                                    alt="Photo de {{ nom_contact }}"
+                                >
+                            {% else %}
+                                <img
+                                    src="{{ url_for('static', filename='images/default.png') }}"
+                                    alt="Avatar par défaut"
+                                >
+                            {% endif %}
+                            <span class="presence-indicator{% if contact and contact.is_online %} is-online{% endif %}"
+                                data-presence-user-id="{{ contact.id }}"
+                                {% if not contact or not contact.is_online %}hidden{% endif %}
+                                aria-label="En ligne"></span>
+                        </div>
+
+                        <div class="messages-chat__identity">
+                            <h2>{{ nom_contact }}</h2>
+                            <p>Membre InkSocial</p>
+                        </div>
+
+                    </div>
+
+                    <div class="messages-chat__actions">
+                        {% if contact and profil_contact %}
+                            <a
+                                href="{{ url_for(
+                                    'profil.profil_public',
+                                    user_id=contact.id
+                                ) }}"
+                                class="messages-chat__profile-link"
+                            >
+                                Voir le profil
+                            </a>
+                        {% endif %}
+                    </div>
+
+                </header>
+
+                <!-- HISTORIQUE -->
+
+                <div
+                    class="messages-chat__body"
+                    id="messages-chat-body"
+                    role="log"
+                    aria-label="Historique des messages"
+                    aria-live="polite"
+                >
+
+                    <div class="messages-date-divider">
+                        <span>Conversation</span>
+                    </div>
+
+                    {% if messages %}
+
+                        <div class="messages-history">
+
+                            {% set dernier_envoye = namespace(id=none) %}
+
+                            {% for item in messages %}
+                                {% if item.expediteur_id == user_connecte.id %}
+                                    {% set dernier_envoye.id = item.id %}
+                                {% endif %}
+                            {% endfor %}
+
+                            {% for msg in messages %}
+
+                                {% set date_msg = msg.date_locale %}
+
+                                {% if date_msg %}
+                                    {% set jour_msg = date_msg.date() %}
+
+                                    {% if loop.first %}
+                                        {% set afficher_jour = true %}
+                                    {% else %}
+                                        {% set precedente = messages[loop.index0 - 1].date_locale %}
+                                        {% set afficher_jour = (
+                                            not precedente
+                                            or jour_msg != precedente.date()
+                                        ) %}
+                                    {% endif %}
+
+                                    {% if afficher_jour %}
+                                        <div class="messages-day">
+                                            <span>
+                                                {% if jour_msg == aujourd_hui %}
+                                                    Aujourd'hui
+                                                {% elif jour_msg == hier %}
+                                                    Hier
+                                                {% else %}
+                                                    {{ date_msg.strftime('%d/%m/%Y') }}
+                                                {% endif %}
+                                            </span>
+                                        </div>
+                                    {% endif %}
+                                {% endif %}
+
+                                <article
+                                    class="message-row{% if msg.expediteur_id == user_connecte.id %} message-row--sent{% else %} message-row--received{% endif %}"
+                                    data-message-id="{{ msg.id }}"
+                                >
+
+                                    {% if msg.expediteur_id != user_connecte.id %}
+                                        <div class="message-row__avatar presence-avatar">
+                                            {% if avatar_contact %}
+                                                <img
+                                                    src="{{ url_for('static', filename='uploads/' ~ avatar_contact) }}"
+                                                    alt=""
+                                                    loading="lazy"
+                                                >
+                                            {% else %}
+                                                <img
+                                                    src="{{ url_for('static', filename='images/default.png') }}"
+                                                    alt=""
+                                                    loading="lazy"
+                                                >
+                                            {% endif %}
+                                            <span class="presence-indicator{% if contact and contact.is_online %} is-online{% endif %}"
+                                                data-presence-user-id="{{ contact.id }}"
+                                                {% if not contact or not contact.is_online %}hidden{% endif %}
+                                                aria-label="En ligne"></span>
+                                        </div>
+                                    {% endif %}
+
+                                    <div class="message-row__content">
+
+                                        <div class="message-bubble{% if msg.est_supprime %} message-bubble--deleted{% endif %}">
+                                            {% if msg.est_supprime %}
+                                                <p>
+                                                    <i class="fas fa-ban" aria-hidden="true"></i>
+                                                    Ce message a été supprimé.
+                                                </p>
+                                            {% else %}
+                                                {% if msg.contenu %}
+                                                <p>{{ msg.contenu }}</p>
+                                                {% endif %}
+                                                {% if msg.image %}
+                                                <a
+                                                    class="message-image"
+                                                    href="{{ url_for('static', filename='uploads/messages/' ~ msg.image) }}"
+                                                    target="_blank"
+                                                    rel="noopener"
+                                                >
+                                                    <img
+                                                        src="{{ url_for('static', filename='uploads/messages/' ~ msg.image) }}"
+                                                        alt="Image envoyée dans la conversation"
+                                                        loading="lazy"
+                                                    >
+                                                </a>
+                                                {% endif %}
+                                            {% endif %}
+                                        </div>
+
+                                        {% if msg.est_modifie and not msg.est_supprime %}
+                                            <small class="message-edited">Modifié</small>
+                                        {% endif %}
+
+                                        <div class="message-meta">
+                                            {% if date_msg %}
+                                                <time datetime="{{ date_msg.isoformat() }}">
+                                                    {{ date_msg.strftime('%H:%M') }}
+                                                </time>
+                                            {% endif %}
+
+                                            {% if msg.expediteur_id == user_connecte.id %}
+                                                <span class="message-meta__status">
+                                                    {% if msg.lu %}
+                                                        Lu
+                                                    {% else %}
+                                                        Envoyé
+                                                    {% endif %}
+                                                </span>
+                                            {% endif %}
+                                        </div>
+
+                                        <!-- ACTIONS DU DERNIER MESSAGE ENVOYÉ -->
+
+                                        {% if msg.expediteur_id == user_connecte.id
+                                              and msg.id == dernier_envoye.id
+                                              and not msg.est_supprime %}
+
+                                            <div class="message-actions">
+
+                                                {% if msg.contenu %}
+                                                <details class="message-actions__edit">
+                                                    <summary>
+                                                        <i class="fas fa-pen" aria-hidden="true"></i>
+                                                        <span>Modifier</span>
+                                                    </summary>
+
+                                                    <form
+                                                        method="POST"
+                                                        action="{{ url_for(
+                                                            'message.modifier_dernier_message',
+                                                            message_id=msg.id
+                                                        ) }}"
+                                                        class="message-edit-form"
+                                                    >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                        <label for="modifier-{{ msg.id }}">
+                                                            Modifier votre message
+                                                        </label>
+
+                                                        <textarea
+                                                            id="modifier-{{ msg.id }}"
+                                                            name="contenu"
+                                                            maxlength="5000"
+                                                            required
+                                                        >{{ msg.contenu }}</textarea>
+
+                                                        <button
+                                                            type="submit"
+                                                            class="message-edit-form__save"
+                                                        >
+                                                            Enregistrer
+                                                        </button>
+                                                    </form>
+                                                </details>
+                                                {% endif %}
+
+                                                <form
+                                                    method="POST"
+                                                    action="{{ url_for(
+                                                        'message.supprimer_dernier_message',
+                                                        message_id=msg.id
+                                                    ) }}"
+                                                    class="message-actions__delete-form"
+                                                    onsubmit="return confirm('Supprimer ce message ?');"
+                                                >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                    <button
+                                                        type="submit"
+                                                        class="message-actions__delete"
+                                                    >
+                                                        <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                                                        <span>Supprimer</span>
+                                                    </button>
+                                                </form>
+
+                                            </div>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </article>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="messages-chat-empty">
+                            <div class="messages-chat-empty__icon" aria-hidden="true">
+                                &#9993;
+                            </div>
+
+                            <h3>Votre conversation commence ici</h3>
+
+                            <p>
+                                Envoyez un premier message à {{ nom_contact }}.
+                            </p>
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- ENVOI -->
+
+                <footer class="messages-chat__composer">
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'message.conversation_view',
+                            conversation_id=conversation_active.id
+                        ) }}"
+                        class="messages-composer"
+                        enctype="multipart/form-data"
+                    >
+
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <div class="messages-composer__input">
+                            <label class="messages-image-picker" for="message-image" title="Joindre une image">
+                                <i class="fa-solid fa-image" aria-hidden="true"></i>
+                                <span class="sr-only">Joindre une image</span>
+                            </label>
+                            <input
+                                class="messages-image-picker__input"
+                                type="file"
+                                name="image"
+                                id="message-image"
+                                accept="image/jpeg,image/png,image/webp"
+                            >
+                            <textarea
+                                name="contenu"
+                                id="message-input"
+                                placeholder="Écrivez votre message..."
+                                rows="1"
+                                maxlength="5000"
+                                aria-label="Votre message"
+                            ></textarea>
+                        </div>
+
+                        <p class="messages-image-preview" id="message-image-preview" hidden></p>
+
+                        <div class="messages-composer__footer">
+                            <p class="messages-composer__hint">
+                                JPG, PNG ou WEBP · 5 Mo maximum.
+                            </p>
+
+                            <button type="submit" class="messages-send-button">
+                                <span>Envoyer</span>
+                                <span aria-hidden="true">&#10148;</span>
+                            </button>
+                        </div>
+
+                    </form>
+
+                </footer>
+
+            {% else %}
+
+                <!-- ÉCRAN D'ACCUEIL -->
+
+                <div class="messages-welcome">
+
+                    <div class="messages-welcome__icon" aria-hidden="true">
+                        &#9993;
+                    </div>
+
+                    <span class="messages-eyebrow">
+                        INKSOCIAL MESSAGERIE
+                    </span>
+
+                    <h2>Chaque tatouage raconte une histoire.</h2>
+
+                    <p>
+                        Choisissez une conversation pour reprendre vos échanges.
+                    </p>
+
+                    {% if not conversations %}
+                        <p class="messages-welcome__note">
+                            Vous n'avez pas encore de conversation.
+                        </p>
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </section>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const chatBody = document.getElementById("messages-chat-body");
+    const messageInput = document.getElementById("message-input");
+
+    if (chatBody) {
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    if (messageInput) {
+        messageInput.addEventListener("input", function () {
+            this.style.height = "auto";
+            this.style.height = Math.min(this.scrollHeight, 140) + "px";
+        });
+
+        messageInput.addEventListener("keydown", function (event) {
+            if (
+                event.key === "Enter" &&
+                !event.shiftKey &&
+                !event.isComposing
+            ) {
+                event.preventDefault();
+
+                if (this.value.trim() !== "") {
+                    this.closest("form").requestSubmit();
+                }
+            }
+        });
+    }
+});
+</script>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="{{ url_for('static', filename='js/message_realtime.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,610 @@
+ 
+{% extends "layouts/base_admin.html" %}
+{% from "components/pagination.html" import render_pagination %}
+{% from "components/location.html" import carte %}
+
+{% block title %}Vérification des tatoueurs | InkSocial{% endblock %}
+
+{% block content %}
+
+<main class="admin-main">
+
+    <!-- TOPBAR -->
+    <header class="admin-topbar">
+        <div class="admin-breadcrumb">
+            <span>Administration</span>
+            <b>/</b>
+            <strong>Vérification des tatoueurs</strong>
+        </div>
+
+        <div class="admin-topbar__actions">
+
+            <div class="admin-profile" data-admin-profile-menu>
+                
+                <div class="admin-avatar admin-avatar--top presence-avatar">
+                    {{ utilisateur.profile.name[0]|upper if utilisateur.profile and utilisateur.profile.name else "A" }}
+                    <span class="presence-indicator{% if utilisateur.is_online %} is-online{% endif %}"
+                        data-presence-user-id="{{ utilisateur.id }}" {% if not utilisateur.is_online %}hidden{% endif %}
+                        aria-label="En ligne"></span>
+                </div>
+
+                <div class="admin-profile__info">
+                    <strong>Administrateur</strong>
+                    <span>Super Admin</span>
+                </div>
+
+                <button type="button" class="admin-profile__more" aria-label="Ouvrir les options administrateur"
+                    aria-expanded="false" data-admin-profile-menu-button>•••</button>
+
+                <div class="admin-profile-menu" hidden data-admin-profile-menu-panel>
+                    <a href="{{ url_for('profil.profil_view') }}">
+                        <i class="fa-regular fa-user"></i> Mon profil
+                    </a>
+                    <a href="{{ url_for('profil.edit_profil') }}">
+                        <i class="fa-regular fa-pen-to-square"></i> Modifier mon profil
+                    </a>
+                    <a href="{{ url_for('admin.transfer_admin') }}" class="admin-profile-menu__transfer">
+                        <i class="fa-solid fa-shield-halved"></i> Changer d'administrateur
+                    </a>
+                    <a href="{{ url_for('setting.setting_list_view') }}">
+                        <i class="fa-solid fa-lock"></i> Sécurité du compte
+                    </a>
+                    <form class="logout-form" method="POST" action="{{ url_for('auth.logout_view') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="admin-profile-menu__logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Déconnexion</button></form>
+                </div>
+            </div>
+
+
+        </div>
+
+    </header>
+
+    <div class="admin-content admin-verification-page">
+
+        <!-- EN-TÊTE -->
+        <section class="verification-header">
+            <div>
+                <p class="admin-eyebrow">GESTION DES PROFESSIONNELS</p>
+                <h1>Vérification des tatoueurs</h1>
+                <p class="verification-header__description">
+                    Examinez les demandes et vérifiez les informations des artistes avant de leur attribuer le badge officiel.
+                </p>
+            </div>
+
+            <div class="verification-total">
+                <div class="verification-total__icon">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+
+                <div>
+                    <strong>{{ demandes|length }}</strong>
+                    <span>Demandes reçues</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECHERCHE ET FILTRES -->
+        <section class="verification-toolbar">
+
+            <form method="GET"
+                  action="{{ url_for('verification.administration') }}"
+                  class="verification-filters">
+
+                <label class="verification-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        name="q"
+                        value="{{ request.args.get('q', '') }}"
+                        placeholder="Nom, pseudo ou studio..."
+                        aria-label="Rechercher une demande">
+                </label>
+
+                <select name="statut" aria-label="Filtrer par statut">
+                    <option value="">Tous les statuts</option>
+
+                    <option value="en_attente"
+                        {% if request.args.get('statut') == 'en_attente' %}selected{% endif %}>
+                        En attente
+                    </option>
+
+                    <option value="acceptee"
+                        {% if request.args.get('statut') == 'acceptee' %}selected{% endif %}>
+                        Acceptées
+                    </option>
+
+                    <option value="refusee"
+                        {% if request.args.get('statut') == 'refusee' %}selected{% endif %}>
+                        Refusées
+                    </option>
+                </select>
+
+                <button type="submit" class="verification-filter-button">
+                    <i class="fa-solid fa-filter"></i>
+                    Filtrer
+                </button>
+
+                <a href="{{ url_for('verification.administration') }}"
+                   class="verification-reset"
+                   aria-label="Réinitialiser les filtres">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </a>
+
+            </form>
+
+        </section>
+
+        <!-- MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="verification-alerts">
+                    {% for category, message in messages %}
+                        <div class="verification-alert verification-alert--{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- LISTE DES DEMANDES -->
+        <section class="admin-panel verification-panel">
+
+            <div class="verification-panel__header">
+                <div>
+                    <h2>Liste des demandes</h2>
+                    <p>Consultez les dossiers envoyés par les artistes.</p>
+                </div>
+
+                <span class="verification-count">
+                    {{ demandes|length }} résultat(s)
+                </span>
+            </div>
+
+            <div class="verification-table-wrapper">
+
+                <table class="verification-table">
+
+                    <thead>
+                        <tr>
+                            <th>ARTISTE</th>
+                            <th>STUDIO</th>
+                            <th>ACTIVITÉ</th>
+                            <th>DATE</th>
+                            <th>STATUT</th>
+                            <th class="verification-actions-heading">ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for demande in demandes %}
+
+                            <tr>
+
+                                <!-- ARTISTE -->
+                                <td>
+                                    <div class="verification-artist">
+
+                                        {% if demande.profile.avatar %}
+                                            <img
+                                                class="verification-artist__photo"
+                                                src="{{ url_for('static', filename='uploads/' ~ demande.profile.avatar) }}"
+                                                alt="Photo de {{ demande.profile.name }}">
+                                        {% else %}
+                                            <div class="verification-artist__avatar">
+                                                {{ demande.profile.name[:2]|upper }}
+                                            </div>
+                                        {% endif %}
+
+                                        <div class="verification-artist__info">
+                                            <strong>{{ demande.profile.name }}</strong>
+                                            <span>@{{ demande.profile.pseudo }}</span>
+                                        </div>
+
+                                    </div>
+                                </td>
+
+                                <!-- STUDIO -->
+                                <td>
+                                    <span class="verification-studio">
+                                        {{ demande.nom_studio or 'Non renseigné' }}
+                                    </span>
+                                </td>
+
+                                <!-- ACTIVITÉ -->
+                                <td>
+                                    <span class="verification-activity">
+                                        {{ demande.type_activite or 'Non renseignée' }}
+                                    </span>
+                                </td>
+
+                                <!-- DATE -->
+                                <td class="verification-date">
+                                    {% if demande.date_demande_locale %}
+                                        {{ demande.date_demande_locale.strftime('%d/%m/%Y') }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+
+                                <!-- STATUT -->
+                                <td>
+                                    {% if demande.statut == 'en_attente' %}
+                                        <span class="verification-status verification-status--pending">
+                                            <i></i> En attente
+                                        </span>
+
+                                    {% elif demande.statut == 'acceptee' %}
+                                        <span class="verification-status verification-status--accepted">
+                                            <i></i> Acceptée
+                                        </span>
+
+                                    {% else %}
+                                        <span class="verification-status verification-status--refused">
+                                            <i></i> Refusée
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <!-- ACTIONS -->
+                                <td>
+                                    <div class="verification-actions">
+
+                                        <a
+                                            href="#demande-{{ demande.id }}"
+                                            class="verification-action"
+                                            title="Consulter le dossier"
+                                            aria-label="Consulter le dossier">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </a>
+
+                                        <a
+                                            href="{{ url_for('verification.modifier_demande', demande_id=demande.id) }}"
+                                            class="verification-action"
+                                            title="Modifier la demande"
+                                            aria-label="Modifier la demande de {{ demande.profile.name }}">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </a>
+
+                                        <form
+                                            method="POST"
+                                            action="{{ url_for('verification.supprimer_demande', demande_id=demande.id) }}"
+                                            onsubmit="return confirm('Supprimer définitivement cette demande de vérification ? Cette action est irréversible.');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                            <button
+                                                type="submit"
+                                                class="verification-action"
+                                                title="Supprimer définitivement"
+                                                aria-label="Supprimer définitivement la demande de {{ demande.profile.name }}">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </form>
+
+                                        {% if demande.statut == 'en_attente' %}
+                                            <a
+                                                href="#decision-{{ demande.id }}"
+                                                class="verification-action"
+                                                title="Traiter la demande"
+                                                aria-label="Traiter la demande">
+                                                <i class="fa-solid fa-check-double"></i>
+                                            </a>
+                                        {% endif %}
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+                                <td colspan="6">
+                                    <div class="verification-empty">
+                                        <i class="fa-solid fa-folder-open"></i>
+                                        <strong>Aucune demande trouvée</strong>
+                                        <span>
+                                            Essayez une autre recherche ou réinitialisez les filtres.
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <footer class="verification-panel__footer">
+                <span>{{ demandes|length }} demande(s) affichée(s)</span>
+            </footer>
+
+        </section>
+
+        <!-- DÉTAILS DES DEMANDES -->
+        {% for demande in demandes %}
+
+            <section class="admin-panel verification-detail"
+                     id="demande-{{ demande.id }}">
+
+                <div class="verification-detail__header">
+                    <div>
+                        <p class="admin-eyebrow">DOSSIER N° {{ demande.id }}</p>
+                        <h2>{{ demande.profile.name }}</h2>
+                        <span>@{{ demande.profile.pseudo }}</span>
+                    </div>
+
+                    <a href="{{ url_for('verification.administration') }}"
+                       class="verification-close">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        Retour à la liste
+                    </a>
+                </div>
+
+                <!-- INFORMATIONS -->
+                <div class="verification-detail__section">
+                    <h3>
+                        <i class="fa-solid fa-user"></i>
+                        Informations professionnelles
+                    </h3>
+
+                    <div class="verification-info-grid">
+
+                        <div>
+                            <span>Nom du studio</span>
+                            <strong>{{ demande.nom_studio or 'Non renseigné' }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Type d'activité</span>
+                            <strong>{{ demande.type_activite or 'Non renseigné' }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Formation</span>
+                            <strong>{{ demande.formation or 'Non renseignée' }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Expérience</span>
+                            <strong>{{ demande.profile.annees_experience }} an(s)</strong>
+                        </div>
+
+                        <div>
+                            <span>Localisation</span>
+                            <strong>
+                                {{ carte(
+                                    adresse=demande.profile.address,
+                                    localisation=demande.profile.localisation,
+                                    libelle=demande.profile.localisation or 'Non renseignée'
+                                ) }}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Date de demande</span>
+                            <strong>
+                                {{ demande.date_demande_locale.strftime('%d/%m/%Y à %H:%M') }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="verification-description">
+                        <span>Description de l'activité</span>
+                        <p>{{ demande.description }}</p>
+                    </div>
+                </div>
+
+                <!-- HYGIÈNE -->
+                <div class="verification-detail__section">
+                    <h3>
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Hygiène et sécurité
+                    </h3>
+
+                    <div class="verification-hygiene">
+
+                        <span class="{{ 'is-valid' if demande.materiel_sterile else 'is-invalid' }}">
+                            <i class="fa-solid {{ 'fa-circle-check' if demande.materiel_sterile else 'fa-circle-xmark' }}"></i>
+                            Matériel stérile
+                        </span>
+
+                        <span class="{{ 'is-valid' if demande.aiguilles_usage_unique else 'is-invalid' }}">
+                            <i class="fa-solid {{ 'fa-circle-check' if demande.aiguilles_usage_unique else 'fa-circle-xmark' }}"></i>
+                            Aiguilles à usage unique
+                        </span>
+
+                        <span class="{{ 'is-valid' if demande.respect_hygiene else 'is-invalid' }}">
+                            <i class="fa-solid {{ 'fa-circle-check' if demande.respect_hygiene else 'fa-circle-xmark' }}"></i>
+                            Respect de l'hygiène
+                        </span>
+
+                    </div>
+                </div>
+
+                <!-- DOCUMENTS -->
+                <div class="verification-detail__section">
+                    <h3>
+                        <i class="fa-solid fa-lock"></i>
+                        Documents confidentiels
+                    </h3>
+
+                    <div class="verification-documents">
+
+                        {% if demande.piece_identite %}
+                            <a
+                                href="{{ url_for('verification.document', demande_id=demande.id, type_document='identite') }}"
+                                target="_blank"
+                                rel="noopener">
+                                <i class="fa-solid fa-id-card"></i>
+                                Pièce d'identité — recto
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        {% endif %}
+
+                        {% if demande.piece_identite_verso %}
+                            <a
+                                href="{{ url_for('verification.document', demande_id=demande.id, type_document='identite_verso') }}"
+                                target="_blank"
+                                rel="noopener">
+                                <i class="fa-solid fa-id-card"></i>
+                                Pièce d'identité — verso
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        {% endif %}
+
+                        {% if demande.photo_studio %}
+                            <a
+                                href="{{ url_for('verification.document', demande_id=demande.id, type_document='studio') }}"
+                                target="_blank"
+                                rel="noopener">
+                                <i class="fa-solid fa-store"></i>
+                                Photo du studio
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        {% endif %}
+
+                        {% if demande.certificat %}
+                            <a
+                                href="{{ url_for('verification.document', demande_id=demande.id, type_document='certificat') }}"
+                                target="_blank"
+                                rel="noopener">
+                                <i class="fa-solid fa-certificate"></i>
+                                Certificat
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        {% endif %}
+
+                    </div>
+                </div>
+
+                <!-- PORTFOLIO -->
+                <div class="verification-detail__section">
+
+                    <h3>
+                        <i class="fa-solid fa-images"></i>
+                        Portfolio ({{ demande.portfolio|length if demande.portfolio else 0 }} photos)
+                    </h3>
+
+                    {% if demande.portfolio %}
+
+                        <div class="verification-portfolio">
+
+                            {% for photo in demande.portfolio %}
+
+                                <a
+                                    href="{{ url_for('verification.document', demande_id=demande.id, type_document='portfolio', index=loop.index0) }}"
+                                    target="_blank"
+                                    rel="noopener">
+
+                                    <img
+                                        src="{{ url_for('verification.document', demande_id=demande.id, type_document='portfolio', index=loop.index0) }}"
+                                        alt="Photo du portfolio {{ loop.index }}"
+                                        loading="lazy">
+
+                                </a>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <p class="verification-empty-text">Aucune photo disponible.</p>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- MOTIF DE REFUS -->
+                {% if demande.statut == 'refusee' and demande.motif_refus %}
+
+                    <div class="verification-refusal">
+                        <strong>Motif du refus</strong>
+                        <p>{{ demande.motif_refus }}</p>
+                    </div>
+
+                {% endif %}
+
+                <!-- DÉCISION -->
+                {% if demande.statut == 'en_attente' %}
+
+                    <div class="verification-detail__section"
+                         id="decision-{{ demande.id }}">
+
+                        <h3>
+                            <i class="fa-solid fa-gavel"></i>
+                            Décision administrative
+                        </h3>
+
+                        <div class="verification-decision">
+
+                            <!-- ACCEPTER -->
+                            <form
+                                method="POST"
+                                action="{{ url_for('verification.decision', demande_id=demande.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                <input type="hidden"
+                                       name="statut"
+                                       value="acceptee">
+
+                                <button type="submit"
+                                        class="verification-accept-button">
+                                    <i class="fa-solid fa-check"></i>
+                                    Accepter la demande
+                                </button>
+
+                            </form>
+
+                            <!-- REFUSER -->
+                            <form
+                                method="POST"
+                                action="{{ url_for('verification.decision', demande_id=demande.id) }}"
+                                class="verification-refuse-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                <input type="hidden"
+                                       name="statut"
+                                       value="refusee">
+
+                                <label for="motif-{{ demande.id }}">
+                                    Motif du refus obligatoire
+                                </label>
+
+                                <textarea
+                                    id="motif-{{ demande.id }}"
+                                    name="motif_refus"
+                                    placeholder="Expliquez la raison du refus..."
+                                    maxlength="2000"
+                                    required></textarea>
+
+                                <button type="submit"
+                                        class="verification-refuse-button">
+                                    <i class="fa-solid fa-xmark"></i>
+                                    Refuser la demande
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        {% endfor %}
+
+    </div>
+
+    {{ render_pagination(pagination, 'verification.administration', pagination_args) }}
+
+</main>
+
+{% endblock content %}

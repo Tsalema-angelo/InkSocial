@@ -1,0 +1,511 @@
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+
+.services-section {
+    background: v.$color-black;
+
+    .container{
+        @include m.container;
+
+        
+        .section-heading {
+            max-width: 700px;
+            margin-bottom: 55px;
+
+            .section-label{
+                color: v.$color-gold;
+                font-size: 18px;
+                font-weight: bold;
+                letter-spacing: 2px;
+            }
+            
+            h2 {
+                
+                color: v.$color-white;
+                font-size: clamp(32px, 4vw, 48px);
+                line-height: 1.15;
+                letter-spacing: -1px;
+                
+                span {
+                    color: v.$color-gold;
+                }
+            }
+        
+            p {
+                max-width: 600px;
+                margin-top: 18px;
+                color: v.$color-muted;
+                font-size: 20px;
+            }
+
+        }
+
+        .services-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+            
+            .service-card {
+                position: relative;
+
+                padding: 30px;
+
+                overflow: hidden;
+
+                background: v.$color-border;
+
+                border: 1px solid v.$color-gold-dark;
+
+                border-radius: 16px;
+
+                .service-number {
+                    position: absolute;
+
+                    top: 22px;
+                    right: 25px;
+
+                    color: rgba(v.$color-gold-light, 0.3);
+
+                    font-size: 15px;
+
+                    font-weight: bold;
+
+                    letter-spacing: 1px;
+                }
+
+                .service-icon {
+
+                    width: 52px;
+                    height: 52px;
+                    
+                    @include m.flex-center;
+                    
+                    margin-bottom: 24px;
+                    
+                    background: rgba(v.$color-gold, 0.08);
+                    
+                    border: 1px solid rgba(v.$color-gold, 0.16);
+                    
+                    border-radius: 12px;
+                    
+                    color: v.$color-gold-light;
+                    
+                    font-size: 20px;
+                }
+
+                h3 {
+                    color: v.$color-white;
+                    font-size: 25px;
+                }
+
+                p {
+                    min-height: 65px;
+
+                    margin-top: 10px;
+
+                    color: v.$color-muted;
+
+                    font-size: 15px;
+
+                    line-height: 1.7;
+                }
+
+                
+                ul {
+                    display: flex;
+
+                    flex-direction: column;
+
+                    gap: 7px;
+
+                    padding: 0;
+
+                    list-style: none;
+
+                    li {
+                        display: flex;
+
+                        align-items: center;
+
+                        gap: 8px;
+
+                        color: v.$color-white;
+
+                        font-size: 15px;
+
+                        i {
+                            color: v.$color-gold;
+
+                            font-size: 15px;
+                        }
+                    }
+                }
+
+                
+                a {
+                    display: inline-flex;
+
+                    align-items: center;
+
+                    gap: 8px;
+
+                    margin-top: 25px;
+
+                    color: v.$color-gold-light;
+
+                    font-size: 16px;
+
+                    font-weight: bold;
+
+
+                }
+
+            }
+            
+        }
+    }
+
+}
+
+
+
+
+
+/* =========================================
+   RESPONSIVE — SERVICES SECTION
+   Compatible jusqu'à 320px
+========================================= */
+
+.services-section {
+    box-sizing: border-box;
+
+    .container,
+    .services-grid,
+    .service-card {
+        min-width: 0;
+    }
+
+    /* Ordinateurs portables */
+    @media (max-width: 1200px) {
+        .container {
+            .section-heading {
+                margin-bottom: 42px;
+
+                .section-label {
+                    font-size: 16px;
+                }
+
+                h2 {
+                    font-size: clamp(30px, 3.5vw, 42px);
+                }
+
+                p {
+                    font-size: 18px;
+                    line-height: 1.7;
+                }
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+
+                .service-card {
+                    padding: 25px;
+
+                    .service-number {
+                        top: 18px;
+                        right: 20px;
+                        font-size: 14px;
+                    }
+
+                    .service-icon {
+                        width: 48px;
+                        height: 48px;
+                        margin-bottom: 20px;
+                    }
+
+                    h3 {
+                        font-size: 22px;
+                        line-height: 1.35;
+                    }
+
+                    p {
+                        min-height: 0;
+                        font-size: 14px;
+                    }
+
+                    ul {
+                        gap: 9px;
+
+                        li {
+                            align-items: flex-start;
+                            font-size: 14px;
+                            line-height: 1.5;
+
+                            i {
+                                flex-shrink: 0;
+                                margin-top: 3px;
+                            }
+                        }
+                    }
+
+                    a {
+                        margin-top: 20px;
+                        font-size: 14px;
+                    }
+                }
+            }
+        }
+    }
+
+    /* Tablettes */
+    @media (max-width: 768px) {
+        .container {
+            .section-heading {
+                margin-bottom: 32px;
+
+                .section-label {
+                    font-size: 14px;
+                    letter-spacing: 1.5px;
+                }
+
+                h2 {
+                    font-size: clamp(28px, 5vw, 38px);
+                    line-height: 1.2;
+                }
+
+                p {
+                    margin-top: 14px;
+                    font-size: 16px;
+                }
+            }
+
+            .services-grid {
+                gap: 14px;
+
+                .service-card {
+                    padding: 22px;
+
+                    .service-icon {
+                        width: 44px;
+                        height: 44px;
+                        margin-bottom: 17px;
+                        font-size: 18px;
+                    }
+
+                    h3 {
+                        font-size: 20px;
+                    }
+
+                    p {
+                        font-size: 14px;
+                        line-height: 1.65;
+                    }
+
+                    ul {
+                        li {
+                            font-size: 13px;
+                        }
+                    }
+
+                    a {
+                        gap: 6px;
+                        font-size: 13px;
+                        line-height: 1.5;
+                    }
+                }
+            }
+        }
+    }
+
+    /* Téléphones */
+    @media (max-width: 600px) {
+        .container {
+            .section-heading {
+                margin-bottom: 28px;
+
+                .section-label {
+                    font-size: 13px;
+                    letter-spacing: 1px;
+                }
+
+                h2 {
+                    font-size: clamp(27px, 7vw, 35px);
+                    letter-spacing: -0.7px;
+                }
+
+                p {
+                    font-size: 15px;
+                    line-height: 1.7;
+                }
+            }
+
+            .services-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 16px;
+
+                .service-card {
+                    padding: 24px;
+
+                    .service-number {
+                        top: 20px;
+                        right: 22px;
+                    }
+
+                    .service-icon {
+                        width: 48px;
+                        height: 48px;
+                        margin-bottom: 18px;
+                    }
+
+                    h3 {
+                        padding-right: 15px;
+                        font-size: 21px;
+                    }
+
+                    p {
+                        margin-top: 9px;
+                        font-size: 14px;
+                    }
+
+                    ul {
+                        gap: 8px;
+
+                        li {
+                            font-size: 14px;
+                        }
+                    }
+
+                    a {
+                        margin-top: 20px;
+                        font-size: 14px;
+                        overflow-wrap: anywhere;
+                    }
+                }
+            }
+        }
+    }
+
+    /* Petits téléphones */
+    @media (max-width: 380px) {
+        .container {
+            .section-heading {
+                .section-label {
+                    font-size: 12px;
+                }
+
+                h2 {
+                    font-size: 27px;
+                }
+
+                p {
+                    font-size: 14px;
+                }
+            }
+
+            .services-grid {
+                gap: 12px;
+
+                .service-card {
+                    padding: 18px;
+
+                    .service-number {
+                        top: 16px;
+                        right: 16px;
+                        font-size: 12px;
+                    }
+
+                    .service-icon {
+                        width: 42px;
+                        height: 42px;
+                        margin-bottom: 15px;
+                        font-size: 17px;
+                    }
+
+                    h3 {
+                        font-size: 19px;
+                    }
+
+                    p {
+                        font-size: 13px;
+                    }
+
+                    ul {
+                        gap: 7px;
+
+                        li {
+                            gap: 7px;
+                            font-size: 12px;
+
+                            i {
+                                font-size: 12px;
+                            }
+                        }
+                    }
+
+                    a {
+                        font-size: 12px;
+                    }
+                }
+            }
+        }
+    }
+
+    /* Écrans de 320px */
+    @media (max-width: 320px) {
+        .container {
+            .section-heading {
+                h2 {
+                    font-size: 25px;
+                }
+
+                p {
+                    font-size: 13px;
+                }
+            }
+
+            .services-grid {
+                .service-card {
+                    padding: 15px;
+
+                    .service-number {
+                        top: 13px;
+                        right: 13px;
+                        font-size: 11px;
+                    }
+
+                    h3 {
+                        font-size: 18px;
+                    }
+
+                    p {
+                        font-size: 12px;
+                        line-height: 1.65;
+                    }
+
+                    ul {
+                        li {
+                            font-size: 12px;
+                        }
+                    }
+
+                    a {
+                        gap: 5px;
+                        font-size: 11px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Protection contre les débordements */
+.services-section,
+.services-section * {
+    box-sizing: border-box;
+}

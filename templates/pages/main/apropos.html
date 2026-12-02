@@ -1,0 +1,251 @@
+{% extends "layouts/base.html" %}
+
+
+{% block content %}
+
+
+
+<section class="about-hero">
+
+    <div class="hero-background"></div>
+
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <span class="section-label">
+                <i class="fa-solid fa-circle-info"></i>
+                À PROPOS DE INKSOCIAL
+            </span>
+
+            <h1>
+                L'endroit où
+                <span>l'art du tatouage</span>
+                prend vie.
+            </h1>
+
+            <p>
+                InkSocial  est une plateforme sociale dédiée à
+                l'univers du tatouage. Elle permet aux tatoueurs
+                et aux passionnés de partager, découvrir et créer
+                autour de leur passion.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ lien_tatoueurs }}" class="button button-primary">
+                    Découvrir les tatoueurs
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a href="{{ lien_portfolio }}" class="button button-outline">
+                    Explorer le portfolio
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="visual-card visual-card-main">
+
+                <img
+                    src="{{ url_for('static', filename='images/tattoo_logo_anime_pro.gif') }}"
+                    alt="Tatouage artistique"
+                >
+
+                <div class="visual-content">
+
+                    <span>
+                        <i class="fa-solid fa-star"></i>
+                        ART & PASSION
+                    </span>
+
+                    <h3>
+                        Chaque tatouage raconte une histoire.
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="floating-card floating-card-top">
+
+                <i class="fa-solid fa-palette"></i>
+
+                <div>
+                    <strong>{{ styles.texte }}{% if styles.plus %} <i class="fa-solid fa-plus"></i>{% endif %}</strong>
+                    <span>Styles</span>
+                </div>
+
+            </div>
+
+
+            <div class="floating-card floating-card-bottom">
+
+                <div class="online-dot"></div>
+
+                <div>
+                    <strong>{{ tatoueurs.texte }}{% if tatoueurs.plus %} <i class="fa-solid fa-plus"></i>{% endif %}</strong>
+                    <span>Tatoueurs</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<section class="about-intro section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                NOTRE HISTOIRE
+            </span>
+
+            <h2>
+                Plus qu'une plateforme,
+                <span>une communauté.</span>
+            </h2>
+
+            <p>
+                InkSocial a été imaginé pour rapprocher les
+                tatoueurs et les personnes qui aiment l'art du tatouage.
+            </p>
+
+        </div>
+
+
+        <div class="intro-grid">
+
+            <div class="intro-image">
+
+                <img
+                    src="{{ url_for('static', filename=image_histoire) }}"
+                    alt="Création de la communauté"
+                >
+
+                <div class="image-badge">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    <div>
+                        <strong>Art & communauté</strong>
+                        <span>Une passion partagée</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="intro-content">
+
+                <h3>
+                    Donner une nouvelle dimension
+                    à l'univers du tatouage.
+                </h3>
+
+                <p>
+                    Le tatouage est bien plus qu'un dessin sur la peau.
+                    C'est une forme d'expression, une histoire,
+                    une identité et parfois un souvenir.
+                </p>
+
+                <p>
+                    InkSocial rassemble dans un même espace les
+                    tatoueurs, les clients et les passionnés afin
+                    de faciliter les échanges et de mettre en valeur
+                    le travail artistique.
+                </p>
+
+                <p>
+                    Notre objectif est de créer un environnement où
+                    chaque artiste peut présenter son univers,
+                    développer sa communauté et entrer en contact
+                    avec de nouvelles personnes.
+                </p>
+
+
+                <div class="intro-signature">
+
+                    <span class="signature-line"></span>
+
+                    <span>
+                        INKSOCIAL
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<section class="about-cta section">
+
+    <div class="container">
+
+        <div class="cta-card">
+
+            <div class="cta-content">
+
+                <span class="section-label">
+                    REJOIGNEZ-NOUS
+                </span>
+
+                <h2>
+                    Votre histoire mérite
+                    <span>d'être tatouée.</span>
+                </h2>
+
+                <p>
+                    Rejoignez InkSocial et découvrez un nouvel
+                    espace dédié à l'art du tatouage.
+                </p>
+
+                <a href="{{ lien_rejoindre }}" class="button button-primary">
+
+                    {% if utilisateur %}Accéder à la communauté{% else %}Créer mon compte{% endif %}
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <div class="cta-decoration">
+
+                <i class="fa-solid fa-pen-nib"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

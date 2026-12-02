@@ -1,0 +1,155 @@
+
+$admin-sidebar-width: 260px;
+$admin-bg: #0d0d0d;
+$admin-bg-light: #151515;
+$admin-panel: #171717;
+// ========================================
+// COLORS
+// ========================================
+
+$color-black: #000;
+$color-black-light: #252525;
+$color-dark: #292929;
+
+$color-white: #fff;
+$color-gray: #808080;
+$color-gray-light: #ccc;
+$color-muted: #999;
+
+$color-gold: #e0a134;
+$color-gold-light: #e1b96a;
+$color-gold-dark: #8d6619;
+
+$color-red: #e94949;
+$color-danger: #ca2929;
+$color-online: #25d366;
+$color-offline: #777;
+$color-border: rgba(255,255,255,.09);
+
+// ========================================
+// BORDERS
+// ========================================
+
+$border-medium: rgba(255, 255, 255, .10);
+$border-light: rgba(255, 255, 255, .05);
+$color-gold-border: rgba(199, 154, 74, .45);
+
+//
+// FONT SIZE
+//
+
+$font-size-xs: 9px;
+$font-size-sm: 10px;
+$font-size-md: 12px;
+$font-size-lg: 14px;
+$font-size-xl: 16px;
+$font-size-2xl: 18px;
+$font-size-3xl: 20px;
+
+//
+// SPACING
+//
+
+$spacing-xs: 5px;
+$spacing-sm: 10px;
+$spacing-md: 15px;
+$spacing-lg: 20px;
+$spacing-xl: 25px;
+$spacing-2xl: 30px;
+
+
+// ========================================
+// CONTAINER
+// ========================================
+
+$container-width: 1460px;
+$container-width-small: 1200px;
+
+
+// ========================================
+// HERO
+// ========================================
+
+$hero-height: 680px;
+$hero-content-width: 700px;
+
+$hero-title-size: 90px;
+$hero-text-size: 23px;
+
+
+// ========================================
+// STATISTICS
+// ========================================
+
+$statistics-margin-top: -10px;
+$statistics-gap: 18px;
+
+$stat-card-height: 105px;
+$stat-card-padding: 22px;
+$stat-card-gap: 20px;
+
+$stat-icon-size: 50px;
+
+$stat-number-size: 34px;
+$stat-label-size: 12px;
+$stat-description-size: 9px;
+
+
+// ========================================
+// SPACING
+// ========================================
+
+$space-xs: 5px;
+$space-sm: 10px;
+$space-md: 15px;
+$space-lg: 25px;
+$space-xl: 28px;
+
+
+// ========================================
+// RADIUS
+// ========================================
+
+$radius-sm: 8px;
+$radius-md: 10px;
+$radius-lg: 13px;
+$radius-circle: 50%;
+
+
+
+
+
+// ========================================
+// SHADOWS
+// ========================================
+
+$shadow-card: 0 15px 40px rgba(0, 0, 0, .30);
+$shadow-gold: 0 10px 25px rgba(199, 154, 74, .20);
+
+
+// ========================================
+// TRANSITIONS
+// ========================================
+
+$transition-fast: .25s ease;
+$transition-normal: .35s ease;
+
+
+// ========================================
+// BUTTON
+// ========================================
+
+$button-padding-y: 12px;
+$button-padding-x: 22px;
+$button-radius: 8px;
+$button-font-size: 14px;
+$button-font-weight: 600;
+
+
+// ========================================
+// SECTION
+// ========================================
+
+$section-padding-y: 100px;
+$section-title-margin-bottom: 55px;
+$section-description-margin-top: 15px;

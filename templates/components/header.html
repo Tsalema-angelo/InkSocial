@@ -1,0 +1,195 @@
+   
+<header class="topbar">
+
+    <div class="nav-container">
+
+
+        <a href="{{ url_for('main.home_view' ) }}" class="logo-shield">
+            <span class="image">
+                
+                <img src="{{ url_for('static', filename='images/InkSocial.gif') }}"
+                alt="Logo InkSocial">
+
+            </span>
+            <div class="logo">           
+                Ink<span>Social</span>
+            </div>
+        </a>
+
+        
+        <nav class="main-navigation">
+
+            <ul class="top-nav">
+            
+                <li><a class=" {% if page == "accueil" %}active {% else %} link {% endif %}" href="{{ url_for('main.home_view' ) }}"> 
+
+                    <span class="side-icon">
+                        <i class="fa-solid fa-house"></i>
+                    </span>
+                   <span>Accueil </span> 
+
+                </a></li>
+
+
+
+                <li><a class=" {% if page == "apropos" %}active {% else %} link {% endif %}" href="{{ url_for('main.apropos_view' ) }}">
+                    
+                    <span class="side-icon">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </span>
+                    <span>A-propos</span> 
+                
+                </a></li>
+
+
+
+                <li><a class=" {% if page == "services" %}active {% else %} link {% endif %}" href="{{ url_for('main.services_view' ) }}"> 
+
+                    <span class="side-icon">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </span>
+                    <span >Servises </span>
+
+                </a></li>
+
+
+
+                <li><a class=" {% if page == "contact" %}active {% else %} link {% endif %}" href="{{ url_for('main.contact_view' ) }}"> 
+
+                    <span class="side-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </span>
+                    <span >Contact </span>
+
+                </a></li>
+
+            {% if utilisateur %}
+
+                <li><a class=" {% if page == "feed" %}active {% else %} link {% endif %}" href="{{ url_for('feed.feed_view' ) }}" >
+
+                    <span class="side-icon">
+                        <i class="fa-solid fa-house-circle-check"></i>
+                    </span>
+                    <span >Actualité</span> 
+
+                </a></li>
+
+
+                <li>
+                    <a class="mes {% if page == 'message' %}active{% else %}link{% endif %}"
+                        href="{{ url_for('message.message_view') }}">
+
+                        <span class="side-icon">
+                            <i class="fa-solid fa-comment-dots"></i>
+
+                            <b data-realtime-message-count data-count="{{ total_messages_non_lus }}" {% if total_messages_non_lus == 0 %}hidden{% endif %}>
+                                {{ total_messages_non_lus if total_messages_non_lus < 100 else '99+' }}
+                            </b>
+                        </span>
+
+                        <span>Message</span>
+
+                    </a>
+                </li>
+
+                {% if utilisateur and utilisateur.role == "admin" %}
+
+                <li><a class="link" href="{{ url_for('admin.admin_view' ) }}" >
+
+                    <span class="side-icon">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </span>
+                    <span>Dashboard</span>
+
+                </a></li>
+
+                {% endif %}
+
+            {% endif %}  
+
+            </ul>
+            
+        </nav>
+        
+
+        <div class="nav-icones">
+
+            <ul class="liste-icon">
+
+            {% if utilisateur %}
+
+                <li><a class="icon {% if page == "notification" %}active_icon{% endif %}" href="{{ url_for('notification.notification_view' ) }}" >
+
+                    <span class="side-icons">
+                        <i class="fa-solid fa-bell"></i>
+                        <b
+                            class="indique"
+                            data-realtime-notification-count
+                            data-count="{{ total_notifications_non_lues }}"
+                            {% if total_notifications_non_lues == 0 %}hidden{% endif %}
+                        >
+                            {{ total_notifications_non_lues if total_notifications_non_lues < 100 else '99+' }}
+                        </b>
+                    </span>
+                    
+
+                </a></li>
+
+
+                <li><a class=" icon {% if page == "search" %}active_icon{% endif %}" href="{{ url_for('search.search_list_view' ) }}" >
+
+                    <span class="side-icons">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+
+                </a></li>
+
+                <li><a class=" icon {% if page == "setting" %}active_icon{% endif %}" href="{{ url_for('setting.setting_list_view') }}">
+                    
+                    <span class="side-icons">
+                        <i class="fa-solid fa-gear"></i>
+                    </span>
+
+                </a></li>
+
+
+                <li><a class="user-name {% if page == "profil" %}active_icon{% endif %}" href="{{ url_for('profil.profil_view') }}">
+
+                    <span>{{ utilisateur.email | truncate(11, true, '...') }}</span>
+
+                </a></li>
+
+
+                <li><form class="logout-form" method="POST" action="{{ url_for('auth.logout_view') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="logout" type="submit"><span class="side-icon"><i class="fa-solid fa-right-from-bracket"></i></span><span>Déconnexion</span></button>
+                </form></li>
+
+
+            {% else %}
+                    
+
+                <li><a class="btn btn-outline {% if page == "login" %}active{% endif %} " href="{{ url_for('auth.login_view') }}">
+                    
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                    <span>Connexion</span>
+                
+                </a></li>
+                    
+
+                <li><a class="btn btn-gold {% if page == "register" %}active{% endif %}" href="{{ url_for('auth.register_view') }}" >
+                    
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span> Créer mon compte</span>
+                    
+                </a></li>
+
+            {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</header>

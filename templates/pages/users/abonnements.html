@@ -1,0 +1,38 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+<main class="subscription-catalog">
+    <header class="subscription-catalog__header">
+        <div>
+            <span>ABONNEMENTS</span>
+            <h1>Choisissez votre formule</h1>
+            <p>Découvrez les offres actives pour développer votre activité sur InkSocial.</p>
+        </div>
+        <a href="{{ url_for('profil.profil_view') }}" class="subscription-catalog__back">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Retour au profil
+        </a>
+    </header>
+
+    <section class="subscription-catalog__offers" aria-label="Offres d'abonnement disponibles">
+        {% for offre in offres %}
+        <article class="subscription-catalog__offer">
+            <span class="subscription-catalog__icon"><i class="fa-solid fa-crown" aria-hidden="true"></i></span>
+            <h2>{{ offre.nom }}</h2>
+            <p>{{ offre.description or 'Une formule pensée pour accompagner votre activité.' }}</p>
+            <strong>{{ "{:,.0f}".format(offre.prix).replace(",", " ") }} Ar</strong>
+            <span class="subscription-catalog__duration">Valable {{ offre.duree }} jour{{ 's' if offre.duree > 1 else '' }}</span>
+            <span class="subscription-catalog__duration">{{ offre.limite_publications if offre.limite_publications else 'Publications illimitées' }}{% if offre.limite_publications %} publication{{ 's' if offre.limite_publications > 1 else '' }}{% endif %}</span>
+            <a class="subscription-catalog__select" href="{{ url_for('abonement.payer_offre', offre_id=offre.id) }}">
+                Choisir cette formule <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </article>
+        {% else %}
+        <div class="subscription-catalog__empty">
+            <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+            <h2>Aucune offre disponible</h2>
+            <p>Les prochaines formules d'abonnement seront affichées ici.</p>
+        </div>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}

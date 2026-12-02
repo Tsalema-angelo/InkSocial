@@ -1,0 +1,94 @@
+
+<footer class="footer">
+
+    <div class="footer-grid footer-container" >
+
+
+        <div class="footer-brand ">
+
+            <a href="{{ url_for('main.home_view' ) }}" class="logo">
+                <span class="logo-shield">
+                    <img src="{{ url_for('static', filename='images/InkSocial.gif') }}" alt="">
+                </span>
+                <div>           
+                    Ink<span>Social</span>
+                </div>
+            </a>
+
+            <p>
+                La première plateforme dédiée
+                aux passionnés de tatouage.
+            </p>
+
+            <div class="socials">
+                <a href="{{ url_for('main.contact_view', sujet='partnership') }}" aria-label="Contacter InkSocial pour un partenariat"><i class="fa-solid fa-envelope"></i></a>
+                <a href="{{ url_for('main.contact_view') }}" aria-label="Contacter InkSocial"><i class="fa-solid fa-comments"></i></a>
+                <a href="{{ url_for('main.blog_view') }}" aria-label="Voir le journal InkSocial"><i class="fa-solid fa-newspaper"></i></a>
+            </div>
+
+            <address class="footer-contact">
+                <span>Contact de l'équipe</span>
+                <a href="mailto:{{ footer_contact.email }}">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                    {{ footer_contact.email }}
+                </a>
+                {% if footer_contact.telephone %}
+                <a href="tel:{{ footer_contact.telephone_lien }}">
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                    {{ footer_contact.telephone }}
+                </a>
+                {% endif %}
+            </address>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Plateforme</h3>
+
+            <a class=" {% if page == "accueil" %}active{% endif %}" href="{{ url_for('main.home_view' ) }}"{% if page == "accueil" %} aria-current="page"{% endif %}> Accueil </a>
+            <a class=" {% if page == "apropos" %}active{% endif %}" href="{{ url_for('main.apropos_view' ) }}"{% if page == "apropos" %} aria-current="page"{% endif %}> A-propos </a>
+            <a class=" {% if page == "services" %}active{% endif %}" href="{{ url_for('main.services_view' ) }}"{% if page == "services" %} aria-current="page"{% endif %}> Services </a>
+            <a class=" {% if page == "contact" %}active{% endif %}" href="{{ url_for('main.contact_view' ) }}"{% if page == "contact" %} aria-current="page"{% endif %}> Contact </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Ressources</h3>
+
+            <a class="{% if page == 'guide' %}active{% endif %}" href="{{ url_for('main.guide_view') }}"{% if page == 'guide' %} aria-current="page"{% endif %}>Guide</a>
+            <a class="{% if page == 'faq' %}active{% endif %}" href="{{ url_for('main.faq_view') }}"{% if page == 'faq' %} aria-current="page"{% endif %}>FAQ</a>
+            <a class="{% if page == 'blog' %}active{% endif %}" href="{{ url_for('main.blog_view') }}"{% if page == 'blog' %} aria-current="page"{% endif %}>Blog</a>
+            <a class="{% if page == 'conseils' %}active{% endif %}" href="{{ url_for('main.conseils_view') }}"{% if page == 'conseils' %} aria-current="page"{% endif %}>Conseils tatouage</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Légal</h3>
+
+            <a class="{% if page == 'mentions' %}active{% endif %}" href="{{ url_for('main.mentions_view') }}"{% if page == 'mentions' %} aria-current="page"{% endif %}>Mentions légales</a>
+            <a class="{% if page == 'cgu' %}active{% endif %}" href="{{ url_for('main.cgu_view') }}"{% if page == 'cgu' %} aria-current="page"{% endif %}>CGU</a>
+            <a class="{% if page == 'confidentialite' %}active{% endif %}" href="{{ url_for('main.confidentialite_view') }}"{% if page == 'confidentialite' %} aria-current="page"{% endif %}>Confidentialité</a>
+            <a class="{% if page == 'cookies' %}active{% endif %}" href="{{ url_for('main.cookies_view') }}"{% if page == 'cookies' %} aria-current="page"{% endif %}>Cookies</a>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 INKSOCIAL. Tous droits réservés.
+        </p>
+
+    </div>
+
+</footer>
+

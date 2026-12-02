@@ -1,0 +1,149 @@
+
+{% extends "layouts/base.html" %}
+
+{% block title %}Ma vérification | InkSocial{% endblock %}
+
+{% block content %}
+
+<main class="verification-page">
+
+    <div class="status-container">
+
+        <a href="{{ url_for('profil.profil_view') }}"
+           class="verification-back">
+            <i class="fas fa-arrow-left"></i>
+            Retour au profil
+        </a>
+
+        <div class="status-card">
+
+            <div class="status-icon
+                {% if demande and demande.statut == 'acceptee' %}
+                    accepted
+                {% elif demande and demande.statut == 'refusee' %}
+                    rejected
+                {% else %}
+                    pending
+                {% endif %}
+            ">
+
+                {% if demande and demande.statut == 'acceptee' %}
+                    <i class="fas fa-check-circle"></i>
+                {% elif demande and demande.statut == 'refusee' %}
+                    <i class="fas fa-times-circle"></i>
+                {% else %}
+                    <i class="fas fa-clock"></i>
+                {% endif %}
+
+            </div>
+
+
+            <span class="verification-eyebrow">
+                VÉRIFICATION PROFESSIONNELLE
+            </span>
+
+
+            {% if demande and demande.statut == 'acceptee' %}
+
+                <h1>Félicitations !</h1>
+
+                <p>
+                    Votre demande a été acceptée.
+                    Votre profil est maintenant vérifié sur InkSocial.
+                </p>
+
+                <div class="status-label accepted-label">
+                    <i class="fas fa-check-circle"></i>
+                    Tatoueur vérifié
+                </div>
+
+
+            {% elif demande and demande.statut == 'refusee' %}
+
+                <h1>Demande refusée</h1>
+
+                <p>
+                    Votre demande de vérification n'a pas été acceptée.
+                </p>
+
+                {% if demande.motif_refus %}
+                    <div class="refusal-reason">
+                        <strong>Motif du refus :</strong>
+                        <p>{{ demande.motif_refus }}</p>
+                    </div>
+                {% endif %}
+
+                <a href="{{ url_for('verification.demande') }}"
+                   class="btn-submit">
+                    Soumettre une nouvelle demande
+                </a>
+
+
+            {% elif demande and demande.statut == 'en_attente' %}
+
+                <h1>Demande en cours</h1>
+
+                <p>
+                    Votre demande a bien été reçue.
+                    Notre équipe examine actuellement vos documents.
+                </p>
+
+                <div class="status-label pending-label">
+                    <i class="fas fa-hourglass-half"></i>
+                    En attente de vérification
+                </div>
+
+
+            {% else %}
+
+                <h1>Aucune demande</h1>
+
+                <p>
+                    Vous n'avez pas encore envoyé de demande
+                    de vérification professionnelle.
+                </p>
+
+                <a href="{{ url_for('verification.demande') }}"
+                   class="btn-submit">
+                    Commencer ma demande
+                </a>
+
+            {% endif %}
+
+
+            {% if demande %}
+
+                <div class="status-details">
+
+                    <div>
+                        <span>Numéro de demande</span>
+                        <strong>#{{ demande.id }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Date de demande</span>
+                        <strong>
+                            {{ demande.date_demande.strftime('%d/%m/%Y') }}
+                        </strong>
+                    </div>
+
+                    {% if demande.date_verification %}
+                    <div>
+                        <span>Date de décision</span>
+                        <strong>
+                            {{ demande.date_verification.strftime('%d/%m/%Y') }}
+                        </strong>
+                    </div>
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</main>
+
+{% endblock %}

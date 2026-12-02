@@ -1,0 +1,652 @@
+@use "../../utils/variables" as v;
+@use "../../utils/mixins" as m;
+
+
+.info-section {
+
+    position: relative;
+    overflow: hidden;
+    background: rgba(87, 87, 87, 0.192);
+
+    
+    .info-container {
+
+        position: relative;
+        z-index: 2;
+        width:min(calc(100% - 48px), 1450px);
+        margin:0 auto;
+
+        .info-header {
+            text-align: center;
+            margin: 30px 0;
+
+            .info-label {
+                display: inline-block;
+                margin-bottom: 15px;
+                color:v.$color-gold;                
+                font-size: 20px;
+                font-weight: bold;
+                letter-spacing: 2px;
+                
+            }
+
+            
+            h2 {
+                margin-bottom: 20px;
+                color:v.$color-white;
+                font-size:clamp(34px,4vw,52px);
+                line-height: 1.1;
+
+                span {
+
+                    color:v.$color-gold;
+                    display: block;
+
+                }
+
+            }
+
+            
+            p {
+
+                max-width: 650px;
+                margin:0 auto;
+                color:v.$color-muted;
+                font-size: 15px;
+                line-height: 1.8;
+
+            }
+
+        }
+
+        
+        .info-grid {
+
+            display: grid;
+            grid-template-columns:repeat(3, 1fr);
+            gap: 22px;
+
+            
+            .info-card {
+
+                position: relative;
+                min-height: 480px;
+                padding: 32px;
+                overflow: hidden;
+                border: 1px solid v.$color-border;
+                border-radius: 18px;
+                
+                &:hover {
+                    transform:translateY(-8px);
+                    border-color: v.$color-gold;
+                    background:rgba(250, 226, 91, 0.137);
+                    box-shadow:0 25px 60px rgba(241, 229, 61, 0.192);
+                    
+                    .info-icon {
+                        transform:rotate(8deg)scale(1.05);
+                        background:rgba(231,174,78,0.09);
+                    
+                    }  
+                }
+       
+                .info-card-top {
+                    display: flex;
+                    align-items: center;
+                    justify-content:space-between;
+                    margin-bottom: 20px;
+
+                    .info-icon {
+
+                        width: 55px;
+                        height: 55px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border:1px solid rgba(231,174,78,0.55);
+                        border-radius: 50%;
+                        color:v.$color-gold;
+                        background:rgba(231,174,78,0.04);
+                        font-size: 20px;
+        
+                    }
+
+                    .info-number {
+
+                        color:v.$color-muted;
+                        font-size: 20px;
+
+                    }
+                    
+                }
+
+                .info-card-content {
+
+                    position: relative;
+                    z-index: 2;
+
+                    .info-card-label {
+
+                        display: block;
+                        margin-bottom: 10px;
+                        color:v.$color-gold-light;
+                        font-size: 15px;
+                        font-weight: bold;
+                        letter-spacing: 1.5px;
+
+                    }
+
+                    h3 {
+
+                        margin-bottom: 18px;
+                        color:v.$color-white;
+                        font-size: 30px;
+
+                    }
+
+                    
+                    p {
+
+                        color:v.$color-muted;
+                        font-size: 20px;
+                        line-height: 1.8;
+                    }
+
+
+                    .info-link {
+
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 10px;
+                        margin-top: 20px;
+                        border: 1px solid transparent;
+                        padding: 10px 15px;
+                        border-radius: 10px;
+                        color:v.$color-gold-light;
+                        font-size: 15px;
+                        font-weight: 700;
+                        transition:color 0.3s ease,gap 0.3s ease;
+
+                        &:hover {
+                            
+                            border-color: v.$color-gold;
+                            gap: 15px;
+                            color:v.$color-gold;
+
+                        }
+
+                    }
+
+                    
+                    .services-mini {
+
+                        display: grid;
+                        grid-template-columns:repeat(2, 1fr);
+                        gap: 10px;
+                        margin:25px 0;
+
+                        span {
+
+                            padding:9px 10px;
+                            border:1px solid v.$color-white;
+                            border-radius: 6px;
+                            color:#b7c1cc;
+                            background:rgba(255,255,255,0.015);
+                            font-size: 15px;
+
+                            i{
+                                margin-right: 5px;
+                                color: v.$color-gold;
+                                font-style: 20px;
+                            }
+
+                        }
+
+                    }
+
+                    .contact-details {
+
+                        display: flex;
+                        flex-direction: column;
+                        gap: 10px;
+                        margin:22px 0;
+
+                        .contact-item {
+
+                            display: flex;
+
+                            align-items: center;
+
+                            gap: 10px;
+
+                            color:v.$color-white;
+
+                            font-size: 16px;
+
+                            
+                            .contact-symbol {
+
+                                width: 40px;
+                                height: 40px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                border:1px solid rgba(231,174,78,0.35);
+                                border-radius: 50%;
+                                color:v.$color-gold;
+                                font-size: 20px;
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+        .info-bottom {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+            margin: 50px 0px;
+
+            
+            .info-line {
+
+                flex: 1;
+
+                height: 1px;
+
+                background:v.$color-border;
+
+            }
+
+            p {
+
+                color:v.$color-muted;
+
+                font-size: 15px;
+
+                text-align: center;
+
+                white-space: nowrap;
+
+            }
+
+            strong {
+
+                color:v.$color-gold;
+
+                font-weight: bold;
+
+            }
+
+        }
+        
+    }
+
+}
+
+
+
+
+
+/* =========================================
+   RESPONSIVE — INFO SECTION
+========================================= */
+
+.info-section {
+
+    /* Grands écrans et ordinateurs portables */
+    @media (max-width: 1400px) {
+
+        .info-container {
+            width: calc(100% - 40px);
+
+            .info-grid {
+                gap: 18px;
+
+                .info-card {
+                    padding: 25px;
+                    min-height: 460px;
+
+                    .info-card-content {
+
+                        h3 {
+                            font-size: 26px;
+                        }
+
+                        p {
+                            font-size: 17px;
+                        }
+
+                        .services-mini {
+
+                            span {
+                                font-size: 13px;
+                                padding: 9px 8px;
+                            }
+                        }
+
+                        .contact-details {
+
+                            .contact-item {
+                                font-size: 14px;
+                                overflow-wrap: anywhere;
+
+                                .contact-symbol {
+                                    flex-shrink: 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .info-bottom {
+                gap: 18px;
+
+                p {
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+
+    /* Tablettes et écrans moyens */
+    @media (max-width: 1100px) {
+
+        .info-container {
+
+            .info-header {
+
+                h2 {
+                    font-size: clamp(30px, 4vw, 42px);
+                    line-height: 1.2;
+                }
+
+                p {
+                    max-width: 600px;
+                }
+            }
+
+            .info-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+
+                .info-card {
+                    min-width: 0;
+                    min-height: 0;
+                    padding: 25px;
+
+                    .info-card-content {
+
+                        h3 {
+                            font-size: 25px;
+                            line-height: 1.35;
+                        }
+
+                        p {
+                            font-size: 16px;
+                            line-height: 1.7;
+                        }
+
+                        .info-link {
+                            padding: 10px 8px;
+                        }
+                    }
+                }
+            }
+
+            .info-bottom {
+                margin: 35px 0;
+            }
+        }
+    }
+
+    /* Petites tablettes et téléphones */
+    @media (max-width: 768px) {
+
+        .info-container {
+            width: calc(100% - 32px);
+
+            .info-header {
+                margin: 35px 0;
+
+                .info-label {
+                    font-size: 16px;
+                }
+
+                h2 {
+                    font-size: clamp(27px, 5vw, 36px);
+                    line-height: 1.25;
+                    margin-bottom: 15px;
+                }
+
+                p {
+                    font-size: 14px;
+                    line-height: 1.7;
+                }
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+
+                .info-card {
+                    padding: 25px 22px;
+                    border-radius: 14px;
+
+                    .info-card-top {
+                        margin-bottom: 18px;
+
+                        .info-icon {
+                            width: 48px;
+                            height: 48px;
+                            font-size: 18px;
+                        }
+
+                        .info-number {
+                            font-size: 17px;
+                        }
+                    }
+
+                    .info-card-content {
+
+                        .info-card-label {
+                            font-size: 13px;
+                        }
+
+                        h3 {
+                            font-size: 24px;
+                            margin-bottom: 14px;
+                        }
+
+                        p {
+                            font-size: 15px;
+                            line-height: 1.7;
+                        }
+
+                        .services-mini {
+                            gap: 10px;
+                            margin: 20px 0;
+
+                            span {
+                                font-size: 13px;
+                                line-height: 1.5;
+                            }
+                        }
+
+                        .contact-details {
+                            margin: 20px 0;
+
+                            .contact-item {
+                                font-size: 14px;
+                                overflow-wrap: anywhere;
+
+                                .contact-symbol {
+                                    width: 36px;
+                                    height: 36px;
+                                    font-size: 16px;
+                                }
+                            }
+                        }
+
+                        .info-link {
+                            margin-top: 15px;
+                            font-size: 14px;
+                        }
+                    }
+                }
+            }
+
+            .info-bottom {
+                gap: 12px;
+                margin: 35px 0;
+
+                p {
+                    white-space: normal;
+                    font-size: 13px;
+                    line-height: 1.8;
+                }
+            }
+        }
+    }
+
+    /* Téléphones */
+    @media (max-width: 480px) {
+
+        .info-container {
+            width: calc(100% - 24px);
+
+            .info-header {
+                margin: 30px 0;
+
+                .info-label {
+                    font-size: 14px;
+                    letter-spacing: 1.5px;
+                }
+
+                h2 {
+                    font-size: 26px;
+                    line-height: 1.3;
+                }
+
+                p {
+                    font-size: 13px;
+                }
+            }
+
+            .info-grid {
+
+                .info-card {
+                    padding: 20px 16px;
+
+                    .info-card-content {
+
+                        h3 {
+                            font-size: 22px;
+                        }
+
+                        p {
+                            font-size: 14px;
+                        }
+
+                        .services-mini {
+                            grid-template-columns: 1fr;
+                            gap: 8px;
+
+                            span {
+                                padding: 10px;
+                                font-size: 13px;
+                            }
+                        }
+
+                        .contact-details {
+
+                            .contact-item {
+                                align-items: flex-start;
+                                gap: 8px;
+                                font-size: 13px;
+
+                                .contact-symbol {
+                                    width: 32px;
+                                    height: 32px;
+                                }
+                            }
+                        }
+
+                        .info-link {
+                            gap: 8px;
+                            padding: 10px 5px;
+                            font-size: 13px;
+                        }
+                    }
+                }
+            }
+
+            .info-bottom {
+                flex-direction: column;
+                gap: 12px;
+                margin: 30px 0;
+
+                .info-line {
+                    flex: none;
+                    width: 65%;
+                }
+
+                p {
+                    font-size: 12px;
+                }
+            }
+        }
+    }
+
+    /* Très petits téléphones */
+    @media (max-width: 360px) {
+
+        .info-container {
+            width: calc(100% - 20px);
+
+            .info-header {
+
+                h2 {
+                    font-size: 23px;
+                }
+            }
+
+            .info-grid {
+
+                .info-card {
+                    padding: 18px 13px;
+
+                    .info-card-content {
+
+                        h3 {
+                            font-size: 20px;
+                        }
+
+                        p {
+                            font-size: 13px;
+                        }
+
+                        .contact-details {
+
+                            .contact-item {
+                                font-size: 12px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

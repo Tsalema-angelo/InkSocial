@@ -1,0 +1,87 @@
+{% extends "layouts/base_admin.html" %}
+
+{% block title %}Signalement #{{ signalement.id }} | InkSocial{% endblock %}
+
+{% block content %}
+<main class="admin-main">
+    <header class="admin-topbar">
+        <div class="admin-breadcrumb">
+            <span>Administration</span>
+            <b>/</b>
+            <a href="{{ url_for('signal.list_signal_view') }}">Signalements</a>
+            <b>/</b>
+            <strong>#{{ signalement.id }}</strong>
+        </div>
+
+        <div class="admin-topbar__actions">
+
+            <div class="admin-profile" data-admin-profile-menu>
+                
+                <div class="admin-avatar admin-avatar--top presence-avatar">
+                    {{ utilisateur.profile.name[0]|upper if utilisateur.profile and utilisateur.profile.name else "A" }}
+                    <span class="presence-indicator{% if utilisateur.is_online %} is-online{% endif %}"
+                        data-presence-user-id="{{ utilisateur.id }}" {% if not utilisateur.is_online %}hidden{% endif %}
+                        aria-label="En ligne"></span>
+                </div>
+
+                <div class="admin-profile__info">
+                    <strong>Administrateur</strong>
+                    <span>Super Admin</span>
+                </div>
+
+                <button type="button" class="admin-profile__more" aria-label="Ouvrir les options administrateur"
+                    aria-expanded="false" data-admin-profile-menu-button>•••</button>
+
+                <div class="admin-profile-menu" hidden data-admin-profile-menu-panel>
+                    <a href="{{ url_for('profil.profil_view') }}">
+                        <i class="fa-regular fa-user"></i> Mon profil
+                    </a>
+                    <a href="{{ url_for('profil.edit_profil') }}">
+                        <i class="fa-regular fa-pen-to-square"></i> Modifier mon profil
+                    </a>
+                    <a href="{{ url_for('admin.transfer_admin') }}" class="admin-profile-menu__transfer">
+                        <i class="fa-solid fa-shield-halved"></i> Changer d'administrateur
+                    </a>
+                    <a href="{{ url_for('setting.setting_list_view') }}">
+                        <i class="fa-solid fa-lock"></i> Sécurité du compte
+                    </a>
+                    <form class="logout-form" method="POST" action="{{ url_for('auth.logout_view') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="admin-profile-menu__logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Déconnexion</button></form>
+                </div>
+            </div>
+
+
+        </div>
+
+    </header>
+
+    <div class="admin-content">
+        <section class="reports-header">
+            <div>
+                <p class="admin-eyebrow">MODÉRATION DE LA COMMUNAUTÉ</p>
+                <h1>Signalement #{{ signalement.id }}</h1>
+                <p class="reports-header__description">Détails du signalement soumis par la communauté.</p>
+            </div>
+        </section>
+
+        <section class="reports-table-wrapper">
+            <table class="reports-table">
+                <tbody>
+                    <tr><th>Signalé par</th><td>{{ signalement.utilisateur.email if signalement.utilisateur else 'Utilisateur supprimé' }}</td></tr>
+                    <tr><th>Motif</th><td>{{ signalement.motif }}</td></tr>
+                    <tr><th>Description</th><td>{{ signalement.description or 'Aucune description fournie.' }}</td></tr>
+                    <tr><th>Type de contenu</th><td>{{ signalement.type_contenu }}</td></tr>
+                    <tr><th>Identifiant du contenu</th><td>{{ signalement.contenu_id or 'Non renseigné' }}</td></tr>
+                    <tr><th>Statut</th><td>{{ signalement.statut }}</td></tr>
+                    <tr><th>Créé le</th><td>{{ signalement.created_at.strftime('%d/%m/%Y à %H:%M') if signalement.created_at else 'Non renseigné' }}</td></tr>
+                    <tr><th>Traité le</th><td>{{ signalement.date_traitement.strftime('%d/%m/%Y à %H:%M') if signalement.date_traitement else 'Pas encore traité' }}</td></tr>
+                    <tr><th>Traité par</th><td>{{ signalement.administrateur.email if signalement.administrateur else '—' }}</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <p>
+            <a class="report-action" href="{{ url_for('signal.list_signal_view') }}">Retour aux signalements</a>
+        </p>
+    </div>
+</main>
+{% endblock %}

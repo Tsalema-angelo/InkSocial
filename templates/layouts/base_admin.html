@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <script>document.documentElement.classList.add('js-animations');</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>InkSocial</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css' ) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='fontawesome/css/all.min.css' ) }}">
+
+    
+</head>
+
+<body{% if session.get("user_id") %} data-presence-heartbeat-url="{{ url_for('presence.heartbeat') }}" data-presence-status-url="{{ url_for('presence.status') }}"{% endif %}>
+         
+
+
+    <div class="admin-dashboard">
+
+        {% include "components/side_admin.html" %}
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="admin-flash-container">
+                    {% for category, message in messages %}
+                        <p class="admin-flash admin-flash--{{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}
+
+            sans contenu
+
+        {% endblock %}
+
+    </div>
+
+
+
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+
+    {% if session.get("user_id") %}
+    <script src="{{ url_for('static', filename='js/presence.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/admin_profile_menu.js') }}"></script>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tatoueurs | TattooBook</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/fontawesome/css/all.min.css">
+
+</head>
+
+<body>
+
+
+<header class="topbar">
+
+    <div class="nav-container">
+
+        <a href="accueil.html" class="logo">
+            <span class="logo-shield">♢</span>
+            <div>           
+                Tattoo<span>Book</span>
+            </div>
+        </a>
+
+
+        <nav class="top-nav">
+            
+            <a href="feed.html" >
+                Accueil
+            </a>
+
+
+            <a href="#">
+                A-propos
+                <span class="notification-number">3</span>
+            </a>
+
+            <a href="tatoueurs.html" class="active">
+                Services
+            </a>
+
+            <a href="notifications.html">
+                    
+                Contact
+                <span class="notification-number">3</span>
+
+            </a>
+            
+        </nav>
+
+
+        <div class="header-right">
+
+            <div>
+
+                <a href="profil.html" class="search" ><i class="fa-solid fa-magnifying-glass"></i></a>
+        
+            </div>
+
+
+  
+
+            <div class="user-menu">
+                <a href="profil.html">
+                    
+                    <div class="profil">
+
+                        <img
+                        src="../../static/images/1.jfif"
+                        alt="Alex"
+                        >
+
+                       <span class="username">Alex</span>
+
+                    </div>
+
+                    <span class="online-dot"></span>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="tattooers-page">
+
+    <div class="tattooers-container">
+
+
+        <!-- =================================================
+             PAGE HEADER
+        ================================================== -->
+
+        <section class="page-heading">
+
+            <div class="page-heading__content">
+
+                <span class="page-eyebrow">
+                    <i class="fa-solid fa-compass"></i>
+                    Découvrir
+                </span>
+
+                <h1>
+                    Trouvez votre tatoueur
+                </h1>
+
+                <p>
+                    Découvrez des artistes talentueux et trouvez
+                    le style qui correspond à votre projet.
+                </p>
+
+            </div>
+
+
+            <div class="page-heading__stats">
+
+                <div class="heading-stat">
+
+                    <strong>1 248</strong>
+
+                    <span>Tatoueurs</span>
+
+                </div>
+
+                <div class="heading-stat">
+
+                    <strong>36</strong>
+
+                    <span>En ligne</span>
+
+                </div>
+
+                <div class="heading-stat">
+
+                    <strong>18</strong>
+
+                    <span>Styles</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SEARCH / FILTER
+        ================================================== -->
+
+        <section class="search-panel">
+
+            <div class="main-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="tattooerSearch"
+                    placeholder="Rechercher un tatoueur, un style..."
+                >
+
+            </div>
+
+
+            <div class="filter-field">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <select id="locationFilter">
+
+                    <option value="all">
+                        Toutes les villes
+                    </option>
+
+                    <option value="paris">
+                        Paris
+                    </option>
+
+                    <option value="lyon">
+                        Lyon
+                    </option>
+
+                    <option value="marseille">
+                        Marseille
+                    </option>
+
+                    <option value="bordeaux">
+                        Bordeaux
+                    </option>
+
+                    <option value="antananarivo">
+                        Antananarivo
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="filter-field">
+
+                <i class="fa-solid fa-palette"></i>
+
+                <select id="styleFilter">
+
+                    <option value="all">
+                        Tous les styles
+                    </option>
+
+                    <option value="realisme">
+                        Réalisme
+                    </option>
+
+                    <option value="blackwork">
+                        Blackwork
+                    </option>
+
+                    <option value="fineline">
+                        Fine Line
+                    </option>
+
+                    <option value="japonais">
+                        Japonais
+                    </option>
+
+                    <option value="traditionnel">
+                        Traditionnel
+                    </option>
+
+                    <option value="geometrique">
+                        Géométrique
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button class="filter-button">
+
+                <i class="fa-solid fa-sliders"></i>
+
+                Filtres
+
+            </button>
+
+        </section>
+
+
+        <!-- =================================================
+             TOOLBAR
+        ================================================== -->
+
+        <div class="results-toolbar">
+
+            <div>
+
+                <strong>
+                    Tatoueurs recommandés
+                </strong>
+
+                <span id="resultCount">
+                    8 résultats
+                </span>
+
+            </div>
+
+
+            <div class="sort-container">
+
+                <label for="sortSelect">
+                    Trier par
+                </label>
+
+                <select id="sortSelect">
+
+                    <option value="recommended">
+                        Recommandés
+                    </option>
+
+                    <option value="rating">
+                        Mieux notés
+                    </option>
+
+                    <option value="followers">
+                        Plus suivis
+                    </option>
+
+                    <option value="recent">
+                        Plus récents
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             TATTOOERS GRID
+        ================================================== -->
+
+        <section class="tattooers-grid"
+                 id="tattooersGrid">
+
+
+            <!-- =================================================
+                 CARD 1
+            ================================================== -->
+
+            <article class="tattooer-card"
+                     data-name="camille durand"
+                     data-location="paris"
+                     data-style="realisme">
+
+                <div class="card-cover">
+
+                    <img
+                        src="../image/téléchargement (1).jfif"
+                        alt="Portfolio Camille">
+
+                    <span class="featured-badge">
+                        <i class="fa-solid fa-star"></i>
+                        Recommandé
+                    </span>
+
+                    <button class="favorite-button"
+                            title="Ajouter aux favoris">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <div class="card-avatar">
+
+                        <img
+                            src="../image/téléchargement (1).jfif"
+                            alt="Camille Durand">
+
+                        <span class="online-dot"></span>
+
+                    </div>
+
+
+                    <div class="card-identity">
+
+                        <h2>
+                            Camille Durand
+                            <i class="fa-solid fa-circle-check"></i>
+                        </h2>
+
+                        <p>
+                            @camille_tattoo
+                        </p>
+
+                    </div>
+
+
+                    <div class="artist-info">
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Paris
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-palette"></i>
+                            Réalisme
+                        </span>
+
+                    </div>
+
+
+                    <div class="artist-rating">
+
+                        <div class="stars">
+
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+
+                        </div>
+
+                        <strong>4.9</strong>
+
+                        <span>
+                            (128 avis)
+                        </span>
+
+                    </div>
+
+
+                    <div class="artist-tags">
+
+                        <span>Réalisme</span>
+                        <span>Portrait</span>
+                        <span>Black & Grey</span>
+
+                    </div>
+
+
+                    <div class="artist-stats">
+
+                        <span>
+                            <strong>12.8K</strong>
+                            abonnés
+                        </span>
+
+                        <span>
+                            <strong>342</strong>
+                            tatouages
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-actions">
+
+                        <button class="follow-button">
+                            <i class="fa-solid fa-plus"></i>
+                            Suivre
+                        </button>
+
+                        <a href="#" class="profile-button">
+                            Voir le profil
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- =================================================
+                 CARD 2
+            ================================================== -->
+
+            <article class="tattooer-card"
+                     data-name="julien moreau"
+                     data-location="lyon"
+                     data-style="blackwork">
+
+                <div class="card-cover">
+
+                    <img
+                        src="../image/téléchargement (2).jfif"
+                        alt="Portfolio Julien">
+
+                    <button class="favorite-button">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <div class="card-avatar">
+
+                        <img
+                            src="../image/téléchargement (2).jfif"
+                            alt="Julien Moreau">
+
+                        <span class="online-dot"></span>
+
+                    </div>
+
+
+                    <div class="card-identity">
+
+                        <h2>
+                            Julien Moreau
+                            <i class="fa-solid fa-circle-check"></i>
+                        </h2>
+
+                        <p>
+                            @julien_black
+                        </p>
+
+                    </div>
+
+
+                    <div class="artist-info">
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Lyon
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-palette"></i>
+                            Blackwork
+                        </span>
+
+                    </div>
+
+
+                    <div class="artist-rating">
+
+                        <div class="stars">
+
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+
+                        </div>
+
+                        <strong>4.8</strong>
+
+                        <span>
+                            (96 avis)
+                        </span>
+
+                    </div>
+
+
+                    <div class="artist-tags">
+
+                        <span>Blackwork</span>
+                        <span>Dark Art</span>
+                        <span>Dotwork</span>
+
+                    </div>
+
+
+                    <div class="artist-stats">
+
+                        <span>
+                            <strong>8.4K</strong>
+                            abonnés
+                        </span>
+
+                        <span>
+                            <strong>217</strong>
+                            tatouages
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-actions">
+
+                        <button class="follow-button">
+                            <i class="fa-solid fa-plus"></i>
+                            Suivre
+                        </button>
+
+                        <a href="#" class="profile-button">
+                            Voir le profil
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- =================================================
+                 CARD 3
+            ================================================== -->
+
+            <article class="tattooer-card"
+                     data-name="sarah bernard"
+                     data-location="marseille"
+                     data-style="fineline">
+
+                <div class="card-cover">
+
+                    <img
+                        src="../image/téléchargement (3).jfif"
+                        alt="Portfolio Sarah">
+
+                    <span class="featured-badge">
+                        <i class="fa-solid fa-fire"></i>
+                        Tendance
+                    </span>
+
+                    <button class="favorite-button">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <div class="card-avatar">
+
+                        <img
+                            src="../image/téléchargement (3).jfif"
+                            alt="Sarah Bernard">
+
+                    </div>
+
+
+                    <div class="card-identity">
+
+                        <h2>
+                            Sarah Bernard
+                            <i class="fa-solid fa-circle-check"></i>
+                        </h2>
+
+                        <p>
+                            @sarah_fine
+                        </p>
+
+                    </div>
+
+
+                    <div class="artist-info">
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Marseille
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-palette"></i>
+                            Fine Line
+                        </span>
+
+                    </div>
+
+
+                    <div class="artist-rating">
+
+                        <div class="stars">
+
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+
+                        </div>
+
+                        <strong>5.0</strong>
+
+                        <span>
+                            (74 avis)
+                        </span>
+
+                    </div>
+
+
+                    <div class="artist-tags">
+
+                        <span>Fine Line</span>
+                        <span>Minimaliste</span>
+                        <span>Floral</span>
+
+                    </div>
+
+
+                    <div class="artist-stats">
+
+                        <span>
+                            <strong>6.7K</strong>
+                            abonnés
+                        </span>
+
+                        <span>
+                            <strong>189</strong>
+                            tatouages
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-actions">
+
+                        <button class="follow-button">
+                            <i class="fa-solid fa-plus"></i>
+                            Suivre
+                        </button>
+
+                        <a href="#" class="profile-button">
+                            Voir le profil
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- =================================================
+                 CARD 4
+            ================================================== -->
+
+            <article class="tattooer-card"
+                     data-name="marc lefevre"
+                     data-location="bordeaux"
+                     data-style="japonais">
+
+                <div class="card-cover">
+
+                    <img
+                        src="../image/téléchargement (4).jfif"
+                        alt="Portfolio Marc">
+
+                    <button class="favorite-button">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <div class="card-avatar">
+
+                        <img
+                            src="../image/téléchargement (4).jfif"
+                            alt="Marc Lefevre">
+
+                        <span class="online-dot"></span>
+
+                    </div>
+
+
+                    <div class="card-identity">
+
+                        <h2>
+                            Marc Lefevre
+                            <i class="fa-solid fa-circle-check"></i>
+                        </h2>
+
+                        <p>
+                            @marc_ink
+                        </p>
+
+                    </div>
+
+
+                    <div class="artist-info">
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Bordeaux
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-palette"></i>
+                            Japonais
+                        </span>
+
+                    </div>
+
+
+                    <div class="artist-rating">
+
+                        <div class="stars">
+
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+
+                        </div>
+
+                        <strong>4.7</strong>
+
+                        <span>
+                            (63 avis)
+                        </span>
+
+                    </div>
+
+
+                    <div class="artist-tags">
+
+                        <span>Japonais</span>
+                        <span>Irezumi</span>
+                        <span>Traditionnel</span>
+
+                    </div>
+
+
+                    <div class="artist-stats">
+
+                        <span>
+                            <strong>5.9K</strong>
+                            abonnés
+                        </span>
+
+                        <span>
+                            <strong>164</strong>
+                            tatouages
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-actions">
+
+                        <button class="follow-button">
+                            <i class="fa-solid fa-plus"></i>
+                            Suivre
+                        </button>
+
+                        <a href="#" class="profile-button">
+                            Voir le profil
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- =================================================
+                 CARD 5
+            ================================================== -->
+
+            <article class="tattooer-card"
+                     data-name="nina garcia"
+                     data-location="paris"
+                     data-style="geometrique">
+
+                <div class="card-cover">
+
+                    <img
+                        src="../image/téléchargement (5).jfif"
+                        alt="Portfolio Nina">
+
+                    <button class="favorite-button">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <div class="card-avatar">
+
+                        <img
+                            src="../image/téléchargement (5).jfif"
+                            alt="Nina Garcia">
+
+                    </div>
+
+
+                    <div class="card-identity">
+
+                        <h2>
+                            Nina Garcia
+                            <i class="fa-solid fa-circle-check"></i>
+                        </h2>
+
+                        <p>
+                            @nina_geometry
+                        </p>
+
+                    </div>
+
+
+                    <div class="artist-info">
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Paris
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-palette"></i>
+                            Géométrique
+                        </span>
+
+                    </div>
+
+
+                    <div class="artist-rating">
+
+                        <div class="stars">
+
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+
+                        </div>
+
+                        <strong>4.9</strong>
+
+                        <span>
+                            (51 avis)
+                        </span>
+
+                    </div>
+
+
+                    <div class="artist-tags">
+
+                        <span>Géométrique</span>
+                        <span>Abstrait</span>
+                        <span>Blackwork</span>
+
+                    </div>
+
+
+                    <div class="artist-stats">
+
+                        <span>
+                            <strong>4.8K</strong>
+                            abonnés
+                        </span>
+
+                        <span>
+                            <strong>143</strong>
+                            tatouages
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-actions">
+
+                        <button class="follow-button">
+                            <i class="fa-solid fa-plus"></i>
+                            Suivre
+                        </button>
+
+                        <a href="#" class="profile-button">
+                            Voir le profil
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- =================================================
+                 CARD 6
+            ================================================== -->
+
+            <article class="tattooer-card"
+                     data-name="antoine robert"
+                     data-location="lyon"
+                     data-style="traditionnel">
+
+                <div class="card-cover">
+
+                    <img
+                        src="../image/téléchargement (6).jfif"
+                        alt="Portfolio Antoine">
+
+                    <button class="favorite-button">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <div class="card-avatar">
+
+                        <img
+                            src="../image/téléchargement (6).jfif"
+                            alt="Antoine Robert">
+
+                        <span class="online-dot"></span>
+
+                    </div>
+
+
+                    <div class="card-identity">
+
+                        <h2>
+                            Antoine Robert
+                            <i class="fa-solid fa-circle-check"></i>
+                        </h2>
+
+                        <p>
+                            @antoine_ink
+                        </p>
+
+                    </div>
+
+
+                    <div class="artist-info">
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Lyon
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-palette"></i>
+                            Traditionnel
+                        </span>
+
+                    </div>
+
+
+                    <div class="artist-rating">
+
+                        <div class="stars">
+
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+
+                        </div>
+
+                        <strong>4.8</strong>
+
+                        <span>
+                            (42 avis)
+                        </span>
+
+                    </div>
+
+
+                    <div class="artist-tags">
+
+                        <span>Traditionnel</span>
+                        <span>Old School</span>
+                        <span>Couleur</span>
+
+                    </div>
+
+
+                    <div class="artist-stats">
+
+                        <span>
+                            <strong>3.9K</strong>
+                            abonnés
+                        </span>
+
+                        <span>
+                            <strong>126</strong>
+                            tatouages
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-actions">
+
+                        <button class="follow-button">
+                            <i class="fa-solid fa-plus"></i>
+                            Suivre
+                        </button>
+
+                        <a href="#" class="profile-button">
+                            Voir le profil
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- =================================================
+                 CARD 7
+            ================================================== -->
+
+            <article class="tattooer-card"
+                     data-name="mika randria"
+                     data-location="antananarivo"
+                     data-style="blackwork">
+
+                <div class="card-cover">
+
+                    <img
+                        src="../image/téléchargement (7).jfif"
+                        alt="Portfolio Mika">
+
+                    <span class="featured-badge">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Madagascar
+                    </span>
+
+                    <button class="favorite-button">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <div class="card-avatar">
+
+                        <img
+                            src="../image/téléchargement (7).jfif"
+                            alt="Mika Randria">
+
+                        <span class="online-dot"></span>
+
+                    </div>
+
+
+                    <div class="card-identity">
+
+                        <h2>
+                            Mika Randria
+                            <i class="fa-solid fa-circle-check"></i>
+                        </h2>
+
+                        <p>
+                            @mika_ink
+                        </p>
+
+                    </div>
+
+
+                    <div class="artist-info">
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Antananarivo
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-palette"></i>
+                            Blackwork
+                        </span>
+
+                    </div>
+
+
+                    <div class="artist-rating">
+
+                        <div class="stars">
+
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+
+                        </div>
+
+                        <strong>4.9</strong>
+
+                        <span>
+                            (37 avis)
+                        </span>
+
+                    </div>
+
+
+                    <div class="artist-tags">
+
+                        <span>Blackwork</span>
+                        <span>Tribal</span>
+                        <span>Dotwork</span>
+
+                    </div>
+
+
+                    <div class="artist-stats">
+
+                        <span>
+                            <strong>3.2K</strong>
+                            abonnés
+                        </span>
+
+                        <span>
+                            <strong>98</strong>
+                            tatouages
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-actions">
+
+                        <button class="follow-button">
+                            <i class="fa-solid fa-plus"></i>
+                            Suivre
+                        </button>
+
+                        <a href="#" class="profile-button">
+                            Voir le profil
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- =================================================
+                 CARD 8
+            ================================================== -->
+
+            <article class="tattooer-card"
+                     data-name="laura petit"
+                     data-location="bordeaux"
+                     data-style="fineline">
+
+                <div class="card-cover">
+
+                    <img
+                        src="../image/téléchargement (8).jfif"
+                        alt="Portfolio Laura">
+
+                    <button class="favorite-button">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <div class="card-avatar">
+
+                        <img
+                            src="../image/téléchargement (8).jfif"
+                            alt="Laura Petit">
+
+                    </div>
+
+
+                    <div class="card-identity">
+
+                        <h2>
+                            Laura Petit
+                            <i class="fa-solid fa-circle-check"></i>
+                        </h2>
+
+                        <p>
+                            @laura_fine
+                        </p>
+
+                    </div>
+
+
+                    <div class="artist-info">
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Bordeaux
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-palette"></i>
+                            Fine Line
+                        </span>
+
+                    </div>
+
+
+                    <div class="artist-rating">
+
+                        <div class="stars">
+
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+
+                        </div>
+
+                        <strong>4.8</strong>
+
+                        <span>
+                            (29 avis)
+                        </span>
+
+                    </div>
+
+
+                    <div class="artist-tags">
+
+                        <span>Fine Line</span>
+                        <span>Floral</span>
+                        <span>Minimaliste</span>
+
+                    </div>
+
+
+                    <div class="artist-stats">
+
+                        <span>
+                            <strong>2.7K</strong>
+                            abonnés
+                        </span>
+
+                        <span>
+                            <strong>86</strong>
+                            tatouages
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-actions">
+
+                        <button class="follow-button">
+                            <i class="fa-solid fa-plus"></i>
+                            Suivre
+                        </button>
+
+                        <a href="#" class="profile-button">
+                            Voir le profil
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- =================================================
+             EMPTY STATE
+        ================================================== -->
+
+        <section class="empty-state" id="emptyState">
+
+            <div class="empty-state__icon">
+
+                <i class="fa-solid fa-user-slash"></i>
+
+            </div>
+
+            <h2>
+                Aucun tatoueur trouvé
+            </h2>
+
+            <p>
+                Essayez de modifier votre recherche ou vos filtres.
+            </p>
+
+            <button id="resetSearch">
+                Réinitialiser les filtres
+            </button>
+
+        </section>
+
+
+        <!-- =================================================
+             LOAD MORE
+        ================================================== -->
+
+        <div class="load-more">
+
+            <button>
+                Voir plus de tatoueurs
+
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* =====================================================
+       VARIABLES
+    ===================================================== */
+
+    const searchInput =
+        document.getElementById("tattooerSearch");
+
+    const locationFilter =
+        document.getElementById("locationFilter");
+
+    const styleFilter =
+        document.getElementById("styleFilter");
+
+    const cards =
+        document.querySelectorAll(".tattooer-card");
+
+    const resultCount =
+        document.getElementById("resultCount");
+
+    const emptyState =
+        document.getElementById("emptyState");
+
+    const resetButton =
+        document.getElementById("resetSearch");
+
+
+    /* =====================================================
+       FILTER
+    ===================================================== */
+
+    function filterTattooers() {
+
+        const search =
+            searchInput.value
+                .toLowerCase()
+                .trim();
+
+        const location =
+            locationFilter.value;
+
+        const style =
+            styleFilter.value;
+
+        let visible = 0;
+
+
+        cards.forEach(function (card) {
+
+            const name =
+                card.dataset.name;
+
+            const cardLocation =
+                card.dataset.location;
+
+            const cardStyle =
+                card.dataset.style;
+
+
+            const matchSearch =
+                name.includes(search) ||
+                cardStyle.includes(search) ||
+                cardLocation.includes(search);
+
+
+            const matchLocation =
+                location === "all" ||
+                cardLocation === location;
+
+
+            const matchStyle =
+                style === "all" ||
+                cardStyle === style;
+
+
+            if (
+                matchSearch &&
+                matchLocation &&
+                matchStyle
+            ) {
+
+                card.style.display = "block";
+
+                visible++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+
+        resultCount.textContent =
+            visible + " résultat" +
+            (visible > 1 ? "s" : "");
+
+
+        if (visible === 0) {
+
+            emptyState.classList.add(
+                "empty-state--visible"
+            );
+
+        } else {
+
+            emptyState.classList.remove(
+                "empty-state--visible"
+            );
+
+        }
+
+    }
+
+
+    searchInput.addEventListener(
+        "input",
+        filterTattooers
+    );
+
+
+    locationFilter.addEventListener(
+        "change",
+        filterTattooers
+    );
+
+
+    styleFilter.addEventListener(
+        "change",
+        filterTattooers
+    );
+
+
+    /* =====================================================
+       RESET
+    ===================================================== */
+
+    resetButton.addEventListener(
+        "click",
+        function () {
+
+            searchInput.value = "";
+
+            locationFilter.value = "all";
+
+            styleFilter.value = "all";
+
+            filterTattooers();
+
+        }
+    );
+
+
+    /* =====================================================
+       FOLLOW
+    ===================================================== */
+
+    const followButtons =
+        document.querySelectorAll(".follow-button");
+
+
+    followButtons.forEach(function (button) {
+
+        button.addEventListener(
+            "click",
+            function () {
+
+                const followed =
+                    this.classList.toggle(
+                        "follow-button--following"
+                    );
+
+
+                if (followed) {
+
+                    this.innerHTML =
+                        '<i class="fa-solid fa-check"></i> Suivi';
+
+                } else {
+
+                    this.innerHTML =
+                        '<i class="fa-solid fa-plus"></i> Suivre';
+
+                }
+
+            }
+        );
+
+    });
+
+
+    /* =====================================================
+       FAVORITES
+    ===================================================== */
+
+    const favoriteButtons =
+        document.querySelectorAll(".favorite-button");
+
+
+    favoriteButtons.forEach(function (button) {
+
+        button.addEventListener(
+            "click",
+            function () {
+
+                const icon =
+                    this.querySelector("i");
+
+                this.classList.toggle(
+                    "favorite-button--active"
+                );
+
+
+                if (
+                    this.classList.contains(
+                        "favorite-button--active"
+                    )
+                ) {
+
+                    icon.classList.remove(
+                        "fa-regular"
+                    );
+
+                    icon.classList.add(
+                        "fa-solid"
+                    );
+
+                } else {
+
+                    icon.classList.remove(
+                        "fa-solid"
+                    );
+
+                    icon.classList.add(
+                        "fa-regular"
+                    );
+
+                }
+
+            }
+        );
+
+    });
+
+
+});
+
+</script>
+
+</body>
+</html>
+

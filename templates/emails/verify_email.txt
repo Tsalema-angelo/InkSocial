@@ -1,0 +1,6 @@
+INKSOCIAL — Confirmez votre adresse e-mail
+
+Activez votre compte avec ce lien (valable 24 heures) :
+{{ verification_url }}
+
+Si vous n'avez pas créé ce compte, ignorez cet e-mail.

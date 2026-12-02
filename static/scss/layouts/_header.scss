@@ -1,0 +1,1022 @@
+
+@use "../utils/variables" as v;
+@use "../utils/mixins" as m;
+
+
+
+.topbar {
+    --header-bg: #080808;
+    --header-bg-soft: #191919;
+    --header-gold: #e0a134;
+    --header-gold-light: #e1b96a;
+    --header-white: #ffffff;
+    --header-muted: #a5a5a5;
+    --header-border: rgba(255, 255, 255, 0.09);
+
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 10px;
+    width: 100%;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--header-border);
+
+
+    //    CONTENEUR PRINCIPAL
+   
+
+    .nav-container {
+        width: min(100% - 48px, 1620px);
+        min-height: 78px;
+        margin-inline: auto;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+    }
+
+  
+    //    LOGO
+   
+
+    .logo-shield {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        flex-shrink: 0;
+        text-decoration: none;
+        color: var(--header-white);
+
+        .image {
+
+            width: 80px;
+            height: 80px;
+            overflow: hidden;
+
+            background: var(--header-bg-soft);
+            border: 1px solid v.$color-gold;
+            border-radius: 12px;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        .logo {
+            color: var(--header-white);
+            font-size: 23px;
+            font-family: "Cormorant Garamond", serif;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            white-space: nowrap;
+
+            span {
+                color: var(--header-gold);
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--header-gold);
+            outline-offset: 5px;
+            border-radius: 5px;
+        }
+    }
+
+
+    //    NAVIGATION PRINCIPALE
+
+
+    .main-navigation {
+        flex: 1;
+        min-width: 0;
+
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+
+            margin: 0;
+            padding: 0;
+            list-style: none;
+
+            > li {
+                min-width: 0;
+                flex-shrink: 0;
+            }
+
+            a {
+                position: relative;
+
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+
+                min-height: 44px;
+                padding: 0 10px;
+
+                color: var(--header-muted);
+                text-decoration: none;
+                font-size: 16px;
+                font-weight: 600;
+                white-space: nowrap;
+
+                border-radius: 9px;
+
+                transition:
+                    color 0.2s ease,
+                    background 0.2s ease;
+
+                .side-icon {
+                    position: relative;
+
+                    display: inline-grid;
+                    place-items: center;
+
+                    flex-shrink: 0;
+
+                    i {
+                        font-size: 15px;
+                    }
+
+                    b {
+                        position: absolute;
+                        top: -9px;
+                        right: -12px;
+
+                        display: grid;
+                        place-items: center;
+
+                        min-width: 17px;
+                        height: 17px;
+                        padding: 0 4px;
+
+                        color: #111111;
+                        background: var(--header-gold);
+                        border: 2px solid var(--header-bg);
+                        border-radius: 20px;
+
+                        font-size: 9px;
+                        font-weight: 800;
+                    }
+                }
+
+                &:hover,
+                &:focus-visible {
+                    color: var(--header-white);
+                    background: var(--header-bg-soft);
+                }
+
+                &.active {
+                    color: var(--header-gold);
+                    background: rgba(224, 161, 52, 0.212);
+                   
+
+                    &::after {
+                        position: absolute;
+                        right: 12px;
+                        bottom: -24px;
+                        left: 12px;
+
+                        height: 2px;
+                        background: var(--header-gold);
+                        border-radius: 2px;
+                        content: "";
+                    }
+                }
+
+                &.link {
+                    color: var(--header-muted);
+                }
+
+                &:focus-visible {
+                    outline: 2px solid var(--header-gold);
+                    outline-offset: 2px;
+                }
+            }
+
+            /* Lien Messages */
+
+            a.mes {
+                .side-icon {
+                    b {
+                        top: -8px;
+                        right: -10px;
+                    }
+                }
+            }
+        }
+    }
+
+
+    //    ACTIONS À DROITE
+  
+
+    .nav-icones {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+
+        .liste-icon {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 9px;
+
+            margin: 0;
+            padding: 0;
+            list-style: none;
+
+            > li {
+                display: flex;
+                align-items: center;
+                min-width: 0;
+            }
+
+            //  Icônes 
+
+            a.icon {
+                position: relative;
+
+                display: grid;
+                place-items: center;
+
+                width: 40px;
+                height: 40px;
+
+                color: var(--header-muted);
+                text-decoration: none;
+
+                background: transparent;
+                border: 1px solid transparent;
+                border-radius: 10px;
+
+                transition:
+                    color 0.2s ease,
+                    background 0.2s ease,
+                    border-color 0.2s ease;
+
+                .side-icons {
+                    position: relative;
+
+                    display: grid;
+                    place-items: center;
+
+                    i {
+                        font-size: 17px;
+                    }
+
+                    b.indique {
+                        position: absolute;
+                        top: -11px;
+                        right: -11px;
+
+                        display: grid;
+                        place-items: center;
+
+                        min-width: 18px;
+                        height: 18px;
+                        padding: 0 4px;
+
+                        color: #111111;
+                        background: var(--header-gold);
+                        border: 2px solid var(--header-bg);
+                        border-radius: 20px;
+
+                        font-size: 9px;
+                        font-weight: 800;
+                    }
+                }
+
+                &:hover,
+                &:focus-visible,
+                &.active_icon {
+                    color: var(--header-gold);
+                    background: var(--header-bg-soft);
+                    border-color: var(--header-border);
+                }
+
+                &:focus-visible {
+                    outline: 2px solid var(--header-gold);
+                    outline-offset: 2px;
+                }
+            }
+
+            //  Email / nom utilisateur 
+
+            a.user-name {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+
+                max-width: 145px;
+                min-height: 40px;
+                padding: 0 10px;
+
+                overflow: hidden;
+
+                color: var(--header-white);
+                text-decoration: none;
+                font-size: 12px;
+                font-weight: 600;
+
+                background: var(--header-bg-soft);
+                border: 1px solid var(--header-border);
+                border-radius: 9px;
+
+                span {
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+
+                &:hover,
+                &.active_icon {
+                    color: var(--header-gold);
+                    border-color: rgba(224, 161, 52, 0.45);
+                }
+            }
+
+            //  Déconnexion 
+
+            a.logout {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+
+                min-height: 40px;
+                padding: 0 12px;
+
+                color: #e6a0a0;
+                text-decoration: none;
+                white-space: nowrap;
+                font-size: 12px;
+                font-weight: 600;
+
+                background: rgba(233, 73, 73, 0.07);
+                border: 1px solid rgba(233, 73, 73, 0.15);
+                border-radius: 9px;
+
+                transition:
+                    color 0.2s ease,
+                    background 0.2s ease;
+
+                .side-icon {
+                    display: grid;
+                    place-items: center;
+
+                    i {
+                        font-size: 14px;
+                    }
+                }
+
+                &:hover {
+                    color: #ffffff;
+                    background: rgba(233, 73, 73, 0.18);
+                }
+            }
+
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+
+                min-height: 42px;
+                padding: 0 14px;
+
+                font-size: 16px;
+                font-weight: 700;
+                text-decoration: none;
+                white-space: nowrap;
+
+                border: 1px solid transparent;
+                border-radius: 9px;
+
+                transition:
+                    color 0.2s ease,
+                    background 0.2s ease,
+                    border-color 0.2s ease;
+
+                i {
+                    font-size: 13px;
+                }
+
+                &.btn-outline {
+                    color: var(--header-white);
+                    background: transparent;
+                    border-color: rgba(255, 255, 255, 0.2);
+
+                    &:hover,
+                    &.active {
+                        color: var(--header-gold);
+                        border-color: var(--header-gold);
+                    }
+                }
+
+                &.btn-gold {
+                    color: #17120a;
+                    background: var(--header-gold);
+
+                    &:hover,
+                    &.active {
+                        background: var(--header-gold-light);
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+
+//    LAPTOPS — 1400 PX
+
+
+@media (max-width: 1400px) {
+    .topbar {
+        padding: 10px;
+        .nav-container {
+            width: calc(100% - 36px);
+            gap: 14px;
+        }
+
+        .logo-shield {
+            gap: 8px;
+
+            .image {
+                width: 40px;
+                height: 40px;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+        }
+
+        .main-navigation {
+            .top-nav {
+                gap: 1px;
+
+                a {
+                    gap: 6px;
+                    padding-inline: 9px;
+                    font-size: 13px;
+
+                    .side-icon i {
+                        font-size: 14px;
+                    }
+                }
+            }
+        }
+
+        .nav-icones {
+
+            .liste-icon {
+                gap: 4px;
+
+                a.icon {
+                    width: 36px;
+                    height: 38px;
+                }
+
+                a.user-name {
+                    max-width: 115px;
+                    padding-inline: 8px;
+                }
+
+                a.logout {
+                    gap: 6px;
+                    padding-inline: 9px;
+                }
+
+                .btn {
+                    gap: 6px;
+                    padding-inline: 10px;
+                    font-size: 11px;
+                }
+            }
+        }
+    }
+}
+
+
+
+
+//    PETITS LAPTOPS — 1200 PX
+
+
+@media (max-width: 1200px) {
+    .topbar {
+        padding: 12px;
+        .nav-container {
+            width: calc(100% - 28px);
+            min-height: 72px;
+            gap: 10px;
+        }
+
+        .logo-shield {
+            .image {
+                width: 35px;
+                height: 35px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+        }
+
+        .main-navigation {
+            .top-nav {
+                a {
+                    gap: 5px;
+                    padding-inline: 7px;
+                    font-size: 14px;
+
+                    .side-icon i {
+                        font-size: 14px;
+                    }
+
+                    &.active::after {
+                        right: 7px;
+                        left: 7px;
+                        bottom: -23px;
+                    }
+                }
+            }
+        }
+
+        .nav-icones {
+            .liste-icon {
+                gap: 5px;
+
+                a.icon {
+                    width: 32px;
+                }
+
+                a.user-name {
+                    max-width: 95px;
+                    font-size: 11px;
+                }
+
+                a.logout {
+                    padding-inline: 8px;
+
+                    span:not(.side-icon) {
+                        display: none;
+                    }
+                }
+
+                .btn {
+                    min-height: 38px;
+                    padding-inline: 8px;
+                    font-size: 16px;
+                }
+            }
+        }
+    }
+}
+
+
+
+//    TABLETTES — 1024 PX
+
+
+@media (max-width: 1060px) {
+    .topbar {
+        padding: 12px;
+        .nav-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0 14px;
+
+            width: calc(100% - 32px);
+            padding-top: 10px;
+
+            .main-navigation{
+                .top-nav{
+                    a{
+                        font-size: 16px;
+                    }
+                }
+            }
+        }
+
+        .logo-shield {
+            order: 1;
+            min-height: 46px;
+        }
+
+
+
+
+        .nav-icones {
+            order: 2;
+            margin-left: auto;
+
+            .liste-icon {
+                gap: 5px;
+
+                a.logout {
+                    span:not(.side-icon) {
+                        display: inline;
+                    }
+                }
+            }
+        }
+
+        .main-navigation {
+            order: 3;
+            flex: 0 0 100%;
+            width: 100%;
+            margin-top: 8px;
+            overflow: hidden;
+
+            .top-nav {
+                justify-content: flex-start;
+                gap: 5px;
+
+                width: 100%;
+                padding: 0 0 9px;
+
+                overflow-x: auto;
+                overflow-y: hidden;
+
+                scrollbar-width: thin;
+                scrollbar-color: var(--header-gold) var(--header-bg);
+
+                > li {
+                    flex: 0 0 auto;
+                }
+
+                a {
+                    min-height: 40px;
+                    padding: 0 12px;
+                    font-size: 12px;
+
+                    &.active::after {
+                        right: 12px;
+                        bottom: 0;
+                        left: 12px;
+                    }
+                }
+
+                &::-webkit-scrollbar {
+                    height: 3px;
+                }
+
+                &::-webkit-scrollbar-track {
+                    background: var(--header-bg);
+                }
+
+                &::-webkit-scrollbar-thumb {
+                    background: var(--header-gold);
+                    border-radius: 5px;
+                }
+            }
+        }
+    }
+}
+
+
+
+//    TABLETTES ET GRANDS TÉLÉPHONES — 768 PX
+
+@media (max-width: 768px) {
+    .topbar {
+        padding: 12px;
+        .nav-container {
+            width: calc(100% - 24px);
+        }
+
+        .logo-shield {
+            gap: 8px;
+
+            .image {
+                width: 42px;
+                height: 42px;
+                border-radius: 10px;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+        }
+
+        .nav-icones {
+            .liste-icon {
+                gap: 5px;
+
+                a.icon {
+                    width: 35px;
+                    height: 38px;
+                }
+
+                a.user-name {
+                    max-width: 105px;
+                    min-height: 36px;
+                    font-size: 11px;
+                }
+
+                a.logout {
+                    min-height: 36px;
+                    padding-inline: 9px;
+                }
+
+                .btn {
+                    min-height: 36px;
+                    padding-inline: 9px;
+                }
+            }
+        }
+
+        .main-navigation {
+            .top-nav {
+                a {
+                    gap: 7px;
+                    padding-inline: 11px;
+                }
+            }
+        }
+    }
+}
+
+
+// TÉLÉPHONES — 600 PX
+
+
+@media (max-width: 600px) {
+    .topbar {
+        padding: 10px;
+        .nav-container {
+            width: calc(100% - 20px);
+            padding-top: 9px;
+            gap: 0 8px;
+        }
+
+        .logo-shield {
+            gap: 7px;
+
+            .image {
+                width: 40px;
+                height: 40px;
+                border-radius: 9px;
+            }
+
+            .logo {
+                font-size: 20px;
+                letter-spacing: -0.5px;
+            }
+        }
+
+        .nav-icones {
+            max-width: 100%;
+
+            .liste-icon {
+                gap: 10px;
+
+                a.icon {
+                    width: 32px;
+                    height: 35px;
+
+                    .side-icons i {
+                        font-size: 15px;
+                    }
+                }
+
+                a.user-name {
+                    max-width: 85px;
+                    min-height: 34px;
+                    padding-inline: 7px;
+                    font-size: 10px;
+                }
+
+                a.logout {
+                    width: 34px;
+                    min-height: 34px;
+                    padding: 0;
+
+                    justify-content: center;
+
+                    span:not(.side-icon) {
+                        display: none;
+                    }
+
+                    .side-icon i {
+                        font-size: 13px;
+                    }
+                }
+
+                .btn {
+                    min-height: 34px;
+                    padding-inline: 8px;
+                    font-size: 15px;
+
+                    i {
+                        font-size: 11px;
+                    }
+                }
+            }
+        }
+
+        .main-navigation {
+            margin-top: 6px;
+
+            .top-nav {
+                gap: 3px;
+                padding-bottom: 8px;
+
+                a {
+                    min-height: 37px;
+                    gap: 6px;
+                    padding-inline: 10px;
+                    font-size: 11px;
+
+                    .side-icon i {
+                        font-size: 13px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+//    PETITS TÉLÉPHONES — 420 PX
+
+@media (max-width: 420px) {
+    .topbar {
+        padding: 10px;
+        .nav-container {
+            width: calc(100% - 16px);
+            gap: 0 5px;
+        }
+
+        .logo-shield {
+            gap: 5px;
+
+            .image {
+                width: 35px;
+                height: 35px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+        }
+
+        .nav-icones {
+            .liste-icon {
+                gap: 2px;
+
+                a.icon {
+                    width: 29px;
+                    height: 33px;
+
+                    .side-icons i {
+                        font-size: 14px;
+                    }
+                }
+
+                a.user-name {
+                    max-width: 70px;
+                    min-height: 32px;
+                    padding-inline: 5px;
+                    font-size: 9px;
+                }
+
+                a.logout {
+                    width: 29px;
+                    min-height: 32px;
+                }
+
+                .btn {
+                    min-height: 32px;
+                    gap: 4px;
+                    padding-inline: 6px;
+                    font-size:12px;
+                }
+            }
+        }
+
+        .main-navigation {
+            .top-nav {
+                a {
+                    min-height: 35px;
+                    gap: 5px;
+                    padding-inline: 9px;
+                    font-size: 11px;
+                }
+            }
+        }
+    }
+}
+
+
+//    TRÈS PETITS TÉLÉPHONES — 320 PX
+
+
+@media (max-width: 360px) {
+    
+    .topbar {
+        padding: 10px;
+        .nav-container {
+            width: calc(100% - 12px);
+            gap: 0 4px;
+
+            .main-navigation{
+
+                .top-nav{
+
+                    a{
+                        font-size: 15px;
+                    }
+                }
+            }
+        }
+
+        .logo-shield {
+            gap: 4px;
+
+            .image {
+                width: 35px;
+                height: 35px;
+                border-radius: 7px;
+            }
+
+            .logo {
+                font-size: 18px;
+                letter-spacing: -0.6px;
+            }
+        }
+
+        .nav-icones {
+            .liste-icon {
+                gap: 5px;
+
+                a.icon {
+                    width: 26px;
+                    height: 31px;
+
+                    .side-icons i {
+                        font-size: 13px;
+                    }
+
+                    .side-icons b.indique {
+                        top: -7px;
+                        right: -5px;
+
+                        min-width: 14px;
+                        height: 14px;
+                        padding: 0 2px;
+                        font-size: 8px;
+                    }
+                }
+
+                a.user-name {
+                    max-width: 58px;
+                    min-height: 30px;
+                    padding-inline: 4px;
+                    font-size: 8px;
+                }
+
+                a.logout {
+                    width: 26px;
+                    min-height: 30px;
+                }
+
+                .btn {
+                    min-height: 30px;
+                    padding-inline: 5px;
+                    font-size: 10px;
+
+                    i {
+                        font-size: 10px;
+                    }
+                }
+            }
+        }
+
+    }
+}
+
+
+// ACCESSIBILITÉ
+
+
+@media (prefers-reduced-motion: reduce) {
+    .topbar *,
+    .topbar *::before,
+    .topbar *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}

@@ -1,0 +1,570 @@
+
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<main class="settings-page">
+
+    <!-- HEADER -->
+    <section class="page-header">
+
+        <div>
+            <span class="eyebrow">CONFIGURATION</span>
+            <h1>Paramètres</h1>
+
+            <p>
+                Gérez votre compte, votre sécurité et vos préférences.
+            </p>
+        </div>
+
+        <button class="save-top" id="saveTop" type="button">
+            <i class="fa-solid fa-check"></i>
+            Enregistrer
+        </button>
+
+    </section>
+
+
+    <div class="settings-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="settings-sidebar">
+
+            <button class="settings-link active"
+                    type="button"
+                    data-section="account">
+
+                <span class="setting-icon">
+                    <i class="fa-solid fa-image-portrait"></i>
+                </span>
+
+                <span>
+                    <strong>Mon compte</strong>
+                    <small>Informations personnelles</small>
+                </span>
+
+                <b><i class="fa-solid fa-angle-right"></i></b>
+            </button>
+
+
+            <button class="settings-link"
+                    type="button"
+                    data-section="security">
+
+                <span class="setting-icon">
+                    <i class="fa-solid fa-gears"></i>
+                </span>
+
+                <span>
+                    <strong>Sécurité</strong>
+                    <small>Mot de passe et connexion</small>
+                </span>
+
+                <b><i class="fa-solid fa-angle-right"></i></b>
+            </button>
+
+
+            <div class="sidebar-separator"></div>
+
+
+            <button class="settings-link danger-link"
+                    type="button"
+                    data-section="danger">
+
+                <span class="setting-icon">
+                    <i class="fa-solid fa-land-mine-on"></i>
+                </span>
+
+                <span>
+                    <strong>Zone dangereuse</strong>
+                    <small>Actions irréversibles</small>
+                </span>
+
+                <b><i class="fa-solid fa-angle-right"></i></b>
+            </button>
+
+
+            <form class="logout-form" method="POST" action="{{ url_for('auth.logout_view') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="settings-link danger-link">
+
+                <span class="setting-icon">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </span>
+
+                <span>
+                    <strong>Déconnexion</strong>
+                    <small>Quitter votre compte</small>
+                </span>
+
+                <b><i class="fa-solid fa-angle-right"></i></b>
+                </button>
+            </form>
+
+        </aside>
+
+
+        <!-- CONTENT -->
+        <section class="settings-content">
+
+
+            <!-- ================================= -->
+            <!-- SECTION COMPTE -->
+            <!-- ================================= -->
+
+            <div class="settings-section active" id="account">
+
+                <div class="section-title">
+
+                    <span class="section-number">01</span>
+
+                    <div>
+                        <h2>Mon compte</h2>
+                        <p>Gérez vos informations personnelles.</p>
+                    </div>
+
+                </div>
+
+
+                <form method="POST"
+                      action="{{ url_for('setting.setting_list_view') }}"
+                      id="accountForm">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <div class="settings-card">
+
+                        <div class="card-heading">
+
+                            <h3>Informations personnelles</h3>
+
+                            <span>Profil public</span>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="name">Nom complet</label>
+
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    value="{{ profile.name or '' }}"
+                                    placeholder="Votre nom complet"
+                                    maxlength="100"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="pseudo">Nom d'utilisateur</label>
+
+                                <input
+                                    type="text"
+                                    id="pseudo"
+                                    name="pseudo"
+                                    value="{{ profile.pseudo or '' }}"
+                                    placeholder="Votre pseudo"
+                                    maxlength="50"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="email">Adresse email</label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    value="{{ user.email or '' }}"
+                                    placeholder="Votre adresse email"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="telephone">Téléphone</label>
+
+                                <input
+                                    type="tel"
+                                    id="telephone"
+                                    name="telephone"
+                                    value="{{ user.telephone or '' }}"
+                                    placeholder="Votre numéro de téléphone"
+                                    maxlength="20"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="settings-card">
+
+                        <div class="card-heading">
+
+                            <div>
+                                <h3>Compte</h3>
+
+                                <p>
+                                    Informations générales de votre compte.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="info-row">
+
+                            <div>
+                                <strong>Date d'inscription</strong>
+
+                                <span>
+                                    {% if date_inscription %}
+                                        {{ date_inscription.strftime('%d/%m/%Y') }}
+                                    {% else %}
+                                        Non disponible
+                                    {% endif %}
+                                </span>
+                            </div>
+
+                            <span class="status-badge">
+                                Actif
+                            </span>
+
+                        </div>
+
+
+                        <div class="info-row">
+
+                            <div>
+                                <strong>Type de compte</strong>
+
+                                <span>
+                                    {{ user.role|capitalize }}
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="bottom-save">
+
+                        <span id="saveMessage">
+                            Modifiez vos informations puis enregistrez.
+                        </span>
+
+                        <button class="gold-button" type="submit">
+
+                            <i class="fa-solid fa-floppy-disk"></i>
+
+                            Enregistrer les modifications
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- SECTION SECURITE -->
+            <!-- ================================= -->
+
+            <div class="settings-section" id="security">
+
+                <div class="section-title">
+
+                    <span class="section-number">02</span>
+
+                    <div>
+                        <h2>Sécurité</h2>
+
+                        <p>
+                            Protégez votre compte InkSocial.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="settings-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h3>Modifier le mot de passe</h3>
+
+                            <p>
+                                Choisissez un mot de passe sécurisé.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <form method="POST"
+                          action="{{ url_for('setting.modifier_mot_de_passe') }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <div class="form-grid">
+
+                            <div class="form-group full-width">
+
+                                <label for="ancien_password">
+                                    Ancien mot de passe
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="ancien_password"
+                                    name="ancien_password"
+                                    placeholder="Votre ancien mot de passe"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="nouveau_password">
+                                    Nouveau mot de passe
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="nouveau_password"
+                                    name="nouveau_password"
+                                    minlength="8"
+                                    placeholder="8 caractères minimum"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="confirmation_password">
+                                    Confirmer le mot de passe
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="confirmation_password"
+                                    name="confirmation_password"
+                                    minlength="8"
+                                    placeholder="Répétez le mot de passe"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="bottom-save">
+
+                            <span>
+                                Votre sécurité est importante.
+                            </span>
+
+                            <button class="gold-button" type="submit">
+
+                                <i class="fa-solid fa-lock"></i>
+
+                                Modifier le mot de passe
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- SECTION DANGEREUSE -->
+            <!-- ================================= -->
+
+            <div class="settings-section" id="danger">
+
+                <div class="section-title">
+
+                    <span class="section-number">03</span>
+
+                    <div>
+                        <h2>Zone dangereuse</h2>
+
+                        <p>
+                            Attention, ces actions peuvent être irréversibles.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="settings-card danger-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h3>Supprimer mon compte</h3>
+
+                            <p>
+                                Cette action supprimera votre compte et
+                                les données qui lui sont associées.
+                            </p>
+                        </div>
+
+                        <span class="danger-label">
+                            Irréversible
+                        </span>
+
+                    </div>
+
+
+                    <form method="POST"
+                          action="{{ url_for('setting.supprimer_compte') }}"
+                          onsubmit="return confirm('Voulez-vous vraiment supprimer votre compte ? Cette action est irréversible.');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <div class="form-group">
+
+                            <label for="delete_password">
+                                Votre mot de passe
+                            </label>
+
+                            <input
+                                type="password"
+                                id="delete_password"
+                                name="password"
+                                placeholder="Confirmez votre mot de passe"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="confirmation">
+                                Écrivez SUPPRIMER pour confirmer
+                            </label>
+
+                            <input
+                                type="text"
+                                id="confirmation"
+                                name="confirmation"
+                                placeholder="SUPPRIMER"
+                                required
+                            >
+
+                        </div>
+
+
+                        <button type="submit" class="delete-button">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                            Supprimer définitivement mon compte
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- ================================= -->
+<!-- JAVASCRIPT NAVIGATION -->
+<!-- ================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const links = document.querySelectorAll(".settings-link[data-section]");
+    const sections = document.querySelectorAll(".settings-section");
+
+    links.forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            const sectionId = this.dataset.section;
+
+            links.forEach(function (item) {
+                item.classList.remove("active");
+            });
+
+            sections.forEach(function (section) {
+                section.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+            const selectedSection = document.getElementById(sectionId);
+
+            if (selectedSection) {
+                selectedSection.classList.add("active");
+            }
+
+        });
+
+    });
+
+
+    // Bouton enregistrer en haut
+    const saveTop = document.getElementById("saveTop");
+
+    if (saveTop) {
+
+        saveTop.addEventListener("click", function () {
+
+            const accountForm = document.getElementById("accountForm");
+
+            if (accountForm) {
+                accountForm.requestSubmit();
+            }
+
+        });
+
+    }
+
+});
+
+</script>
+
+{% endblock content %}

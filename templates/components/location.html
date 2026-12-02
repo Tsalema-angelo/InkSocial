@@ -1,0 +1,10 @@
+{# Lien commun vers Google Maps pour toutes les adresses affichées. #}
+{%- macro carte(adresse='', localisation='', libelle='', css_class='') -%}
+{%- set requete = ((adresse or '') ~ (', ' if adresse and localisation else '') ~ (localisation or ''))|trim -%}
+{%- set texte = libelle or localisation or adresse or 'Localisation non renseignée' -%}
+{%- if requete -%}
+<a href="https://www.google.com/maps/search/?api=1&query={{ requete|urlencode }}" target="_blank" rel="noopener noreferrer" class="map-link {{ css_class }}" title="Voir sur la carte : {{ requete }}" aria-label="Voir sur la carte : {{ requete }}"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ texte }}</a>
+{%- else -%}
+<span class="map-link {{ css_class }}"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ texte }}</span>
+{%- endif -%}
+{%- endmacro -%}

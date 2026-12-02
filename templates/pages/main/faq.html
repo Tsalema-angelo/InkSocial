@@ -1,0 +1,61 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<section class="info-page">
+
+    <div class="container">
+
+        <header class="info-hero">
+            <p class="info-kicker">Ressources</p>
+            <h1>Questions fréquentes</h1>
+            <p>
+                Les réponses renvoient vers l'action correspondante
+                {% if categorie != "toutes" %}dans « {{ categories[categorie] }} »{% endif %}.
+            </p>
+        </header>
+
+        <form class="info-filters" method="get" action="{{ url_for('main.faq_view') }}">
+            <label>
+                <span>Recherche</span>
+                <input type="search" name="q" value="{{ recherche }}" placeholder="Compte, tatoueur, cookies…">
+            </label>
+            <label>
+                <span>Catégorie</span>
+                <select name="categorie">
+                    {% for cle, libelle in categories.items() %}
+                    <option value="{{ cle }}" {% if categorie == cle %}selected{% endif %}>{{ libelle }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <button type="submit">Filtrer</button>
+        </form>
+
+        {% if questions %}
+        <div class="info-faq">
+            {% for question in questions %}
+            <article>
+                <p class="info-kicker">{{ categories[question.categorie] }}</p>
+                <h3>{{ question.question }}</h3>
+                <p>{{ question.reponse }}</p>
+                <a href="{{ question.lien }}">
+                    {{ question.lien_texte }}
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="info-empty">
+            Aucune question ne correspond
+            {% if recherche %}à « {{ recherche }} »{% endif %}.
+            <a href="{{ url_for('main.faq_view') }}">Tout afficher</a>
+            ou <a href="{{ url_for('main.contact_view') }}">écrire à {{ site.email_site }}</a>.
+        </p>
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

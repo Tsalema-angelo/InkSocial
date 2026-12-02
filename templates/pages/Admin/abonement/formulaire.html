@@ -1,0 +1,72 @@
+{% extends "layouts/base_admin.html" %}
+
+{% block content %}
+<main class="admin-main">
+
+    <div class="admin-content subscription-page">
+        <div class="admin-page-header">
+            <div>
+                <p class="admin-eyebrow">GESTION COMMERCIALE</p>
+                <h1>{{ titre }}</h1>
+                <p class="admin-page-header__description">Définissez les conditions de cette offre destinée aux tatoueurs.</p>
+            </div>
+            <a href="{{ url_for('abonement.list_abonement_view') }}" class="subscription-secondary-button">
+                <i class="fa-solid fa-arrow-left"></i> Retour aux abonnements
+            </a>
+        </div>
+
+        <section class="admin-panel subscription-panel subscription-form-panel">
+            {% if erreurs %}
+            <div class="subscription-flashes">
+                {% for erreur in erreurs %}<p class="subscription-flash subscription-flash--error">{{ erreur }}</p>{% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="POST" class="subscription-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label>
+                    <span>Nom de l'offre</span>
+                    <input name="nom" maxlength="100" required value="{{ offre.nom if offre else '' }}" placeholder="Ex. Formule Pro">
+                </label>
+                <label>
+                    <span>Prix (Ar)</span>
+                    <input name="prix" type="number" min="0" step="0.01" required value="{{ offre.prix if offre else '' }}" placeholder="0">
+                </label>
+                <label>
+                    <span>Durée (jours)</span>
+                    <input name="duree" type="number" min="1" max="3650" required value="{{ offre.duree if offre else '' }}" placeholder="30">
+                </label>
+                <label>
+                    <span>Limite de publications</span>
+                    <input name="limite_publications" type="number" min="0" max="100000" required value="{{ offre.limite_publications if offre else 0 }}" placeholder="0">
+                    <small>Indiquez 0 pour un nombre illimité.</small>
+                </label>
+                <label>
+                    <span>Numéro MVola</span>
+                    <input name="numero_mvola" type="tel" inputmode="tel" maxlength="30" required value="{{ offre.numero_mvola if offre else '' }}" placeholder="Ex. 034 00 000 00">
+                </label>
+                <label>
+                    <span>Numéro Orange Money</span>
+                    <input name="numero_orange_money" type="tel" inputmode="tel" maxlength="30" required value="{{ offre.numero_orange_money if offre else '' }}" placeholder="Ex. 032 00 000 00">
+                </label>
+                <label>
+                    <span>Numéro Airtel Money</span>
+                    <input name="numero_airtel_money" type="tel" inputmode="tel" maxlength="30" required value="{{ offre.numero_airtel_money if offre else '' }}" placeholder="Ex. 033 00 000 00">
+                </label>
+                <label class="subscription-form__description">
+                    <span>Description</span>
+                    <textarea name="description" maxlength="500" rows="5" placeholder="Décrivez les avantages de l'offre.">{{ offre.description if offre and offre.description else '' }}</textarea>
+                </label>
+                <label class="subscription-form__toggle">
+                    <input type="checkbox" name="actif" {% if not offre or offre.actif %}checked{% endif %}>
+                    <span>Offre active et disponible à la souscription</span>
+                </label>
+                <div class="subscription-form__actions">
+                    <a href="{{ url_for('abonement.list_abonement_view') }}" class="subscription-secondary-button">Annuler</a>
+                    <button type="submit" class="admin-primary-button">Enregistrer l'offre</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+{% endblock content %}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <script>document.documentElement.classList.add('js-animations');</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>InkSocial</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/logo.png' ) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css' ) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='fontawesome/css/all.min.css' ) }}">
+
+
+</head>
+
+<body{% if session.get("user_id") %} data-message-inbox-url="{{ url_for('message.realtime_inbox') }}" data-notification-count-url="{{ url_for('notification.realtime_notification_count') }}" data-presence-heartbeat-url="{{ url_for('presence.heartbeat') }}" data-presence-status-url="{{ url_for('presence.status') }}"{% endif %}>
+         
+    {% include "components/header.html" %}
+
+    <main>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                <div class="flash-container">
+
+                    {% for category, message in messages %}
+
+                        <div class="flash-message flash-{{ category }}" style="color: gold;">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+        
+        {% block content %}
+        sans contenu
+        {% endblock %}
+
+    </main>
+
+    {% if request.cookies.get("inksocial_cookies") not in ["essentiels", "tous"] and page != "cookies" %}
+    <div class="cookie-banner">
+        <p>
+            La session de connexion est indispensable.
+            Vous pouvez n'accepter que ces cookies, ou les accepter tous.
+            <a href="{{ url_for('main.cookies_view') }}">En savoir plus</a>
+        </p>
+        <form method="post" action="{{ url_for('main.cookies_view') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="suivant" value="{{ request.full_path if request.query_string else request.path }}">
+            <button type="submit" name="choix" value="essentiels">Essentiels</button>
+            <button type="submit" name="choix" value="tous">Tout accepter</button>
+        </form>
+    </div>
+    {% endif %}
+
+    {% include "components/footer.html" %}
+
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+
+    {% if session.get("user_id") %}
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='js/presence.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/message_badge_realtime.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/notification_realtime.js') }}"></script>
+    {% endif %}
+    
+</body>
+</html>

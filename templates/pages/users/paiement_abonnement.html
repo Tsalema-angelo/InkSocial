@@ -1,0 +1,53 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+<main class="subscription-checkout">
+    <a href="{{ url_for('abonement.offres_disponibles') }}" class="subscription-catalog__back">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Retour aux offres
+    </a>
+
+    <section class="subscription-checkout__card">
+        <div class="subscription-checkout__summary">
+            <span class="subscription-catalog__icon"><i class="fa-solid fa-crown" aria-hidden="true"></i></span>
+            <p>FORMULE SÉLECTIONNÉE</p>
+            <h1>{{ offre.nom }}</h1>
+            <span>{{ offre.duree }} jour{{ 's' if offre.duree > 1 else '' }}</span>
+            <span>{{ offre.limite_publications if offre.limite_publications else 'Publications illimitées' }}{% if offre.limite_publications %} publication{{ 's' if offre.limite_publications > 1 else '' }}{% endif %}</span>
+            <strong>{{ "{:,.0f}".format(offre.prix).replace(",", " ") }} Ar</strong>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" class="subscription-checkout__form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <span>PAIEMENT</span>
+            <h2>Choisissez votre mode de paiement</h2>
+            <p>Votre demande sera enregistrée puis vérifiée par l'administration.</p>
+            <div class="subscription-payment-numbers" aria-label="Numéros des opérateurs de paiement">
+                <span>Numéros de paiement</span>
+                <ul>
+                    {% for mode, numero in modes_paiement.items() %}
+                    <li><strong>{{ mode }}</strong><b>{{ numero }}</b></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <label>
+                <span>Mode de paiement</span>
+                <select name="mode_paiement" required>
+                    <option value="" disabled selected>Sélectionnez un mode</option>
+                    {% for mode, numero in modes_paiement.items() %}<option value="{{ mode }}" {% if mode == mode_selectionne %}selected{% endif %}>{{ mode }} — {{ numero }}</option>{% endfor %}
+                </select>
+                <small>Envoyez le montant au numéro correspondant à l'opérateur choisi.</small>
+            </label>
+            <label>
+                <span>Référence de paiement</span>
+                <input name="reference_paiement" maxlength="100" required value="{{ request.form.get('reference_paiement', '') }}" placeholder="Ex. numéro de transaction MVola">
+            </label>
+            <label>
+                <span>Capture du paiement</span>
+                <input name="preuve_paiement" type="file" accept="image/png,image/jpeg,image/webp" required>
+                <small>Joignez la capture de la transaction (JPG, PNG ou WEBP, 5 Mo maximum).</small>
+            </label>
+            <button type="submit" class="subscription-checkout__submit">Continuer vers le paiement <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </form>
+    </section>
+</main>
+{% endblock %}
